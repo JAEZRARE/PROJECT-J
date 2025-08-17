@@ -1,4 +1,4 @@
-// Mock data for TUNE LINK - Music Artist & Producer Networking Platform
+// Enhanced Mock data for TUNE LINK - Universal Music Artist & Producer Networking Platform
 
 // Personality types
 export const PERSONALITY_TYPES = {
@@ -13,10 +13,145 @@ export const USER_TYPES = {
   ARTIST: 'artist',
   PRODUCER: 'producer',
   LABEL: 'label',
-  COMPOSER: 'composer'
+  COMPOSER: 'composer',
+  DJ: 'dj',
+  BAND: 'band',
+  VOCALIST: 'vocalist',
+  INSTRUMENTALIST: 'instrumentalist'
 };
 
-// Mock users
+// Comprehensive music genres covering ALL styles
+export const MUSIC_GENRES = {
+  // Electronic & Dance
+  ELECTRONIC: 'Eletrônica',
+  HOUSE: 'House',
+  TECHNO: 'Techno',
+  DUBSTEP: 'Dubstep',
+  TRAP: 'Trap',
+  EDM: 'EDM',
+  SYNTHWAVE: 'Synthwave',
+  AMBIENT: 'Ambient',
+  DRUM_BASS: 'Drum & Bass',
+  TRANCE: 'Trance',
+
+  // Hip-Hop & Rap
+  HIP_HOP: 'Hip-Hop',
+  RAP: 'Rap',
+  BOOM_BAP: 'Boom Bap',
+  TRAP_RAP: 'Trap Rap',
+  LO_FI_HIP_HOP: 'Lo-Fi Hip-Hop',
+
+  // Pop & Contemporary
+  POP: 'Pop',
+  INDIE_POP: 'Indie Pop',
+  ELECTROPOP: 'Electropop',
+  K_POP: 'K-Pop',
+  J_POP: 'J-Pop',
+  LATIN_POP: 'Latin Pop',
+
+  // Rock & Metal
+  ROCK: 'Rock',
+  METAL: 'Metal',
+  PUNK: 'Punk',
+  INDIE_ROCK: 'Indie Rock',
+  ALTERNATIVE: 'Alternative',
+  GRUNGE: 'Grunge',
+  HARD_ROCK: 'Hard Rock',
+  PROG_ROCK: 'Progressive Rock',
+
+  // Brazilian
+  MPB: 'MPB',
+  BOSSA_NOVA: 'Bossa Nova',
+  SAMBA: 'Samba',
+  PAGODE: 'Pagode',
+  FUNK_CARIOCA: 'Funk Carioca',
+  FORRO: 'Forró',
+  SERTANEJO: 'Sertanejo',
+  PISEIRO: 'Piseiro',
+  ARROCHA: 'Arrocha',
+  AXE: 'Axé',
+
+  // Latin & Caribbean
+  REGGAETON: 'Reggaeton',
+  SALSA: 'Salsa',
+  BACHATA: 'Bachata',
+  MERENGUE: 'Merengue',
+  CUMBIA: 'Cumbia',
+  REGGAE: 'Reggae',
+  DANCEHALL: 'Dancehall',
+
+  // R&B & Soul
+  RNB: 'R&B',
+  SOUL: 'Soul',
+  NEO_SOUL: 'Neo Soul',
+  FUNK: 'Funk',
+
+  // Jazz & Blues
+  JAZZ: 'Jazz',
+  BLUES: 'Blues',
+  SMOOTH_JAZZ: 'Smooth Jazz',
+  FUSION: 'Fusion',
+
+  // World & Traditional
+  AFROBEAT: 'Afrobeat',
+  WORLD_MUSIC: 'World Music',
+  FOLK: 'Folk',
+  COUNTRY: 'Country',
+  GOSPEL: 'Gospel',
+  CLASSICAL: 'Clássico',
+
+  // Alternative & Experimental
+  INDIE: 'Indie',
+  EXPERIMENTAL: 'Experimental',
+  POST_ROCK: 'Post-Rock',
+  SHOEGAZE: 'Shoegaze'
+};
+
+// Instruments
+export const INSTRUMENTS = [
+  'Violão', 'Guitarra', 'Baixo', 'Bateria', 'Piano', 'Teclado', 'Sintetizador',
+  'Violino', 'Saxofone', 'Trompete', 'Flauta', 'Harmônica', 'Cavaquinho',
+  'Pandeiro', 'Cajón', 'Ukulele', 'Acordeon', 'Sanfona', 'DJ Controller',
+  'MPC', 'Launchpad', 'Theremin'
+];
+
+// Software/DAWs
+export const SOFTWARE = [
+  'Ableton Live', 'Pro Tools', 'Logic Pro', 'FL Studio', 'Cubase', 'Reaper',
+  'GarageBand', 'Studio One', 'Reason', 'Bitwig', 'Audacity', 'Adobe Audition'
+];
+
+// Musical Influences
+export const INFLUENCES = [
+  'The Beatles', 'Michael Jackson', 'Bob Marley', 'Miles Davis', 'Stevie Wonder',
+  'Caetano Veloso', 'Tom Jobim', 'Gilberto Gil', 'Chico Buarque', 'Elis Regina',
+  'João Gilberto', 'Skrillex', 'Deadmau5', 'Daft Punk', 'Calvin Harris',
+  'Eminem', 'Jay-Z', 'Kanye West', 'Kendrick Lamar', 'Drake',
+  'Led Zeppelin', 'Pink Floyd', 'Queen', 'Nirvana', 'Radiohead'
+];
+
+// Hobbies & Interests
+export const HOBBIES = [
+  'Fotografia', 'Videografia', 'Design Gráfico', 'Dança', 'Teatro', 'Culinária',
+  'Viagens', 'Leitura', 'Gaming', 'Esportes', 'Yoga', 'Meditação', 'Arte',
+  'Tecnologia', 'Moda', 'Natureza', 'Festivais', 'Cinema', 'Anime', 'Podcasts'
+];
+
+// Achievement types
+export const ACHIEVEMENTS = {
+  FIRST_CONNECTION: { title: 'Primeira Conexão', icon: '🤝', description: 'Fez sua primeira conexão' },
+  MUSIC_LOVER: { title: 'Amante da Música', icon: '🎵', description: '100+ curtidas recebidas' },
+  COLLABORATOR: { title: 'Colaborador', icon: '👥', description: '10+ colaborações' },
+  TRENDSETTER: { title: 'Trendsetter', icon: '🔥', description: 'Post em trending' },
+  WEEK_STREAK: { title: 'Ativo', icon: '⚡', description: '7 dias seguidos online' },
+  GENRE_EXPLORER: { title: 'Explorador', icon: '🌍', description: 'Conectou com 5+ gêneros diferentes' },
+  PERFECTIONIST: { title: 'Perfeccionista', icon: '⭐', description: 'Portfolio com 5 estrelas' },
+  SOCIAL_BUTTERFLY: { title: 'Borboleta Social', icon: '🦋', description: '50+ conexões' },
+  PRODUCER_PRO: { title: 'Producer Pro', icon: '🎛️', description: '20+ beats produzidos' },
+  VIRAL_HIT: { title: 'Hit Viral', icon: '💥', description: '1M+ plays em uma música' }
+};
+
+// Enhanced mock users with comprehensive profiles
 export const mockUsers = [
   {
     id: 1,
@@ -26,28 +161,41 @@ export const mockUsers = [
     personality: [PERSONALITY_TYPES.COLERICO, PERSONALITY_TYPES.SANGUINEO],
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
     coverImage: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&h=400&fit=crop',
-    bio: 'Produtor musical especializado em trap e hip-hop. 5+ anos de experiência.',
+    bio: 'Produtor musical especializado em trap e hip-hop. 5+ anos transformando ideias em hits.',
     location: 'São Paulo, Brasil',
     connections: 234,
     isOnline: true,
-    badges: ['Verificado', 'Top Producer'],
-    genres: ['Trap', 'Hip-Hop', 'R&B'],
+    level: 15,
+    xp: 2340,
+    badges: ['Verificado', 'Top Producer', 'Colaborador Ativo'],
+    achievements: ['MUSIC_LOVER', 'COLLABORATOR', 'PRODUCER_PRO'],
+    genres: [MUSIC_GENRES.TRAP, MUSIC_GENRES.HIP_HOP, MUSIC_GENRES.RNB, MUSIC_GENRES.FUNK],
+    instruments: ['MPC', 'Teclado', 'Guitar'],
+    software: ['FL Studio', 'Ableton Live', 'Pro Tools'],
+    influences: ['Kanye West', 'Metro Boomin', 'Timbaland'],
+    hobbies: ['Gaming', 'Fotografia', 'Tecnologia', 'Viagens'],
+    streak: 12,
     portfolio: [
       {
         id: 1,
         title: 'Beat Pack Vol. 3',
         type: 'album',
+        genre: MUSIC_GENRES.TRAP,
         image: 'https://images.unsplash.com/photo-1535406208535-1429839cfd13?w=300&h=300&fit=crop',
-        plays: 12500,
-        likes: 890
+        plays: 125000,
+        likes: 8900,
+        collaborators: ['MC Zinho', 'DJ Max'],
+        rating: 4.8
       },
       {
         id: 2,
         title: 'Trap Essentials',
         type: 'track',
+        genre: MUSIC_GENRES.HIP_HOP,
         image: 'https://images.unsplash.com/photo-1601856254555-a9c0ebef8af3?w=300&h=300&fit=crop',
-        plays: 8900,
-        likes: 567
+        plays: 89000,
+        likes: 5670,
+        rating: 4.6
       }
     ]
   },
@@ -63,47 +211,146 @@ export const mockUsers = [
     location: 'Rio de Janeiro, Brasil',
     connections: 156,
     isOnline: false,
-    badges: ['Artista Emergente'],
-    genres: ['MPB', 'Bossa Nova', 'Jazz'],
+    level: 12,
+    xp: 1890,
+    badges: ['Artista Emergente', 'Voz de Ouro'],
+    achievements: ['FIRST_CONNECTION', 'WEEK_STREAK', 'SOCIAL_BUTTERFLY'],
+    genres: [MUSIC_GENRES.MPB, MUSIC_GENRES.BOSSA_NOVA, MUSIC_GENRES.JAZZ, MUSIC_GENRES.SOUL],
+    instruments: ['Violão', 'Piano', 'Ukulele'],
+    software: ['GarageBand', 'Logic Pro'],
+    influences: ['Elis Regina', 'Chico Buarque', 'Caetano Veloso'],
+    hobbies: ['Leitura', 'Yoga', 'Culinária', 'Arte'],
+    streak: 5,
     portfolio: [
       {
         id: 3,
         title: 'Caminhos',
         type: 'single',
+        genre: MUSIC_GENRES.MPB,
         image: 'https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?w=300&h=300&fit=crop',
-        plays: 15600,
-        likes: 1200
+        plays: 156000,
+        likes: 12000,
+        rating: 4.9
       }
     ]
   },
   {
     id: 3,
-    name: 'João Silva',
-    username: '@joaosynth',
-    type: USER_TYPES.PRODUCER,
-    personality: [PERSONALITY_TYPES.SANGUINEO],
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-    coverImage: 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&h=400&fit=crop',
-    bio: 'Especialista em música eletrônica e synthwave. Colaborações internacionais.',
+    name: 'DJ Luna',
+    username: '@djluna',
+    type: USER_TYPES.DJ,
+    personality: [PERSONALITY_TYPES.SANGUINEO, PERSONALITY_TYPES.COLERICO],
+    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+    coverImage: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&h=400&fit=crop',
+    bio: 'DJ especializada em house e techno. Residente em clubs de BH.',
     location: 'Belo Horizonte, Brasil',
     connections: 89,
     isOnline: true,
-    badges: ['Inovador'],
-    genres: ['Synthwave', 'Eletrônica', 'Ambient'],
-    portfolio: [
-      {
-        id: 4,
-        title: 'Neon Dreams',
-        type: 'album',
-        image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=300&h=300&fit=crop',
-        plays: 22100,
-        likes: 1890
-      }
-    ]
+    level: 8,
+    xp: 1200,
+    badges: ['Night Queen', 'Dancefloor Killer'],
+    achievements: ['TRENDSETTER', 'GENRE_EXPLORER'],
+    genres: [MUSIC_GENRES.HOUSE, MUSIC_GENRES.TECHNO, MUSIC_GENRES.ELECTRONIC, MUSIC_GENRES.EDM],
+    instruments: ['DJ Controller', 'Launchpad', 'Sintetizador'],
+    software: ['Serato', 'Virtual DJ', 'Ableton Live'],
+    influences: ['Carl Cox', 'Charlotte de Witte', 'Amelie Lens'],
+    hobbies: ['Dança', 'Festivais', 'Moda', 'Viagens'],
+    streak: 3,
+    portfolio: []
+  },
+  {
+    id: 4,
+    name: 'João Folk',
+    username: '@joaofolk',
+    type: USER_TYPES.INSTRUMENTALIST,
+    personality: [PERSONALITY_TYPES.FLEUMATICO, PERSONALITY_TYPES.MELANCOLICO],
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+    coverImage: 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&h=400&fit=crop',
+    bio: 'Violonista fingerstyle e compositor. Música instrumental brasileira.',
+    location: 'Florianópolis, Brasil',
+    connections: 203,
+    isOnline: false,
+    level: 18,
+    xp: 3200,
+    badges: ['Mestre do Violão', 'Compositor'],
+    achievements: ['PERFECTIONIST', 'MUSIC_LOVER', 'VIRAL_HIT'],
+    genres: [MUSIC_GENRES.FOLK, MUSIC_GENRES.MPB, MUSIC_GENRES.CLASSICAL, MUSIC_GENRES.BOSSA_NOVA],
+    instruments: ['Violão', 'Cavaquinho', 'Bandolim'],
+    software: ['Reaper', 'Audacity'],
+    influences: ['Yamandu Costa', 'Baden Powell', 'Egberto Gismonti'],
+    hobbies: ['Natureza', 'Meditação', 'Leitura', 'Fotografia'],
+    streak: 0,
+    portfolio: []
   }
 ];
 
-// Mock feed posts
+// Enhanced suggestions with more diversity
+export const mockSuggestions = [
+  {
+    id: 5,
+    name: 'Ana Reggae',
+    username: '@anareggae',
+    type: USER_TYPES.VOCALIST,
+    personality: [PERSONALITY_TYPES.SANGUINEO, PERSONALITY_TYPES.COLERICO],
+    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+    bio: 'Cantora de reggae e reggaeton. Voz marcante, letras conscientes.',
+    location: 'Salvador, Brasil',
+    connections: 67,
+    level: 6,
+    genres: [MUSIC_GENRES.REGGAE, MUSIC_GENRES.REGGAETON, MUSIC_GENRES.AFROBEAT],
+    instruments: ['Vocal'],
+    influences: ['Bob Marley', 'Lauryn Hill', 'Manu Chao'],
+    hobbies: ['Dança', 'Ativismo', 'Capoeira'],
+    compatibility: 85,
+    commonInterests: ['Dança', 'Ativismo social', 'Música brasileira'],
+    mutualConnections: 12
+  },
+  {
+    id: 6,
+    name: 'Pedro Eletrônico',
+    username: '@pedrosynth',
+    type: USER_TYPES.PRODUCER,
+    personality: [PERSONALITY_TYPES.MELANCOLICO, PERSONALITY_TYPES.FLEUMATICO],
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
+    bio: 'Produtor de música eletrônica experimental. Soundscapes únicos.',
+    location: 'Porto Alegre, Brasil',
+    connections: 123,
+    level: 14,
+    genres: [MUSIC_GENRES.EXPERIMENTAL, MUSIC_GENRES.AMBIENT, MUSIC_GENRES.SYNTHWAVE],
+    instruments: ['Sintetizador', 'Theremin', 'Modular Synth'],
+    software: ['Bitwig', 'VCV Rack', 'Reason'],
+    influences: ['Aphex Twin', 'Brian Eno', 'Boards of Canada'],
+    hobbies: ['Tecnologia', 'Cinema', 'Arte digital'],
+    compatibility: 78,
+    commonInterests: ['Tecnologia', 'Experimentação sonora'],
+    mutualConnections: 8
+  }
+];
+
+// Trending topics with more diversity
+export const trendingTopics = [
+  { tag: '#TrapBeats', posts: '2.3k', growth: '+15%', genre: MUSIC_GENRES.TRAP },
+  { tag: '#MPBModerna', posts: '1.8k', growth: '+8%', genre: MUSIC_GENRES.MPB },
+  { tag: '#Synthwave', posts: '1.2k', growth: '+22%', genre: MUSIC_GENRES.SYNTHWAVE },
+  { tag: '#Colaboração', posts: '957', growth: '+12%', genre: null },
+  { tag: '#LoFiBeats', posts: '834', growth: '+5%', genre: MUSIC_GENRES.LO_FI_HIP_HOP },
+  { tag: '#Reggaeton', posts: '789', growth: '+18%', genre: MUSIC_GENRES.REGGAETON },
+  { tag: '#FunkCarioca', posts: '654', growth: '+25%', genre: MUSIC_GENRES.FUNK_CARIOCA },
+  { tag: '#IndieRock', posts: '543', growth: '+10%', genre: MUSIC_GENRES.INDIE_ROCK },
+  { tag: '#KPop', posts: '432', growth: '+30%', genre: MUSIC_GENRES.K_POP },
+  { tag: '#Sertanejo', posts: '398', growth: '+7%', genre: MUSIC_GENRES.SERTANEJO }
+];
+
+// Daily challenges for gamification
+export const dailyChallenges = [
+  { id: 1, title: 'Conecte com 3 novos artistas', reward: 50, progress: 1, target: 3, icon: '🤝' },
+  { id: 2, title: 'Curta 10 posts diferentes', reward: 20, progress: 7, target: 10, icon: '❤️' },
+  { id: 3, title: 'Compartilhe um projeto seu', reward: 30, progress: 0, target: 1, icon: '📤' },
+  { id: 4, title: 'Comente em 5 posts', reward: 25, progress: 2, target: 5, icon: '💬' },
+  { id: 5, title: 'Descubra um novo gênero', reward: 40, progress: 0, target: 1, icon: '🎵' }
+];
+
+// Enhanced feed posts with more interaction
 export const mockPosts = [
   {
     id: 1,
@@ -111,214 +358,249 @@ export const mockPosts = [
     user: mockUsers[0],
     type: 'track',
     title: 'Nova faixa no estúdio! 🔥',
-    description: 'Acabei de terminar este beat trap. O que acham da vibe?',
+    description: 'Acabei de terminar este beat trap com influências de funk carioca. O que acham da fusão?',
     media: {
       type: 'audio',
       url: 'https://images.unsplash.com/photo-1535406208535-1429839cfd13?w=600&h=400&fit=crop',
-      duration: '2:34'
+      duration: '2:34',
+      waveform: true
     },
-    likes: 89,
-    comments: 23,
-    shares: 12,
+    likes: 189,
+    comments: 43,
+    shares: 22,
+    plays: 1250,
     timestamp: '2h',
-    genres: ['Trap', 'Hip-Hop']
+    genres: [MUSIC_GENRES.TRAP, MUSIC_GENRES.FUNK_CARIOCA],
+    mood: 'energetic',
+    isLiked: false,
+    hasNewComments: true,
+    trending: true
   },
   {
     id: 2,
     userId: 2,
     user: mockUsers[1],
     type: 'collaboration',
-    title: 'Procurando produtor para parceria',
-    description: 'Tenho algumas composições prontas e estou procurando um produtor para dar vida a elas. Interessados, me chamem!',
+    title: 'Procurando guitarrista para dueto de bossa nova 🎸',
+    description: 'Tenho uma composição linda pronta e preciso de um guitarrista que entenda a alma da bossa nova. Quem topa essa?',
     media: {
       type: 'image',
       url: 'https://images.unsplash.com/photo-1548502632-6b93092aad0b?w=600&h=400&fit=crop'
     },
-    likes: 156,
-    comments: 45,
-    shares: 28,
+    likes: 256,
+    comments: 65,
+    shares: 38,
     timestamp: '5h',
-    genres: ['MPB', 'Bossa Nova']
+    genres: [MUSIC_GENRES.BOSSA_NOVA, MUSIC_GENRES.MPB],
+    mood: 'mellow',
+    isLiked: true,
+    collaboration: {
+      seeking: 'Guitarrista',
+      style: 'Bossa Nova',
+      level: 'Intermediário+'
+    }
   },
   {
     id: 3,
     userId: 3,
     user: mockUsers[2],
     type: 'achievement',
-    title: 'Milhão de plays alcançado! 🎉',
-    description: 'Meu álbum "Neon Dreams" acaba de atingir 1 milhão de reproduções. Obrigado a todos!',
+    title: 'Set no Warung Beach Club foi épico! 🎉',
+    description: 'Primeira vez tocando no Warung e a pista estava pegando fogo! Obrigada a todos que curtiram meu set de progressive house!',
     media: {
-      type: 'image',
-      url: 'https://images.unsplash.com/photo-1496115965489-21be7e6e59a0?w=600&h=400&fit=crop'
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1496115965489-21be7e6e59a0?w=600&h=400&fit=crop',
+      thumbnail: 'https://images.unsplash.com/photo-1496115965489-21be7e6e59a0?w=600&h=400&fit=crop'
     },
-    likes: 234,
-    comments: 67,
-    shares: 45,
+    likes: 434,
+    comments: 87,
+    shares: 65,
     timestamp: '1d',
-    genres: ['Synthwave', 'Eletrônica']
+    genres: [MUSIC_GENRES.HOUSE, MUSIC_GENRES.TECHNO],
+    mood: 'euphoric',
+    isLiked: false,
+    venue: 'Warung Beach Club',
+    achievement: 'FIRST_MAJOR_GIG'
   }
 ];
 
-// Mock personality questions (first 10 of 22)
-export const personalityQuestions = [
-  {
-    id: 1,
-    question: 'Quais são seus hobbies?',
-    type: 'text',
-    category: 'interests'
+// Personality compatibility matrix with enhanced scoring
+export const personalityCompatibility = {
+  [PERSONALITY_TYPES.COLERICO]: {
+    [PERSONALITY_TYPES.FLEUMATICO]: 0.92,
+    [PERSONALITY_TYPES.SANGUINEO]: 0.85,
+    [PERSONALITY_TYPES.MELANCOLICO]: 0.68,
+    [PERSONALITY_TYPES.COLERICO]: 0.45
   },
-  {
-    id: 2,
-    question: 'Qual é a sua maior paixão?',
-    type: 'text',
-    category: 'passion'
+  [PERSONALITY_TYPES.FLEUMATICO]: {
+    [PERSONALITY_TYPES.COLERICO]: 0.92,
+    [PERSONALITY_TYPES.MELANCOLICO]: 0.88,
+    [PERSONALITY_TYPES.SANGUINEO]: 0.75,
+    [PERSONALITY_TYPES.FLEUMATICO]: 0.65
   },
-  {
-    id: 3,
-    question: 'Qual é o seu maior sonho?',
-    type: 'text', 
-    category: 'dreams'
+  [PERSONALITY_TYPES.MELANCOLICO]: {
+    [PERSONALITY_TYPES.SANGUINEO]: 0.90,
+    [PERSONALITY_TYPES.FLEUMATICO]: 0.88,
+    [PERSONALITY_TYPES.COLERICO]: 0.68,
+    [PERSONALITY_TYPES.MELANCOLICO]: 0.55
   },
-  {
-    id: 4,
-    question: 'Qual é o seu maior medo?',
-    type: 'text',
-    category: 'fears'
-  },
-  {
-    id: 5,
-    question: 'Qual é o seu livro ou filme preferido?',
-    type: 'text',
-    category: 'entertainment'
-  },
-  {
-    id: 6,
-    question: 'Que tipo de conteúdo você consome nas redes sociais?',
-    type: 'multiple',
-    options: ['Música', 'Comédia', 'Educacional', 'Notícias', 'Arte', 'Tecnologia'],
-    category: 'social_media'
-  },
-  {
-    id: 7,
-    question: 'O que você queria ser quando era pequeno?',
-    type: 'text',
-    category: 'childhood'
-  },
-  {
-    id: 8,
-    question: 'Como você acha que seus pais descreveriam você?',
-    type: 'text',
-    category: 'family_perception'
-  },
-  {
-    id: 9,
-    question: 'Você se considera uma pessoa feliz?',
-    type: 'scale',
-    scale: { min: 1, max: 10 },
-    category: 'happiness'
-  },
-  {
-    id: 10,
-    question: 'Como você lida com o estresse no trabalho?',
-    type: 'multiple',
-    options: ['Pausas regulares', 'Exercício', 'Converso com alguém', 'Trabalho mais devagar', 'Música', 'Meditação'],
-    category: 'stress_management'
+  [PERSONALITY_TYPES.SANGUINEO]: {
+    [PERSONALITY_TYPES.MELANCOLICO]: 0.90,
+    [PERSONALITY_TYPES.COLERICO]: 0.85,
+    [PERSONALITY_TYPES.FLEUMATICO]: 0.75,
+    [PERSONALITY_TYPES.SANGUINEO]: 0.60
   }
-];
+};
 
-// Mock connection suggestions
-export const mockSuggestions = [
-  {
-    id: 4,
-    name: 'Ana Beatriz',
-    username: '@anabeats',
-    type: USER_TYPES.ARTIST,
-    personality: [PERSONALITY_TYPES.SANGUINEO, PERSONALITY_TYPES.COLERICO],
-    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
-    bio: 'Rapper e letrista. Procurando produtores para novos projetos.',
-    location: 'Salvador, Brasil',
-    connections: 67,
-    genres: ['Rap', 'Hip-Hop'],
-    compatibility: 85
-  },
-  {
-    id: 5,
-    name: 'Pedro Costa',
-    username: '@pedrodrums',
-    type: USER_TYPES.PRODUCER,
-    personality: [PERSONALITY_TYPES.FLEUMATICO, PERSONALITY_TYPES.MELANCOLICO],
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
-    bio: 'Baterista e produtor musical. Especialista em rock e metal.',
-    location: 'Porto Alegre, Brasil',
-    connections: 123,
-    genres: ['Rock', 'Metal', 'Alternative'],
-    compatibility: 78
-  }
-];
+// Genre compatibility for cross-pollination
+export const genreCompatibility = {
+  [MUSIC_GENRES.TRAP]: [MUSIC_GENRES.HIP_HOP, MUSIC_GENRES.RNB, MUSIC_GENRES.ELECTRONIC],
+  [MUSIC_GENRES.MPB]: [MUSIC_GENRES.BOSSA_NOVA, MUSIC_GENRES.JAZZ, MUSIC_GENRES.SAMBA],
+  [MUSIC_GENRES.ELECTRONIC]: [MUSIC_GENRES.SYNTHWAVE, MUSIC_GENRES.HOUSE, MUSIC_GENRES.AMBIENT],
+  [MUSIC_GENRES.ROCK]: [MUSIC_GENRES.ALTERNATIVE, MUSIC_GENRES.INDIE_ROCK, MUSIC_GENRES.METAL],
+  [MUSIC_GENRES.REGGAE]: [MUSIC_GENRES.REGGAETON, MUSIC_GENRES.AFROBEAT, MUSIC_GENRES.DANCEHALL]
+};
 
-// Mock services/marketplace
+// Mock services with enhanced categories
 export const mockServices = [
   {
     id: 1,
     providerId: 1,
     provider: mockUsers[0],
     title: 'Produção Musical Completa',
-    description: 'Produção completa do seu track, incluindo mix e master.',
+    description: 'Produção completa do seu track, incluindo composição, arranjo, mix e master profissional.',
     price: 500,
     category: 'production',
     rating: 4.9,
     reviews: 67,
-    deliveryTime: '7 dias'
+    deliveryTime: '7 dias',
+    genres: [MUSIC_GENRES.TRAP, MUSIC_GENRES.HIP_HOP, MUSIC_GENRES.RNB],
+    includes: ['Composição', 'Arranjo', 'Mix', 'Master', '3 Revisões']
   },
   {
     id: 2,
     providerId: 2,
     provider: mockUsers[1],
-    title: 'Composição de Letras',
-    description: 'Criação de letras personalizadas para seus projetos musicais.',
+    title: 'Composição de Letras e Melodias',
+    description: 'Criação de letras personalizadas e melodias cativantes para seus projetos musicais.',
     price: 200,
-    category: 'lyrics',
+    category: 'composition',
     rating: 4.7,
     reviews: 34,
-    deliveryTime: '3 dias'
+    deliveryTime: '3 dias',
+    genres: [MUSIC_GENRES.MPB, MUSIC_GENRES.BOSSA_NOVA, MUSIC_GENRES.POP],
+    includes: ['Letra completa', 'Melodia', 'Lead sheet', '2 Revisões']
   }
 ];
 
-// Personality compatibility matrix
-export const personalityCompatibility = {
-  [PERSONALITY_TYPES.COLERICO]: {
-    [PERSONALITY_TYPES.FLEUMATICO]: 0.9,
-    [PERSONALITY_TYPES.SANGUINEO]: 0.8,
-    [PERSONALITY_TYPES.MELANCOLICO]: 0.6,
-    [PERSONALITY_TYPES.COLERICO]: 0.4
+// Enhanced personality questions with more depth
+export const personalityQuestions = [
+  {
+    id: 1,
+    question: 'Quais são seus hobbies favoritos?',
+    type: 'multiple',
+    options: HOBBIES.slice(0, 10),
+    category: 'interests'
   },
-  [PERSONALITY_TYPES.FLEUMATICO]: {
-    [PERSONALITY_TYPES.COLERICO]: 0.9,
-    [PERSONALITY_TYPES.MELANCOLICO]: 0.8,
-    [PERSONALITY_TYPES.SANGUINEO]: 0.7,
-    [PERSONALITY_TYPES.FLEUMATICO]: 0.6
+  {
+    id: 2,
+    question: 'Qual é a sua maior paixão musical?',
+    type: 'text',
+    category: 'passion'
   },
-  [PERSONALITY_TYPES.MELANCOLICO]: {
-    [PERSONALITY_TYPES.SANGUINEO]: 0.9,
-    [PERSONALITY_TYPES.FLEUMATICO]: 0.8,
-    [PERSONALITY_TYPES.COLERICO]: 0.6,
-    [PERSONALITY_TYPES.MELANCOLICO]: 0.5
+  {
+    id: 3,
+    question: 'Qual é o seu maior sonho na música?',
+    type: 'text', 
+    category: 'dreams'
   },
-  [PERSONALITY_TYPES.SANGUINEO]: {
-    [PERSONALITY_TYPES.MELANCOLICO]: 0.9,
-    [PERSONALITY_TYPES.COLERICO]: 0.8,
-    [PERSONALITY_TYPES.FLEUMATICO]: 0.7,
-    [PERSONALITY_TYPES.SANGUINEO]: 0.6
+  {
+    id: 4,
+    question: 'Como você se comporta em grupos musicais?',
+    type: 'single',
+    options: [
+      'Assumo a liderança naturalmente',
+      'Contribuo com ideias mas não lidero',
+      'Prefiro seguir as direções dos outros',
+      'Observo muito antes de participar'
+    ],
+    category: 'social_behavior'
+  },
+  {
+    id: 5,
+    question: 'Que tipo de ambiente criativo te inspira mais?',
+    type: 'single',
+    options: [
+      'Estúdios modernos e high-tech',
+      'Ambientes aconchegantes e íntimos',
+      'Espaços abertos e naturais',
+      'Lugares movimentados e cheios de energia'
+    ],
+    category: 'environment'
+  },
+  {
+    id: 6,
+    question: 'Como você lida com críticas ao seu trabalho?',
+    type: 'single',
+    options: [
+      'Uso como combustível para melhorar',
+      'Analiso cuidadosamente cada ponto',
+      'Busco equilibrio e mediação',
+      'Compartilho e discuto com outros'
+    ],
+    category: 'feedback_handling'
+  },
+  {
+    id: 7,
+    question: 'Quais instrumentos você toca ou gostaria de aprender?',
+    type: 'multiple',
+    options: INSTRUMENTS.slice(0, 12),
+    category: 'instruments'
+  },
+  {
+    id: 8,
+    question: 'Qual seu nível de experiência em produção musical?',
+    type: 'scale',
+    scale: { min: 1, max: 10 },
+    category: 'experience'
+  },
+  {
+    id: 9,
+    question: 'Que gêneros musicais você mais escuta?',
+    type: 'multiple',
+    options: Object.values(MUSIC_GENRES).slice(0, 15),
+    category: 'musical_taste'
+  },
+  {
+    id: 10,
+    question: 'Como você se energiza depois de um dia difícil?',
+    type: 'single',
+    options: [
+      'Fazendo música ou tocando',
+      'Ouvindo música e relaxando',
+      'Socializando com amigos',
+      'Ficando sozinho em reflexão'
+    ],
+    category: 'energy_source'
   }
-};
+];
 
 export default {
   mockUsers,
   mockPosts,
-  personalityQuestions,
   mockSuggestions,
   mockServices,
+  personalityQuestions,
+  trendingTopics,
+  dailyChallenges,
   PERSONALITY_TYPES,
   USER_TYPES,
-  personalityCompatibility
+  MUSIC_GENRES,
+  INSTRUMENTS,
+  SOFTWARE,
+  INFLUENCES,
+  HOBBIES,
+  ACHIEVEMENTS,
+  personalityCompatibility,
+  genreCompatibility
 };
