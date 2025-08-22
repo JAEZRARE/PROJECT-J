@@ -241,18 +241,32 @@ class SecurityService:
     
     def check_login_attempts(self, email: str) -> Dict[str, Any]:
         """Check and manage login attempts"""
-        key = f"login_attempts:{email}"
-        attempts = redis_client.get(key)
-        attempts = int(attempts) if attempts else 0
-        
-        lockout_key = f"lockout:{email}"
-        is_locked = redis_client.get(lockout_key)
-        
-        return {
-            'attempts': attempts,
-            'is_locked': bool(is_locked),
-            'remaining_attempts': max(0, self.config.MAX_LOGIN_ATTEMPTS - attempts)
-        }
+        if not redis_client:
+            return {
+                'attempts': 0,
+                'is_locked': False,
+                'remaining_attempts': self.config.MAX_LOGIN_ATTEMPTS
+            }
+            
+        try:
+            key = f"login_attempts:{email}"
+            attempts = redis_client.get(key)
+            attempts = int(attempts) if attempts else 0
+            
+            lockout_key = f"lockout:{email}"
+            is_locked = redis_client.get(lockout_key)
+            
+            return {
+                'attempts': attempts,
+                'is_locked': bool(is_locked),
+                'remaining_attempts': max(0, self.config.MAX_LOGIN_ATTEMPTS - attempts)
+            }
+        except Exception:
+            return {
+                'attempts': 0,
+                'is_locked': False,
+                'remaining_attempts': self.config.MAX_LOGIN_ATTEMPTS
+            }
     
     def record_login_attempt(self, email: str, success: bool, ip_address: str):
         """Record login attempt"""
