@@ -271,7 +271,7 @@ export const enhancedStories = [
   {
     id: 'story001',
     user: {
-      id: 1,
+      id: '1',
       name: 'Carlos Rodriguez',
       username: '@carlosbeats',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop'
@@ -284,48 +284,14 @@ export const enhancedStories = [
           background: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=400&h=600&fit=crop',
           music: {
             title: 'Beat em Construção 🔥',
-            waveform: true,
-            preview_url: '/audio/preview.mp3'
+            artist: 'Carlos Rodriguez'
           },
-          text: 'Criando o próximo hit no estúdio',
-          stickers: [
-            { type: 'music_note', position: { x: 50, y: 30 } },
-            { type: 'fire', position: { x: 80, y: 70 } }
-          ]
+          text: 'Criando o próximo hit no estúdio'
         },
         duration: 8000,
         timestamp: '2h',
         views: 234,
-        likes: 45,
-        reactions: {
-          fire: 12,
-          love: 8,
-          wow: 5,
-          clap: 20
-        }
-      },
-      
-      {
-        id: 's002',
-        type: 'brand_campaign',
-        content: {
-          background: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=600&fit=crop',
-          brand: {
-            name: 'Roland Music',
-            logo: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=60&h=60&fit=crop'
-          },
-          text: 'Parceria incrível com @Roland! Novo FANTOM chegou 🎹',
-          cta: {
-            text: 'Ver Ofertas',
-            url: 'https://roland.com'
-          },
-          discount_code: 'CARLOS20'
-        },
-        duration: 6000,
-        timestamp: '1h',
-        views: 456,
-        likes: 67,
-        is_sponsored: true
+        likes: 45
       }
     ]
   },
@@ -333,34 +299,28 @@ export const enhancedStories = [
   {
     id: 'story002',
     user: {
-      id: 2,
+      id: '2',
       name: 'Maria Santos',
       username: '@mariasounds',
       avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b632?w=60&h=60&fit=crop'
     },
     stories: [
       {
-        id: 's003',
+        id: 's002',
         type: 'event_promotion',
         content: {
           background: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=400&h=600&fit=crop',
+          text: 'Nos vemos amanhã! Ingressos ainda disponíveis 🎤',
           event: {
             name: 'Noite da MPB',
             date: '15 FEV',
-            venue: 'Teatro Municipal',
-            city: 'Rio de Janeiro'
-          },
-          text: 'Nos vemos amanhã! Ingressos ainda disponíveis 🎤',
-          location: {
-            name: 'Teatro Municipal do Rio',
-            coordinates: { lat: -22.9068, lng: -43.1729 }
+            venue: 'Teatro Municipal'
           }
         },
         duration: 7000,
         timestamp: '4h',
         views: 189,
-        likes: 34,
-        swipe_ups: 23
+        likes: 34
       }
     ]
   }
