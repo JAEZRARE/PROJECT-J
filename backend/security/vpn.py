@@ -22,6 +22,10 @@ class VPNServer(BaseModel):
     ping_ms: int
     is_active: bool
     max_bandwidth_mbps: int
+    score: float = 0.0  # Add score field for server ranking
+    
+    class Config:
+        validate_assignment = True  # Allow field assignment after creation
 
 class VPNConnection(BaseModel):
     user_id: str
