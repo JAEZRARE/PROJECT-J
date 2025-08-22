@@ -37,7 +37,7 @@ const Header = () => {
   const messages = 2;
 
   return (
-    <header className="bg-white border-b border-gray-200 px-4 lg:px-8 py-3 sticky top-0 z-50">
+    <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 lg:px-8 py-3 sticky top-0 z-50 transition-colors duration-300">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
         {/* Logo */}
         <Link to="/" className="flex items-center space-x-2 group">
@@ -45,8 +45,8 @@ const Header = () => {
             <Music className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-gray-900">TUNE LINK</h1>
-            <p className="text-xs text-gray-500">Connect & Create</p>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">TUNE LINK</h1>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Connect & Create</p>
           </div>
         </Link>
 
@@ -58,15 +58,23 @@ const Header = () => {
             placeholder="Buscar artistas, produtores, projetos..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 bg-gray-50 border-gray-200 focus:bg-white transition-colors"
+            className="pl-10 bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 focus:bg-white dark:focus:bg-gray-600 transition-colors"
           />
         </div>
 
         {/* Navigation & Actions */}
         <div className="flex items-center space-x-4">
+          {/* Level Display - Compact */}
+          <div className="hidden lg:block">
+            <LevelDisplay userXP={2340} className="max-w-48" />
+          </div>
+
+          {/* Theme Toggle */}
+          <ThemeToggle />
+
           {/* Notifications */}
-          <Button variant="ghost" size="sm" className="relative hover:bg-gray-100">
-            <Bell className="w-5 h-5 text-gray-600" />
+          <Button variant="ghost" size="sm" className="relative hover:bg-gray-100 dark:hover:bg-gray-700">
+            <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
             {notifications > 0 && (
               <Badge variant="destructive" className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-xs p-0">
                 {notifications}
@@ -75,8 +83,8 @@ const Header = () => {
           </Button>
 
           {/* Messages */}
-          <Button variant="ghost" size="sm" className="relative hover:bg-gray-100">
-            <MessageCircle className="w-5 h-5 text-gray-600" />
+          <Button variant="ghost" size="sm" className="relative hover:bg-gray-100 dark:hover:bg-gray-700">
+            <MessageCircle className="w-5 h-5 text-gray-600 dark:text-gray-300" />
             {messages > 0 && (
               <Badge variant="destructive" className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-xs p-0">
                 {messages}
@@ -87,20 +95,20 @@ const Header = () => {
           {/* User Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="p-1 hover:bg-gray-100 rounded-full">
+              <Button variant="ghost" className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">
                 <div className="flex items-center space-x-2">
                   <div className="relative">
-                    <Avatar className="w-8 h-8 border-2 border-white shadow-sm">
+                    <Avatar className="w-8 h-8 border-2 border-white dark:border-gray-700 shadow-sm">
                       <AvatarImage src={currentUser.avatar} alt={currentUser.name} />
                       <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                     {currentUser.isOnline && (
-                      <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+                      <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 border-2 border-white dark:border-gray-700 rounded-full"></div>
                     )}
                   </div>
                   <div className="hidden lg:block text-left">
-                    <p className="text-sm font-medium text-gray-900">{currentUser.name}</p>
-                    <p className="text-xs text-gray-500">{currentUser.username}</p>
+                    <p className="text-sm font-medium text-gray-900 dark:text-gray-100">{currentUser.name}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{currentUser.username}</p>
                   </div>
                 </div>
               </Button>
@@ -132,7 +140,7 @@ const Header = () => {
             placeholder="Buscar..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 bg-gray-50 border-gray-200"
+            className="pl-10 bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600"
           />
         </div>
       </div>
