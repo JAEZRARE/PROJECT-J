@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Optimize TUNE LINK application code by removing unnecessary components and simplifying mock data without losing quality"
+user_problem_statement: "Finalizar projeto TUNE LINK com testes completos de todas as funcionalidades para lançamento em produção com máxima qualidade"
 
 backend:
   - task: "Backend Services Running"
