@@ -220,18 +220,24 @@ class SecurityService:
     
     def check_rate_limit(self, identifier: str, action: str, limit: int, window: int = 60) -> bool:
         """Check if action is rate limited"""
-        key = f"rate_limit:{action}:{identifier}"
-        current = redis_client.get(key)
-        
-        if current is None:
-            redis_client.setex(key, window, 1)
+        if not redis_client:
+            return True  # Allow if Redis not available
+            
+        try:
+            key = f"rate_limit:{action}:{identifier}"
+            current = redis_client.get(key)
+            
+            if current is None:
+                redis_client.setex(key, window, 1)
+                return True
+            
+            if int(current) >= limit:
+                return False
+            
+            redis_client.incr(key)
             return True
-        
-        if int(current) >= limit:
-            return False
-        
-        redis_client.incr(key)
-        return True
+        except Exception:
+            return True  # Allow if Redis fails
     
     def check_login_attempts(self, email: str) -> Dict[str, Any]:
         """Check and manage login attempts"""
