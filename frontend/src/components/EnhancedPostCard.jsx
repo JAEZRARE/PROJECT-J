@@ -26,7 +26,8 @@ import {
   Gift,
   Eye,
   PlayCircle,
-  User
+  User,
+  Bell
 } from 'lucide-react';
 import { POST_TYPES, EVENT_TYPES } from '../data/enhancedMock';
 
