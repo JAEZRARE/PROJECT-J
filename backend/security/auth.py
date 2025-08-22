@@ -370,9 +370,13 @@ class SecurityService:
             'details': details
         }
         
-        # Store in Redis for real-time monitoring
-        redis_client.lpush("security_events", str(event))
-        redis_client.ltrim("security_events", 0, 999)  # Keep last 1000 events
+        if redis_client:
+            try:
+                # Store in Redis for real-time monitoring
+                redis_client.lpush("security_events", str(event))
+                redis_client.ltrim("security_events", 0, 999)  # Keep last 1000 events
+            except Exception:
+                pass  # Fail silently if Redis operations fail
         
         # TODO: Also store in database for permanent record
     
