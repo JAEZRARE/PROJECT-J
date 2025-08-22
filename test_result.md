@@ -309,16 +309,13 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Homepage Components"
-    - "Enhanced Feed System"
-    - "Stories Feature"
     - "Gamification System"
-    - "Navigation & Routing"
     - "Theme System"
-    - "Responsive Design"
-  stuck_tasks: []
-  test_all: true
-  test_priority: "high_first"
+  stuck_tasks:
+    - "Gamification System"
+    - "Theme System"
+  test_all: false
+  test_priority: "stuck_first"
 
 agent_communication:
   - agent: "main"
