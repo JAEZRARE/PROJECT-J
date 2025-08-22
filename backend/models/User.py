@@ -53,8 +53,8 @@ class ConnectionRequest(BaseModel):
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class UserPreferences(BaseModel):
-    theme: str = Field(default="light", regex="^(light|dark|auto)$")
-    language: str = Field(default="pt", regex="^(pt|en|es|fr|de)$")
+    theme: str = Field(default="light", pattern="^(light|dark|auto)$")
+    language: str = Field(default="pt", pattern="^(pt|en|es|fr|de)$")
     notifications: Dict[str, bool] = Field(default_factory=lambda: {
         "email": True,
         "push": True,
