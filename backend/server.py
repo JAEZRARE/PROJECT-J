@@ -430,6 +430,7 @@ async def refresh_token(request: Request, refresh_token: str):
 @api_router.post("/auth/logout")
 async def logout(current_user: User = Depends(get_current_user), credentials = Depends(security_bearer)):
     """Secure logout with token revocation"""
+    global database
     try:
         # Revoke tokens
         security_service.revoke_token(credentials.credentials, current_user.id)
