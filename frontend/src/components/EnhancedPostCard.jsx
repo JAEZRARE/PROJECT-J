@@ -20,13 +20,11 @@ import {
   TrendingUp,
   Award,
   Music,
-  ShoppingCart,
   Zap,
   Radio,
   Gift,
   Eye,
   PlayCircle,
-  User,
   Bell
 } from 'lucide-react';
 import { POST_TYPES, EVENT_TYPES } from '../data/enhancedMock';
