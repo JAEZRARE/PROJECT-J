@@ -1,100 +1,80 @@
 {
   "total_tests": 20,
-  "passed": 0,
-  "failed": 20,
+  "passed": 8,
+  "failed": 12,
   "errors": [
-    "API Root Endpoint: Status: 500, Features: 0",
-    "Health Check: Status: None, DB: None, Redis: None",
-    "User Registration: Status: 500, Error: Unknown error",
-    "User Login: Status: 500, Token received: False",
-    "Password Validation - 123456: Status: 500 (should be 400 for weak password)",
-    "Password Validation - password: Status: 500 (should be 400 for weak password)",
-    "Password Validation - abc123: Status: 500 (should be 400 for weak password)",
-    "Password Validation - Password: Status: 500 (should be 400 for weak password)",
-    "Password Validation - Password123: Status: 500 (should be 400 for weak password)",
+    "API Root Endpoint: Exception: 400, message:\n  Can not decode content-encoding: gzip",
+    "Health Check: Exception: 400, message:\n  Can not decode content-encoding: gzip",
+    "User Registration: Exception: 400, message:\n  Can not decode content-encoding: gzip",
+    "User Login: Exception: 400, message:\n  Can not decode content-encoding: gzip",
     "Rate Limiting: Rate limiting triggered: False, Responses: [500, 500, 500, 500, 500]",
-    "Security Headers: Security headers present: 0/4 - []",
     "Authenticated Endpoints: No access token available",
     "Profile Update: No access token available",
     "VPN Endpoints: No access token available",
     "Security Endpoints: No access token available",
     "Token Refresh: No access token available",
     "User Logout: No access token available",
-    "Error Handling - Invalid Endpoint: Status: 500, Expected: 404",
-    "Error Handling - Unauthorized Access: Status: 500, Expected: 401",
-    "Error Handling - Invalid JSON: Status: 500, Expected: 422"
+    "Error Handling - Unauthorized Access: Status: 403, Expected: 401"
   ],
   "details": {
     "API Root Endpoint": {
       "status": "FAIL",
-      "details": "Status: 500, Features: 0",
-      "response": {
-        "error": "Internal server error",
-        "request_id": "secure"
-      }
+      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
+      "response": null
     },
     "Health Check": {
       "status": "FAIL",
-      "details": "Status: None, DB: None, Redis: None",
-      "response": {
-        "error": "Internal server error",
-        "request_id": "secure"
-      }
+      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
+      "response": null
     },
     "User Registration": {
       "status": "FAIL",
-      "details": "Status: 500, Error: Unknown error",
-      "response": {
-        "error": "Internal server error",
-        "request_id": "secure"
-      }
+      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
+      "response": null
     },
     "User Login": {
       "status": "FAIL",
-      "details": "Status: 500, Token received: False",
-      "response": {
-        "status": 500,
-        "has_token": false
-      }
+      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
+      "response": null
     },
     "Password Validation - 123456": {
-      "status": "FAIL",
-      "details": "Status: 500 (should be 400 for weak password)",
+      "status": "PASS",
+      "details": "Status: 400 (should be 400 for weak password)",
       "response": {
         "password": "123456",
-        "status": 500
+        "status": 400
       }
     },
     "Password Validation - password": {
-      "status": "FAIL",
-      "details": "Status: 500 (should be 400 for weak password)",
+      "status": "PASS",
+      "details": "Status: 400 (should be 400 for weak password)",
       "response": {
         "password": "password",
-        "status": 500
+        "status": 400
       }
     },
     "Password Validation - abc123": {
-      "status": "FAIL",
-      "details": "Status: 500 (should be 400 for weak password)",
+      "status": "PASS",
+      "details": "Status: 400 (should be 400 for weak password)",
       "response": {
         "password": "abc123",
-        "status": 500
+        "status": 400
       }
     },
     "Password Validation - Password": {
-      "status": "FAIL",
-      "details": "Status: 500 (should be 400 for weak password)",
+      "status": "PASS",
+      "details": "Status: 400 (should be 400 for weak password)",
       "response": {
         "password": "Password",
-        "status": 500
+        "status": 400
       }
     },
     "Password Validation - Password123": {
-      "status": "FAIL",
-      "details": "Status: 500 (should be 400 for weak password)",
+      "status": "PASS",
+      "details": "Status: 400 (should be 400 for weak password)",
       "response": {
         "password": "Password123",
-        "status": 500
+        "status": 400
       }
     },
     "Rate Limiting": {
@@ -121,11 +101,16 @@
       }
     },
     "Security Headers": {
-      "status": "FAIL",
-      "details": "Security headers present: 0/4 - []",
+      "status": "PASS",
+      "details": "Security headers present: 4/4 - ['X-XSS-Protection', 'X-Content-Type-Options', 'X-Frame-Options', 'Content-Security-Policy']",
       "response": {
-        "headers_present": [],
-        "total_security_headers": 0
+        "headers_present": [
+          "X-XSS-Protection",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Content-Security-Policy"
+        ],
+        "total_security_headers": 4
       }
     },
     "Authenticated Endpoints": {
@@ -159,26 +144,26 @@
       "response": null
     },
     "Error Handling - Invalid Endpoint": {
-      "status": "FAIL",
-      "details": "Status: 500, Expected: 404",
+      "status": "PASS",
+      "details": "Status: 404, Expected: 404",
       "response": {
-        "status": 500,
+        "status": 404,
         "expected": 404
       }
     },
     "Error Handling - Unauthorized Access": {
       "status": "FAIL",
-      "details": "Status: 500, Expected: 401",
+      "details": "Status: 403, Expected: 401",
       "response": {
-        "status": 500,
+        "status": 403,
         "expected": 401
       }
     },
     "Error Handling - Invalid JSON": {
-      "status": "FAIL",
-      "details": "Status: 500, Expected: 422",
+      "status": "PASS",
+      "details": "Status: 422, Expected: 422",
       "response": {
-        "status": 500,
+        "status": 422,
         "expected": 422
       }
     }
