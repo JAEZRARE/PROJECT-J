@@ -1,17 +1,15 @@
 {
   "total_tests": 20,
-  "passed": 10,
-  "failed": 10,
+  "passed": 12,
+  "failed": 8,
   "errors": [
-    "User Login: Status: 500, Token received: False",
-    "User Login: Status: 500, Token received: False",
-    "Rate Limiting: Rate limiting triggered: False, Responses: [500, 500, 500, 500, 500]",
-    "Authenticated Endpoints: No access token available",
-    "Profile Update: No access token available",
-    "VPN Endpoints: No access token available",
-    "Security Endpoints: No access token available",
-    "Token Refresh: No access token available",
-    "User Logout: No access token available",
+    "Rate Limiting: Rate limiting triggered: False, Responses: [401, 401, 401, 401, 401]",
+    "Get User Profile: Status: 401, User ID: N/A",
+    "Profile Update: Status: 401, Bio updated: False",
+    "Get VPN Servers: Status: 401, Servers available: 0",
+    "Security Status: Status: 401, Security Status: N/A",
+    "Token Refresh: Status: 422 (should be 401 for invalid token)",
+    "User Logout: Status: 401, Message: N/A",
     "Error Handling - Unauthorized Access: Status: 403, Expected: 401"
   ],
   "details": {
@@ -40,15 +38,15 @@
         "database": "unhealthy",
         "redis": "unhealthy",
         "security": "active",
-        "timestamp": "2025-08-22T12:54:00.657767+00:00"
+        "timestamp": "2025-08-22T12:56:29.914833+00:00"
       }
     },
     "User Login": {
-      "status": "FAIL",
-      "details": "Status: 500, Token received: False",
+      "status": "PASS",
+      "details": "Status: 200, Token received: True",
       "response": {
-        "status": 500,
-        "has_token": false
+        "status": 200,
+        "has_token": true
       }
     },
     "Password Validation - 123456": {
@@ -93,24 +91,24 @@
     },
     "Rate Limiting": {
       "status": "FAIL",
-      "details": "Rate limiting triggered: False, Responses: [500, 500, 500, 500, 500]",
+      "details": "Rate limiting triggered: False, Responses: [401, 401, 401, 401, 401]",
       "response": {
         "responses": [
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500,
-          500
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401
         ]
       }
     },
@@ -127,35 +125,56 @@
         "total_security_headers": 4
       }
     },
-    "Authenticated Endpoints": {
+    "Get User Profile": {
       "status": "FAIL",
-      "details": "No access token available",
-      "response": null
+      "details": "Status: 401, User ID: N/A",
+      "response": {
+        "status": 401,
+        "user_id": null
+      }
     },
     "Profile Update": {
       "status": "FAIL",
-      "details": "No access token available",
-      "response": null
+      "details": "Status: 401, Bio updated: False",
+      "response": {
+        "status": 401,
+        "updated_fields": [
+          "bio",
+          "location",
+          "genres"
+        ]
+      }
     },
-    "VPN Endpoints": {
+    "Get VPN Servers": {
       "status": "FAIL",
-      "details": "No access token available",
-      "response": null
+      "details": "Status: 401, Servers available: 0",
+      "response": {
+        "status": 401,
+        "server_count": 0
+      }
     },
-    "Security Endpoints": {
+    "Security Status": {
       "status": "FAIL",
-      "details": "No access token available",
-      "response": null
+      "details": "Status: 401, Security Status: N/A",
+      "response": {
+        "status": 401,
+        "security_status": null
+      }
     },
     "Token Refresh": {
       "status": "FAIL",
-      "details": "No access token available",
-      "response": null
+      "details": "Status: 422 (should be 401 for invalid token)",
+      "response": {
+        "status": 422
+      }
     },
     "User Logout": {
       "status": "FAIL",
-      "details": "No access token available",
-      "response": null
+      "details": "Status: 401, Message: N/A",
+      "response": {
+        "status": 401,
+        "message": null
+      }
     },
     "Error Handling - Invalid Endpoint": {
       "status": "PASS",
