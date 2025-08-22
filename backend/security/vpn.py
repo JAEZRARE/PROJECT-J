@@ -256,23 +256,27 @@ class VPNService:
     async def disconnect_vpn(self, user_id: str) -> Dict[str, Any]:
         """Disconnect user from VPN"""
         try:
-            connection_key = f"vpn_connection:{user_id}"
-            connection_data = redis_client.get(connection_key)
-            
-            if connection_data:
-                connection = VPNConnection(**json.loads(connection_data))
-                
-                # Update server load
-                server = next((s for s in self.vpn_servers if s.id == connection.server_id), None)
-                if server:
-                    server.load_percentage = max(0, server.load_percentage - 1)
-                
-                # Remove connection
-                redis_client.delete(connection_key)
-                
-                logger.info(f"User {user_id} disconnected from VPN")
-                
-                return {"success": True, "status": "disconnected"}
+            if redis_client:
+                try:
+                    connection_key = f"vpn_connection:{user_id}"
+                    connection_data = redis_client.get(connection_key)
+                    
+                    if connection_data:
+                        connection = VPNConnection(**json.loads(connection_data))
+                        
+                        # Update server load
+                        server = next((s for s in self.vpn_servers if s.id == connection.server_id), None)
+                        if server:
+                            server.load_percentage = max(0, server.load_percentage - 1)
+                        
+                        # Remove connection
+                        redis_client.delete(connection_key)
+                        
+                        logger.info(f"User {user_id} disconnected from VPN")
+                        
+                        return {"success": True, "status": "disconnected"}
+                except Exception:
+                    pass  # Continue if Redis operations fail
             
             return {"success": True, "status": "not_connected"}
             
