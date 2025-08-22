@@ -297,48 +297,64 @@ class SecurityService:
         warnings = []
         risk_score = 0
         
-        # Check for rapid requests
-        ip = request.client.host
-        rapid_requests = redis_client.get(f"rapid_requests:{ip}")
-        if rapid_requests and int(rapid_requests) > 100:  # 100 requests per minute
-            warnings.append("Rapid requests detected")
-            risk_score += 3
+        if not redis_client:
+            return {
+                'risk_score': 0,
+                'risk_level': 'low',
+                'warnings': [],
+                'should_block': False
+            }
         
-        # Check User-Agent
-        user_agent = request.headers.get('user-agent', '')
-        suspicious_agents = ['curl', 'wget', 'python-requests', 'bot', 'crawler']
-        if any(agent in user_agent.lower() for agent in suspicious_agents):
-            warnings.append("Suspicious user agent")
-            risk_score += 2
-        
-        # Check for known malicious IPs (simplified)
-        malicious_ips = redis_client.smembers("malicious_ips")
-        if ip in malicious_ips:
-            warnings.append("IP in blacklist")
-            risk_score += 5
-        
-        # Geographic anomaly detection (simplified)
-        if user_id:
-            last_location = redis_client.get(f"last_location:{user_id}")
-            current_location = self.get_ip_location(ip)
-            if last_location and current_location != last_location:
-                warnings.append("Geographic anomaly detected")
-                risk_score += 1
-        
-        risk_level = "low"
-        if risk_score >= 5:
-            risk_level = "critical"
-        elif risk_score >= 3:
-            risk_level = "high"
-        elif risk_score >= 1:
-            risk_level = "medium"
-        
-        return {
-            'risk_score': risk_score,
-            'risk_level': risk_level,
-            'warnings': warnings,
-            'should_block': risk_score >= 5
-        }
+        try:
+            # Check for rapid requests
+            ip = request.client.host
+            rapid_requests = redis_client.get(f"rapid_requests:{ip}")
+            if rapid_requests and int(rapid_requests) > 100:  # 100 requests per minute
+                warnings.append("Rapid requests detected")
+                risk_score += 3
+            
+            # Check User-Agent
+            user_agent = request.headers.get('user-agent', '')
+            suspicious_agents = ['curl', 'wget', 'python-requests', 'bot', 'crawler']
+            if any(agent in user_agent.lower() for agent in suspicious_agents):
+                warnings.append("Suspicious user agent")
+                risk_score += 2
+            
+            # Check for known malicious IPs (simplified)
+            malicious_ips = redis_client.smembers("malicious_ips")
+            if ip in malicious_ips:
+                warnings.append("IP in blacklist")
+                risk_score += 5
+            
+            # Geographic anomaly detection (simplified)
+            if user_id:
+                last_location = redis_client.get(f"last_location:{user_id}")
+                current_location = self.get_ip_location(ip)
+                if last_location and current_location != last_location:
+                    warnings.append("Geographic anomaly detected")
+                    risk_score += 1
+            
+            risk_level = "low"
+            if risk_score >= 5:
+                risk_level = "critical"
+            elif risk_score >= 3:
+                risk_level = "high"
+            elif risk_score >= 1:
+                risk_level = "medium"
+            
+            return {
+                'risk_score': risk_score,
+                'risk_level': risk_level,
+                'warnings': warnings,
+                'should_block': risk_score >= 5
+            }
+        except Exception:
+            return {
+                'risk_score': 0,
+                'risk_level': 'low',
+                'warnings': [],
+                'should_block': False
+            }
     
     def log_security_event(self, event_type: str, details: Dict[str, Any]):
         """Log security event to Redis and database"""
