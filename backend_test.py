@@ -13,7 +13,7 @@ from datetime import datetime
 from typing import Dict, Any, Optional
 
 # Test Configuration
-BASE_URL = "https://tunelink-app.preview.emergentagent.com/api"
+BASE_URL = "http://localhost:8001/api"
 TEST_USER_DATA = {
     "email": "maria.silva@musictest.com",
     "username": "mariasilva_music",
