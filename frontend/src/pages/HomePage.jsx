@@ -1,6 +1,10 @@
 import React from 'react';
-import Feed from '../components/Feed';
-import RightSidebar from '../components/RightSidebar';
+import EnhancedFeed from '../components/EnhancedFeed';
+import SmartSuggestions from '../components/SmartSuggestions';
+import GamificationPanel from '../components/GamificationPanel';
+import AnimatedCard from '../components/AnimatedCard';
+import GenreVisualization from '../components/GenreVisualization';
+import InteractiveButton from '../components/InteractiveButton';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -13,8 +17,13 @@ import {
   Play,
   Headphones,
   Heart,
-  Star
+  Star,
+  Zap,
+  Award,
+  Target,
+  Globe
 } from 'lucide-react';
+import { MUSIC_GENRES } from '../data/mock';
 
 const HomePage = () => {
   const quickStats = [
