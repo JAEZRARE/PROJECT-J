@@ -468,6 +468,7 @@ async def update_user_profile(
     current_user: User = Depends(get_current_user)
 ):
     """Update user profile with validation"""
+    global database
     try:
         # Sanitize inputs
         update_data = {}
