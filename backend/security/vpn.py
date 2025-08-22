@@ -225,9 +225,13 @@ class VPNService:
                 connection_quality="excellent"
             )
             
-            # Store connection in Redis
-            connection_key = f"vpn_connection:{user_id}"
-            redis_client.setex(connection_key, timedelta(hours=24), connection.json())
+            # Store connection in Redis (only if Redis is available)
+            if redis_client:
+                try:
+                    connection_key = f"vpn_connection:{user_id}"
+                    redis_client.setex(connection_key, timedelta(hours=24), connection.json())
+                except Exception:
+                    pass  # Continue without storing if Redis fails
             
             # Update server load (simplified)
             server.load_percentage = min(95, server.load_percentage + 1)
