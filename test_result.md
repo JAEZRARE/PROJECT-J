@@ -243,15 +243,18 @@ frontend:
 
   - task: "Theme System"
     implemented: true
-    working: "unknown"
+    working: false
     file: "frontend/src/contexts/ThemeContext.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "medium"
     needs_retesting: true
     status_history:
       - working: "unknown"
         agent: "main"
         comment: "Dark/light mode toggle, persistence, transitions need testing"
+      - working: false
+        agent: "testing"
+        comment: "ISSUE FOUND - Theme toggle button found but dark mode not activating properly. HTML class 'dark' not being applied when toggle is clicked. Theme switching functionality not working"
 
   - task: "Navigation & Routing"
     implemented: true
