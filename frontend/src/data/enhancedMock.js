@@ -48,34 +48,27 @@ export const enhancedPosts = [
     type: POST_TYPES.SPONSORED,
     sponsor: {
       name: 'Roland Music',
-      logo: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=60&h=60&fit=crop',
-      campaign_id: 'roland_2024_winter',
-      budget: 5000,
-      target_audience: ['producer', 'artist']
+      logo: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=60&h=60&fit=crop'
     },
     title: '🎹 Novo Roland FANTOM chegou! Som que transforma',
-    description: 'Descubra o poder criativo do novo FANTOM. Tecnologia de ponta para produtores que não aceitam limites. #RolandFANTOM #MusicGear',
+    description: 'Descubra o poder criativo do novo FANTOM. Tecnologia de ponta para produtores que não aceitam limites.',
     media: {
       type: 'video',
-      url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop',
-      duration: '0:45'
+      url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop'
     },
     cta: {
       text: 'Ver Ofertas',
-      url: 'https://roland.com/fantom',
       color: '#FF6B35'
     },
     sponsored_metrics: {
       impressions: 12500,
-      clicks: 890,
       engagement_rate: 7.2
     },
     likes: 456,
     comments: 67,
     shares: 89,
     timestamp: '3h',
-    isSponsored: true,
-    location: null
+    isSponsored: true
   },
 
   // Event Post - Concert
@@ -91,15 +84,11 @@ export const enhancedPosts = [
       time: '20:00',
       venue: 'Teatro Municipal do Rio',
       address: 'Cinelândia, Centro, Rio de Janeiro',
-      coordinates: { lat: -22.9068, lng: -43.1729 },
-      ticket_price: { min: 50, max: 150 },
       capacity: 800,
-      genres: [MUSIC_GENRES.MPB, MUSIC_GENRES.BOSSA_NOVA],
-      lineup: ['Maria Santos', 'João Melodia', 'Banda Carioca'],
-      organizer: 'Produtora Cultural RJ'
+      lineup: ['Maria Santos', 'João Melodia']
     },
     title: '🎤 Grande noite da MPB no Teatro Municipal!',
-    description: 'Uma celebração única da MPB contemporânea com grandes nomes da música brasileira. Ingressos disponíveis na bio!',
+    description: 'Uma celebração única da MPB contemporânea com grandes nomes da música brasileira.',
     media: {
       type: 'image',
       url: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600&h=400&fit=crop'
@@ -110,8 +99,7 @@ export const enhancedPosts = [
     timestamp: '1d',
     location: {
       name: 'Teatro Municipal do Rio',
-      city: 'Rio de Janeiro',
-      coordinates: { lat: -22.9068, lng: -43.1729 }
+      city: 'Rio de Janeiro'
     },
     rsvp: {
       going: 156,
@@ -119,41 +107,9 @@ export const enhancedPosts = [
     }
   },
 
-  // Brand Campaign - Headphones
-  {
-    id: 1003,
-    userId: 3,
-    type: POST_TYPES.BRAND_CAMPAIGN,
-    campaign: {
-      brand: 'Sony Music Tech',
-      campaign_name: 'True Sound Experience',
-      type: CAMPAIGN_TYPES.HEADPHONES,
-      collaboration_fee: 2500,
-      deliverables: ['post', 'story', 'review'],
-      hashtags: ['#SonyTrueSound', '#MusicTech', '#ProAudio']
-    },
-    title: '🎧 Parceria incrível com @Sony! Som que define qualidade',
-    description: 'Testando os novos Sony WH-1000XM5 há 2 semanas e a qualidade é insana! Cancelamento de ruído perfeito para produção. Link na bio para 20% OFF! #SonyTrueSound #ProAudio',
-    media: {
-      type: 'image',
-      url: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600&h=400&fit=crop'
-    },
-    campaign_metrics: {
-      engagement_goal: 1000,
-      current_engagement: 1247,
-      conversion_rate: 4.2
-    },
-    likes: 567,
-    comments: 89,
-    shares: 145,
-    timestamp: '2h',
-    isBrandCampaign: true,
-    discount_code: 'DJLUNA20'
-  },
-
   // Playlist Post
   {
-    id: 1004,
+    id: 1003,
     userId: 1,
     type: POST_TYPES.PLAYLIST,
     playlist: {
@@ -164,22 +120,16 @@ export const enhancedPosts = [
       tracks_count: 47,
       duration: '2h 34min',
       followers: 1240,
-      is_public: true,
-      genres: [MUSIC_GENRES.TRAP, MUSIC_GENRES.HIP_HOP],
-      mood: 'energetic',
-      created_by: 'Carlos Rodriguez',
-      collaborative: false,
-      featured_artists: ['MC Poze', 'L7NNON', 'Filipe Ret']
+      created_by: 'Carlos Rodriguez'
     },
     title: '🎵 Nova playlist saindo do forno!',
-    description: 'Curei os melhores beats de trap nacional de 2024. 47 faixas de pura energia! Sigam a playlist e me digam qual track preferem 🔥',
+    description: 'Curei os melhores beats de trap nacional de 2024. 47 faixas de pura energia!',
     media: {
       type: 'playlist_preview',
       url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop',
       preview_tracks: [
         { title: 'Trap do Momento', artist: 'MC Poze', duration: '2:45' },
-        { title: 'Vida Real', artist: 'L7NNON', duration: '3:12' },
-        { title: 'Sucesso', artist: 'Filipe Ret', duration: '2:58' }
+        { title: 'Vida Real', artist: 'L7NNON', duration: '3:12' }
       ]
     },
     likes: 189,
@@ -193,65 +143,25 @@ export const enhancedPosts = [
     }
   },
 
-  // Live Stream Announcement
-  {
-    id: 1005,
-    userId: 2,
-    type: POST_TYPES.LIVE_STREAM,
-    live_stream: {
-      id: 'live001',
-      title: 'Composição ao Vivo - Nova Música MPB',
-      scheduled_for: '2024-01-25T20:00:00Z',
-      platform: 'TUNE LINK Live',
-      expected_duration: 90,
-      genre: MUSIC_GENRES.MPB,
-      instruments: ['Violão', 'Piano', 'Vocal'],
-      interactive: true,
-      max_viewers: 500
-    },
-    title: '🔴 LIVE amanhã às 20h! Vamos criar uma música juntos',
-    description: 'Live especial de composição colaborativa! Vou criar uma nova música MPB ao vivo com a ajuda de vocês. Tragam suas ideias de letra e melodia!',
-    media: {
-      type: 'image',
-      url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop'
-    },
-    likes: 123,
-    comments: 56,
-    shares: 23,
-    timestamp: '6h',
-    live_metrics: {
-      registered: 267,
-      reminded: 189
-    }
-  },
-
   // Challenge Post
   {
-    id: 1006,
+    id: 1004,
     userId: 3,
     type: POST_TYPES.CHALLENGE,
     challenge: {
       id: 'ch001',
       name: '#15SecBeatChallenge',
       description: 'Crie o beat mais insano em 15 segundos',
-      rules: [
-        'Máximo 15 segundos',
-        'Qualquer gênero aceito',
-        'Use #15SecBeatChallenge',
-        'Mencione @djluna'
-      ],
-      prize: 'Colaboração no próximo álbum + R$ 1000',
+      prize: 'Colaboração + R$ 1000',
       deadline: '2024-02-01',
       participants: 89,
-      submissions: 34,
-      judges: ['DJ Luna', 'MC Flash', 'Producer X']
+      submissions: 34
     },
     title: '🔥 CHALLENGE: Qual o beat mais insano em 15 segundos?',
-    description: 'Lançando o #15SecBeatChallenge! Quero ver a criatividade de vocês. O melhor beat ganha colaboração comigo + prêmio em dinheiro! Regras nos comentários 👇',
+    description: 'Lançando o #15SecBeatChallenge! Quero ver a criatividade de vocês.',
     media: {
       type: 'video',
-      url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop',
-      duration: '0:15'
+      url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop'
     },
     likes: 445,
     comments: 167,
@@ -259,8 +169,7 @@ export const enhancedPosts = [
     timestamp: '1d',
     challenge_metrics: {
       participants: 89,
-      submissions: 34,
-      prize_pool: 1000
+      submissions: 34
     }
   }
 ];
