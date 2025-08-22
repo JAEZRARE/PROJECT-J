@@ -74,7 +74,7 @@ class UserPreferences(BaseModel):
 class User(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     email: EmailStr
-    username: str = Field(..., min_length=3, max_length=30, regex="^[a-zA-Z0-9_]+$")
+    username: str = Field(..., min_length=3, max_length=30, pattern="^[a-zA-Z0-9_]+$")
     full_name: str = Field(..., min_length=1, max_length=100)
     password_hash: str
     
