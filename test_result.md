@@ -285,11 +285,13 @@ metadata:
 
 test_plan:
   current_focus:
-    - "API Endpoints Functionality"
-    - "Authentication System"
-    - "Database Operations"
-    - "Security Middleware"
-    - "VPN Services Integration"
+    - "Homepage Components"
+    - "Enhanced Feed System"
+    - "Stories Feature"
+    - "Gamification System"
+    - "Navigation & Routing"
+    - "Theme System"
+    - "Responsive Design"
   stuck_tasks: []
   test_all: true
   test_priority: "high_first"
