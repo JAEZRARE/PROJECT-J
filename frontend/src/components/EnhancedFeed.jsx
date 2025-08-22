@@ -1,27 +1,6 @@
 import React, { useState } from 'react';
-import { Button } from './ui/button';
-import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
-import { Badge } from './ui/badge';
-import AnimatedCard from './AnimatedCard';
-import GenreVisualization from './GenreVisualization';
-import WaveformVisualizer from './WaveformVisualizer';
-import InteractiveButton from './InteractiveButton';
-import { 
-  Heart, 
-  MessageCircle, 
-  Share2, 
-  Play, 
-  MoreHorizontal,
-  Music2,
-  Users,
-  Award,
-  Flame,
-  Eye,
-  Bookmark,
-  Volume2,
-  TrendingUp
-} from 'lucide-react';
-import { mockPosts } from '../data/mock';
+import EnhancedPostCard from './EnhancedPostCard';
+import { enhancedPosts } from '../data/enhancedMock';
 
 const EnhancedFeed = () => {
   const [posts] = useState(mockPosts);
