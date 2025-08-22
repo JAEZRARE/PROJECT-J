@@ -8,7 +8,14 @@ import logging
 from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
-redis_client = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
+
+# Redis for session management and caching
+redis_client = None
+try:
+    redis_client = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
+    redis_client.ping()
+except Exception:
+    redis_client = None
 
 class VPNServer(BaseModel):
     id: str
