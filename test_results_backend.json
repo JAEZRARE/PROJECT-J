@@ -3,16 +3,16 @@
   "passed": 0,
   "failed": 20,
   "errors": [
-    "API Root Endpoint: Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/')",
-    "Health Check: Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/health')",
-    "User Registration: Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/auth/register')",
-    "User Login: Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/auth/login')",
-    "Password Validation - 123456: Status: 502 (should be 400 for weak password)",
-    "Password Validation - password: Status: 502 (should be 400 for weak password)",
-    "Password Validation - abc123: Status: 502 (should be 400 for weak password)",
-    "Password Validation - Password: Status: 502 (should be 400 for weak password)",
-    "Password Validation - Password123: Status: 502 (should be 400 for weak password)",
-    "Rate Limiting: Rate limiting triggered: False, Responses: [502, 502, 502, 502, 502]",
+    "API Root Endpoint: Status: 500, Features: 0",
+    "Health Check: Status: None, DB: None, Redis: None",
+    "User Registration: Status: 500, Error: Unknown error",
+    "User Login: Status: 500, Token received: False",
+    "Password Validation - 123456: Status: 500 (should be 400 for weak password)",
+    "Password Validation - password: Status: 500 (should be 400 for weak password)",
+    "Password Validation - abc123: Status: 500 (should be 400 for weak password)",
+    "Password Validation - Password: Status: 500 (should be 400 for weak password)",
+    "Password Validation - Password123: Status: 500 (should be 400 for weak password)",
+    "Rate Limiting: Rate limiting triggered: False, Responses: [500, 500, 500, 500, 500]",
     "Security Headers: Security headers present: 0/4 - []",
     "Authenticated Endpoints: No access token available",
     "Profile Update: No access token available",
@@ -20,91 +20,103 @@
     "Security Endpoints: No access token available",
     "Token Refresh: No access token available",
     "User Logout: No access token available",
-    "Error Handling - Invalid Endpoint: Status: 502, Expected: 404",
-    "Error Handling - Unauthorized Access: Status: 502, Expected: 401",
-    "Error Handling - Invalid JSON: Status: 502, Expected: 422"
+    "Error Handling - Invalid Endpoint: Status: 500, Expected: 404",
+    "Error Handling - Unauthorized Access: Status: 500, Expected: 401",
+    "Error Handling - Invalid JSON: Status: 500, Expected: 422"
   ],
   "details": {
     "API Root Endpoint": {
       "status": "FAIL",
-      "details": "Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/')",
-      "response": null
+      "details": "Status: 500, Features: 0",
+      "response": {
+        "error": "Internal server error",
+        "request_id": "secure"
+      }
     },
     "Health Check": {
       "status": "FAIL",
-      "details": "Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/health')",
-      "response": null
+      "details": "Status: None, DB: None, Redis: None",
+      "response": {
+        "error": "Internal server error",
+        "request_id": "secure"
+      }
     },
     "User Registration": {
       "status": "FAIL",
-      "details": "Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/auth/register')",
-      "response": null
+      "details": "Status: 500, Error: Unknown error",
+      "response": {
+        "error": "Internal server error",
+        "request_id": "secure"
+      }
     },
     "User Login": {
       "status": "FAIL",
-      "details": "Exception: 0, message='Attempt to decode JSON with unexpected mimetype: ', url=URL('https://tunelink-app.preview.emergentagent.com/api/auth/login')",
-      "response": null
+      "details": "Status: 500, Token received: False",
+      "response": {
+        "status": 500,
+        "has_token": false
+      }
     },
     "Password Validation - 123456": {
       "status": "FAIL",
-      "details": "Status: 502 (should be 400 for weak password)",
+      "details": "Status: 500 (should be 400 for weak password)",
       "response": {
         "password": "123456",
-        "status": 502
+        "status": 500
       }
     },
     "Password Validation - password": {
       "status": "FAIL",
-      "details": "Status: 502 (should be 400 for weak password)",
+      "details": "Status: 500 (should be 400 for weak password)",
       "response": {
         "password": "password",
-        "status": 502
+        "status": 500
       }
     },
     "Password Validation - abc123": {
       "status": "FAIL",
-      "details": "Status: 502 (should be 400 for weak password)",
+      "details": "Status: 500 (should be 400 for weak password)",
       "response": {
         "password": "abc123",
-        "status": 502
+        "status": 500
       }
     },
     "Password Validation - Password": {
       "status": "FAIL",
-      "details": "Status: 502 (should be 400 for weak password)",
+      "details": "Status: 500 (should be 400 for weak password)",
       "response": {
         "password": "Password",
-        "status": 502
+        "status": 500
       }
     },
     "Password Validation - Password123": {
       "status": "FAIL",
-      "details": "Status: 502 (should be 400 for weak password)",
+      "details": "Status: 500 (should be 400 for weak password)",
       "response": {
         "password": "Password123",
-        "status": 502
+        "status": 500
       }
     },
     "Rate Limiting": {
       "status": "FAIL",
-      "details": "Rate limiting triggered: False, Responses: [502, 502, 502, 502, 502]",
+      "details": "Rate limiting triggered: False, Responses: [500, 500, 500, 500, 500]",
       "response": {
         "responses": [
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502,
-          502
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
         ]
       }
     },
@@ -148,25 +160,25 @@
     },
     "Error Handling - Invalid Endpoint": {
       "status": "FAIL",
-      "details": "Status: 502, Expected: 404",
+      "details": "Status: 500, Expected: 404",
       "response": {
-        "status": 502,
+        "status": 500,
         "expected": 404
       }
     },
     "Error Handling - Unauthorized Access": {
       "status": "FAIL",
-      "details": "Status: 502, Expected: 401",
+      "details": "Status: 500, Expected: 401",
       "response": {
-        "status": 502,
+        "status": 500,
         "expected": 401
       }
     },
     "Error Handling - Invalid JSON": {
       "status": "FAIL",
-      "details": "Status: 502, Expected: 422",
+      "details": "Status: 500, Expected: 422",
       "response": {
-        "status": 502,
+        "status": 500,
         "expected": 422
       }
     }
