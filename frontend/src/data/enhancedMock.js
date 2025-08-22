@@ -326,7 +326,7 @@ export const enhancedStories = [
   }
 ];
 
-// Location data for events and posts
+// Location data for events and posts  
 export const locations = [
   {
     id: 'loc001',
@@ -345,50 +345,6 @@ export const locations = [
     type: 'club',
     capacity: 800,
     genres: [MUSIC_GENRES.ELECTRONIC, MUSIC_GENRES.HOUSE, MUSIC_GENRES.TECHNO]
-  },
-  {
-    id: 'loc003',
-    name: 'Circo Voador',
-    address: 'Rua dos Arcos, s/n - Lapa, Rio de Janeiro - RJ', 
-    coordinates: { lat: -22.9133, lng: -43.1816 },
-    type: 'venue',
-    capacity: 5000,
-    genres: [MUSIC_GENRES.ROCK, MUSIC_GENRES.MPB, MUSIC_GENRES.REGGAE]
-  }
-];
-
-// Campaign templates for brands
-export const brandCampaigns = [
-  {
-    id: 'camp001',
-    brand: 'Roland Music',
-    campaign_name: 'Producer Spotlight 2024',
-    type: CAMPAIGN_TYPES.MUSIC_GEAR,
-    budget: 50000,
-    target_demographic: {
-      user_types: ['producer', 'artist'],
-      age_range: [18, 35],
-      genres: [MUSIC_GENRES.ELECTRONIC, MUSIC_GENRES.HIP_HOP, MUSIC_GENRES.TRAP],
-      levels: [10, 100]
-    },
-    deliverables: {
-      posts: 2,
-      stories: 5,
-      video_review: 1,
-      usage_rights: '12 months'
-    },
-    compensation: {
-      base_fee: 2500,
-      performance_bonus: 500,
-      product_value: 3000
-    },
-    hashtags: ['#RolandProducer', '#MusicGear', '#StudioLife'],
-    content_guidelines: [
-      'Show product in use',
-      'Mention key features',
-      'Include discount code',
-      'Tag @RolandMusic'
-    ]
   }
 ];
 
@@ -397,7 +353,6 @@ export default {
   enhancedPlaylists,
   enhancedStories,
   locations,
-  brandCampaigns,
   POST_TYPES,
   EVENT_TYPES,
   CAMPAIGN_TYPES,
