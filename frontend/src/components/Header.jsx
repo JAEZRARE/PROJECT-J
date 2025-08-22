@@ -4,6 +4,8 @@ import { Button } from './ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
 import { Badge } from './ui/badge';
 import { Input } from './ui/input';
+import ThemeToggle from './ThemeToggle';
+import LevelDisplay from './LevelDisplay';
 import { 
   Search, 
   Bell, 
