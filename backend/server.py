@@ -261,6 +261,7 @@ async def get_current_user(credentials = Depends(security_bearer)) -> User:
 @api_router.post("/auth/register", response_model=TokenResponse)
 async def register(request: Request, user_data: RegisterRequest):
     """Secure user registration with comprehensive validation"""
+    global database
     client_ip = request.client.host
     
     try:
