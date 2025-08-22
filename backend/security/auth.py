@@ -13,7 +13,12 @@ import re
 from email_validator import validate_email, EmailNotValidError
 
 # Redis for session management and rate limiting
-redis_client = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
+redis_client = None
+try:
+    redis_client = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
+    redis_client.ping()
+except Exception:
+    redis_client = None
 
 class SecurityConfig:
     SECRET_KEY = os.getenv('JWT_SECRET_KEY', secrets.token_urlsafe(64))
