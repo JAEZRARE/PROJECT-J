@@ -128,18 +128,22 @@ class VPNService:
             )
         ]
     
-    async def get_user_location(self, ip_address: str) -> Optional[GeoLocation]:
+    async def get_user_location(self, user_ip: str) -> Optional[GeoLocation]:
         """Get user's geographic location from IP"""
         try:
-            # Check cache first
-            cache_key = f"geo_location:{ip_address}"
-            cached = redis_client.get(cache_key)
-            if cached:
-                return GeoLocation(**json.loads(cached))
+            # Check cache first (only if Redis is available)
+            if redis_client:
+                try:
+                    cache_key = f"geo_location:{user_ip}"
+                    cached = redis_client.get(cache_key)
+                    if cached:
+                        return GeoLocation(**json.loads(cached))
+                except Exception:
+                    pass  # Continue without cache if Redis fails
             
             # Use IP geolocation service
             async with aiohttp.ClientSession() as session:
-                url = f"http://ip-api.com/json/{ip_address}"
+                url = f"http://ip-api.com/json/{user_ip}"
                 async with session.get(url) as response:
                     if response.status == 200:
                         data = await response.json()
@@ -154,8 +158,13 @@ class VPNService:
                             isp=data.get('isp', 'Unknown')
                         )
                         
-                        # Cache for 1 hour
-                        redis_client.setex(cache_key, 3600, location.json())
+                        # Cache for 1 hour (only if Redis is available)
+                        if redis_client:
+                            try:
+                                redis_client.setex(cache_key, 3600, location.json())
+                            except Exception:
+                                pass  # Continue without caching if Redis fails
+                        
                         return location
                         
         except Exception as e:
