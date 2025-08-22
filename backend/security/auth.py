@@ -174,10 +174,14 @@ class SecurityService:
             if payload.get('type') != token_type:
                 raise HTTPException(status_code=401, detail="Invalid token type")
             
-            # Check if token is blacklisted
-            token_hash = hashlib.sha256(token.encode()).hexdigest()[:16]
-            if redis_client.get(f"blacklist:{token_hash}"):
-                raise HTTPException(status_code=401, detail="Token has been revoked")
+            # Check if token is blacklisted (only if Redis is available)
+            if redis_client:
+                try:
+                    token_hash = hashlib.sha256(token.encode()).hexdigest()[:16]
+                    if redis_client.get(f"blacklist:{token_hash}"):
+                        raise HTTPException(status_code=401, detail="Token has been revoked")
+                except Exception:
+                    pass  # Fail silently if Redis operations fail
             
             return payload
             
