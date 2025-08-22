@@ -331,6 +331,7 @@ async def register(request: Request, user_data: RegisterRequest):
 @api_router.post("/auth/login", response_model=TokenResponse)
 async def login(request: Request, login_data: LoginRequest):
     """Secure login with advanced security checks"""
+    global database
     client_ip = request.client.host
     
     try:
