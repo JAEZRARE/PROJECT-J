@@ -85,6 +85,7 @@ export const enhancedPosts = [
       venue: 'Teatro Municipal do Rio',
       address: 'Cinelândia, Centro, Rio de Janeiro',
       capacity: 800,
+      ticket_price: { min: 50, max: 150 },
       lineup: ['Maria Santos', 'João Melodia']
     },
     title: '🎤 Grande noite da MPB no Teatro Municipal!',
