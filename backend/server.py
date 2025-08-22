@@ -114,7 +114,7 @@ app = FastAPI(
 
 # Add security middleware stack
 app.add_middleware(SecurityMiddleware)
-app.add_middleware(CompressionMiddleware)
+# app.add_middleware(CompressionMiddleware)  # Disabled for testing
 app.add_middleware(CORSSecurityMiddleware)
 
 # Traditional CORS as fallback
