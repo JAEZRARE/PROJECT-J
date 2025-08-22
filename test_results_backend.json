@@ -1,15 +1,13 @@
 {
   "total_tests": 20,
-  "passed": 12,
-  "failed": 8,
+  "passed": 14,
+  "failed": 6,
   "errors": [
     "Rate Limiting: Rate limiting triggered: False, Responses: [401, 401, 401, 401, 401]",
-    "Get User Profile: Status: 401, User ID: N/A",
-    "Profile Update: Status: 401, Bio updated: False",
-    "Get VPN Servers: Status: 401, Servers available: 0",
-    "Security Status: Status: 401, Security Status: N/A",
+    "Get VPN Servers: Status: 500, Servers available: 0",
+    "Security Status: Status: 500, Security Status: N/A",
     "Token Refresh: Status: 422 (should be 401 for invalid token)",
-    "User Logout: Status: 401, Message: N/A",
+    "User Logout: Status: 500, Message: N/A",
     "Error Handling - Unauthorized Access: Status: 403, Expected: 401"
   ],
   "details": {
@@ -38,7 +36,7 @@
         "database": "unhealthy",
         "redis": "unhealthy",
         "security": "active",
-        "timestamp": "2025-08-22T12:56:29.914833+00:00"
+        "timestamp": "2025-08-22T12:57:42.269113+00:00"
       }
     },
     "User Login": {
@@ -126,18 +124,18 @@
       }
     },
     "Get User Profile": {
-      "status": "FAIL",
-      "details": "Status: 401, User ID: N/A",
+      "status": "PASS",
+      "details": "Status: 200, User ID: f1e33852-eb9b-488a-9a59-31ff4c649f07",
       "response": {
-        "status": 401,
-        "user_id": null
+        "status": 200,
+        "user_id": "f1e33852-eb9b-488a-9a59-31ff4c649f07"
       }
     },
     "Profile Update": {
-      "status": "FAIL",
-      "details": "Status: 401, Bio updated: False",
+      "status": "PASS",
+      "details": "Status: 200, Bio updated: True",
       "response": {
-        "status": 401,
+        "status": 200,
         "updated_fields": [
           "bio",
           "location",
@@ -147,17 +145,17 @@
     },
     "Get VPN Servers": {
       "status": "FAIL",
-      "details": "Status: 401, Servers available: 0",
+      "details": "Status: 500, Servers available: 0",
       "response": {
-        "status": 401,
+        "status": 500,
         "server_count": 0
       }
     },
     "Security Status": {
       "status": "FAIL",
-      "details": "Status: 401, Security Status: N/A",
+      "details": "Status: 500, Security Status: N/A",
       "response": {
-        "status": 401,
+        "status": 500,
         "security_status": null
       }
     },
@@ -170,9 +168,9 @@
     },
     "User Logout": {
       "status": "FAIL",
-      "details": "Status: 401, Message: N/A",
+      "details": "Status: 500, Message: N/A",
       "response": {
-        "status": 401,
+        "status": 500,
         "message": null
       }
     },
