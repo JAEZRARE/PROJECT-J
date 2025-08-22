@@ -20,7 +20,7 @@ class Portfolio(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str = Field(..., min_length=1, max_length=100)
     description: Optional[str] = Field(None, max_length=500)
-    type: str = Field(..., regex="^(track|album|single|beat|remix|collaboration)$")
+    type: str = Field(..., pattern="^(track|album|single|beat|remix|collaboration)$")
     genre: str
     file_url: Optional[str] = None
     image_url: Optional[str] = None
