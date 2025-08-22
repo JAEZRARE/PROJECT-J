@@ -121,29 +121,35 @@ class SecurityMiddleware(BaseHTTPMiddleware):
     
     async def check_ddos_protection(self, client_ip: str) -> Dict[str, Any]:
         """Advanced DDoS protection"""
-        current_time = int(time.time())
-        
-        # Check requests per second
-        key_second = f"ddos:second:{client_ip}:{current_time}"
-        requests_per_second = redis_client.incr(key_second)
-        redis_client.expire(key_second, 1)
-        
-        if requests_per_second > 20:  # More than 20 requests per second
-            # Temporarily block IP
-            redis_client.setex(f"temp_block:{client_ip}", 300, "ddos_protection")  # 5 minutes
-            await self.log_security_incident(None, client_ip, f"DDoS protection triggered: {requests_per_second} req/sec")
-            return {"allowed": False, "reason": "DDoS protection"}
-        
-        # Check requests per minute
-        key_minute = f"ddos:minute:{client_ip}:{current_time // 60}"
-        requests_per_minute = redis_client.incr(key_minute)
-        redis_client.expire(key_minute, 60)
-        
-        if requests_per_minute > 200:  # More than 200 requests per minute
-            redis_client.setex(f"temp_block:{client_ip}", 600, "rate_limit")  # 10 minutes
-            return {"allowed": False, "reason": "Rate limit exceeded"}
-        
-        return {"allowed": True}
+        if not redis_client:
+            return {"allowed": True}  # Skip if Redis not available
+            
+        try:
+            current_time = int(time.time())
+            
+            # Check requests per second
+            key_second = f"ddos:second:{client_ip}:{current_time}"
+            requests_per_second = redis_client.incr(key_second)
+            redis_client.expire(key_second, 1)
+            
+            if requests_per_second > 20:  # More than 20 requests per second
+                # Temporarily block IP
+                redis_client.setex(f"temp_block:{client_ip}", 300, "ddos_protection")  # 5 minutes
+                await self.log_security_incident(None, client_ip, f"DDoS protection triggered: {requests_per_second} req/sec")
+                return {"allowed": False, "reason": "DDoS protection"}
+            
+            # Check requests per minute
+            key_minute = f"ddos:minute:{client_ip}:{current_time // 60}"
+            requests_per_minute = redis_client.incr(key_minute)
+            redis_client.expire(key_minute, 60)
+            
+            if requests_per_minute > 200:  # More than 200 requests per minute
+                redis_client.setex(f"temp_block:{client_ip}", 600, "rate_limit")  # 10 minutes
+                return {"allowed": False, "reason": "Rate limit exceeded"}
+            
+            return {"allowed": True}
+        except Exception:
+            return {"allowed": True}  # Allow if Redis fails
     
     async def check_suspicious_patterns(self, request: Request, client_ip: str) -> Dict[str, Any]:
         """Check for suspicious request patterns"""
