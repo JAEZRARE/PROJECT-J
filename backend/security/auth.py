@@ -270,27 +270,33 @@ class SecurityService:
     
     def record_login_attempt(self, email: str, success: bool, ip_address: str):
         """Record login attempt"""
-        if success:
-            # Clear login attempts on success
-            redis_client.delete(f"login_attempts:{email}")
-            redis_client.delete(f"lockout:{email}")
-        else:
-            # Increment failed attempts
-            key = f"login_attempts:{email}"
-            attempts = redis_client.incr(key)
-            redis_client.expire(key, self.config.LOCKOUT_DURATION_MINUTES * 60)
+        if not redis_client:
+            return  # Skip if Redis not available
             
-            if attempts >= self.config.MAX_LOGIN_ATTEMPTS:
-                # Lock account
-                lockout_key = f"lockout:{email}"
-                redis_client.setex(lockout_key, self.config.LOCKOUT_DURATION_MINUTES * 60, "locked")
+        try:
+            if success:
+                # Clear login attempts on success
+                redis_client.delete(f"login_attempts:{email}")
+                redis_client.delete(f"lockout:{email}")
+            else:
+                # Increment failed attempts
+                key = f"login_attempts:{email}"
+                attempts = redis_client.incr(key)
+                redis_client.expire(key, self.config.LOCKOUT_DURATION_MINUTES * 60)
                 
-                # Log security event
-                self.log_security_event('account_locked', {
-                    'email': email,
-                    'ip_address': ip_address,
-                    'attempts': attempts
-                })
+                if attempts >= self.config.MAX_LOGIN_ATTEMPTS:
+                    # Lock account
+                    lockout_key = f"lockout:{email}"
+                    redis_client.setex(lockout_key, self.config.LOCKOUT_DURATION_MINUTES * 60, "locked")
+                    
+                    # Log security event
+                    self.log_security_event('account_locked', {
+                        'email': email,
+                        'ip_address': ip_address,
+                        'attempts': attempts
+                    })
+        except Exception:
+            pass  # Fail silently if Redis operations fail
     
     def detect_suspicious_activity(self, request: Request, user_id: str = None) -> Dict[str, Any]:
         """Detect potentially suspicious activity"""
