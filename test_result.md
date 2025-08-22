@@ -166,68 +166,101 @@ backend:
         comment: "VPN functionality and integration need comprehensive testing"
 
 frontend:
-  - task: "Fix ESLint Error in enhancedMock.js"
-    implemented: true
-    working: true
-    file: "frontend/src/data/enhancedMock.js"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-      - working: false
-        agent: "main"
-        comment: "Bell icon not imported in EnhancedPostCard.jsx causing undefined error"
-      - working: true
-        agent: "main"
-        comment: "Fixed Bell import in EnhancedPostCard.jsx, error resolved"
-
-  - task: "Remove Unused Components"
-    implemented: true
-    working: true
-    file: "frontend/src/components/"
-    stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
-    status_history:
-      - working: true
-        agent: "main"
-        comment: "Removed unused components: Feed.jsx, PlaylistManager.jsx, LocationPicker.jsx"
-
-  - task: "Optimize Enhanced Mock Data"
-    implemented: true
-    working: true
-    file: "frontend/src/data/enhancedMock.js"
-    stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
-    status_history:
-      - working: true
-        agent: "main"
-        comment: "Reduced posts from 6 to 4, simplified playlist and story structures, removed unused brandCampaigns array"
-
-  - task: "Remove Unused Imports"
-    implemented: true
-    working: true
-    file: "frontend/src/components/EnhancedPostCard.jsx"
-    stuck_count: 0
-    priority: "low"
-    needs_retesting: false
-    status_history:
-      - working: true
-        agent: "main"
-        comment: "Removed unused icon imports: ShoppingCart, User from lucide-react"
-
-  - task: "Application Functionality"
+  - task: "Homepage Components"
     implemented: true
     working: true
     file: "frontend/src/pages/HomePage.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
-        comment: "HomePage loads correctly with all components functional after optimizations"
+        comment: "Homepage loads correctly but needs comprehensive UI/UX testing"
+
+  - task: "Enhanced Feed System"
+    implemented: true
+    working: "unknown"
+    file: "frontend/src/components/EnhancedFeed.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "unknown"
+        agent: "main"
+        comment: "Enhanced posts display, interactions, and all post types need testing"
+
+  - task: "Stories Feature"
+    implemented: true
+    working: "unknown"
+    file: "frontend/src/components/StoriesCarousel.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "unknown"
+        agent: "main"
+        comment: "Story carousel, modal viewer, auto-progression need testing"
+
+  - task: "Gamification System"
+    implemented: true
+    working: "unknown"
+    file: "frontend/src/components/GamificationPanel.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "unknown"
+        agent: "main"
+        comment: "XP system, levels, achievements, challenges need testing"
+
+  - task: "Theme System"
+    implemented: true
+    working: "unknown"
+    file: "frontend/src/contexts/ThemeContext.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "unknown"
+        agent: "main"
+        comment: "Dark/light mode toggle, persistence, transitions need testing"
+
+  - task: "Navigation & Routing"
+    implemented: true
+    working: "unknown"
+    file: "frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "unknown"
+        agent: "main"
+        comment: "All routes, sidebar navigation, header functionality need testing"
+
+  - task: "Smart Suggestions"
+    implemented: true
+    working: "unknown"
+    file: "frontend/src/components/SmartSuggestions.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "unknown"
+        agent: "main"
+        comment: "AI-powered connections, compatibility algorithm need testing"
+
+  - task: "Responsive Design"
+    implemented: true
+    working: "unknown"
+    file: "frontend/src/"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "unknown"
+        agent: "main"
+        comment: "Mobile responsiveness, tablet view, desktop optimization need testing"
 
 metadata:
   created_by: "main_agent"
