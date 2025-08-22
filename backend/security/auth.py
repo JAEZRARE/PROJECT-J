@@ -152,9 +152,13 @@ class SecurityService:
         access_token = jwt.encode(access_payload, self.config.SECRET_KEY, algorithm=self.config.ALGORITHM)
         refresh_token = jwt.encode(refresh_payload, self.config.SECRET_KEY, algorithm=self.config.ALGORITHM)
         
-        # Store refresh token in Redis with expiration
-        refresh_key = f"refresh_token:{user_id}:{hashlib.sha256(refresh_token.encode()).hexdigest()[:16]}"
-        redis_client.setex(refresh_key, timedelta(days=self.config.REFRESH_TOKEN_EXPIRE_DAYS), refresh_token)
+        # Store refresh token in Redis with expiration (if Redis is available)
+        if redis_client:
+            try:
+                refresh_key = f"refresh_token:{user_id}:{hashlib.sha256(refresh_token.encode()).hexdigest()[:16]}"
+                redis_client.setex(refresh_key, timedelta(days=self.config.REFRESH_TOKEN_EXPIRE_DAYS), refresh_token)
+            except Exception:
+                pass  # Fail silently if Redis operations fail
         
         return {
             'access_token': access_token,
