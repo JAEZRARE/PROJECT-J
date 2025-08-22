@@ -27,10 +27,10 @@ import { MUSIC_GENRES } from '../data/mock';
 
 const HomePage = () => {
   const quickStats = [
-    { icon: Users, label: 'Conexões', value: '234', color: 'text-blue-600', bg: 'bg-blue-50' },
-    { icon: Music, label: 'Projetos', value: '12', color: 'text-purple-600', bg: 'bg-purple-50' },
-    { icon: Heart, label: 'Curtidas', value: '1.2k', color: 'text-red-600', bg: 'bg-red-50' },
-    { icon: Star, label: 'Rating', value: '4.9', color: 'text-yellow-600', bg: 'bg-yellow-50' }
+    { icon: Users, label: 'Conexões', value: '234', color: 'text-blue-600', bg: 'bg-blue-50', growth: '+12' },
+    { icon: Music, label: 'Projetos', value: '12', color: 'text-purple-600', bg: 'bg-purple-50', growth: '+3' },
+    { icon: Heart, label: 'Curtidas', value: '1.2k', color: 'text-red-600', bg: 'bg-red-50', growth: '+89' },
+    { icon: Star, label: 'Rating', value: '4.9', color: 'text-yellow-600', bg: 'bg-yellow-50', growth: '+0.2' }
   ];
 
   const featuredTracks = [
@@ -39,22 +39,35 @@ const HomePage = () => {
       artist: 'Carlos Rodriguez',
       image: 'https://images.unsplash.com/photo-1535406208535-1429839cfd13?w=60&h=60&fit=crop',
       duration: '2:34',
-      plays: '12.5k'
+      plays: '12.5k',
+      genres: [MUSIC_GENRES.TRAP, MUSIC_GENRES.HIP_HOP],
+      mood: 'energetic'
     },
     {
       title: 'Caminhos Sonoros',
       artist: 'Maria Santos',
       image: 'https://images.unsplash.com/photo-1601856254555-a9c0ebef8af3?w=60&h=60&fit=crop',
       duration: '3:45',
-      plays: '8.9k'
+      plays: '8.9k',
+      genres: [MUSIC_GENRES.MPB, MUSIC_GENRES.BOSSA_NOVA],
+      mood: 'mellow'
     },
     {
       title: 'Neon Dreams',
       artist: 'João Silva',
       image: 'https://images.unsplash.com/photo-1548502632-6b93092aad0b?w=60&h=60&fit=crop',
       duration: '4:12',
-      plays: '15.2k'
+      plays: '15.2k',
+      genres: [MUSIC_GENRES.SYNTHWAVE, MUSIC_GENRES.ELECTRONIC],
+      mood: 'euphoric'
     }
+  ];
+
+  const globalStats = [
+    { label: 'Artistas Ativos', value: '2.3M', icon: Users, color: 'text-blue-500' },
+    { label: 'Gêneros Musicais', value: '50+', icon: Music, color: 'text-purple-500' },
+    { label: 'Colaborações/Mês', value: '15k', icon: Target, color: 'text-green-500' },
+    { label: 'Países', value: '120+', icon: Globe, color: 'text-orange-500' }
   ];
 
   return (
