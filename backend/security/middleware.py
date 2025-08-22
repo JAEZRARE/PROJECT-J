@@ -93,10 +93,14 @@ class SecurityMiddleware(BaseHTTPMiddleware):
     async def perform_security_checks(self, request: Request, client_ip: str) -> Dict[str, Any]:
         """Comprehensive security checks"""
         
-        # Check IP blacklist
-        if redis_client.sismember("ip_blacklist", client_ip):
-            await self.log_security_incident(request, client_ip, "IP in blacklist")
-            return {"allowed": False, "reason": "IP blocked"}
+        # Check IP blacklist (only if Redis is available)
+        if redis_client:
+            try:
+                if redis_client.sismember("ip_blacklist", client_ip):
+                    await self.log_security_incident(request, client_ip, "IP in blacklist")
+                    return {"allowed": False, "reason": "IP blocked"}
+            except Exception:
+                pass  # Continue without Redis
         
         # Check for DDoS patterns
         ddos_check = await self.check_ddos_protection(client_ip)
