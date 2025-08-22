@@ -1,12 +1,10 @@
 {
   "total_tests": 20,
-  "passed": 8,
-  "failed": 12,
+  "passed": 10,
+  "failed": 10,
   "errors": [
-    "API Root Endpoint: Exception: 400, message:\n  Can not decode content-encoding: gzip",
-    "Health Check: Exception: 400, message:\n  Can not decode content-encoding: gzip",
-    "User Registration: Exception: 400, message:\n  Can not decode content-encoding: gzip",
-    "User Login: Exception: 400, message:\n  Can not decode content-encoding: gzip",
+    "User Login: Status: 500, Token received: False",
+    "User Login: Status: 500, Token received: False",
     "Rate Limiting: Rate limiting triggered: False, Responses: [500, 500, 500, 500, 500]",
     "Authenticated Endpoints: No access token available",
     "Profile Update: No access token available",
@@ -18,24 +16,40 @@
   ],
   "details": {
     "API Root Endpoint": {
-      "status": "FAIL",
-      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
-      "response": null
+      "status": "PASS",
+      "details": "Status: 200, Features: 6",
+      "response": {
+        "message": "TUNE LINK Secure API",
+        "version": "1.0.0",
+        "security": "enterprise-grade",
+        "features": [
+          "JWT Authentication",
+          "Rate Limiting",
+          "DDoS Protection",
+          "VPN Support",
+          "Real-time Monitoring",
+          "Advanced Encryption"
+        ]
+      }
     },
     "Health Check": {
-      "status": "FAIL",
-      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
-      "response": null
-    },
-    "User Registration": {
-      "status": "FAIL",
-      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
-      "response": null
+      "status": "PASS",
+      "details": "Status: degraded, DB: unhealthy, Redis: unhealthy",
+      "response": {
+        "status": "degraded",
+        "database": "unhealthy",
+        "redis": "unhealthy",
+        "security": "active",
+        "timestamp": "2025-08-22T12:50:06.651275+00:00"
+      }
     },
     "User Login": {
       "status": "FAIL",
-      "details": "Exception: 400, message:\n  Can not decode content-encoding: gzip",
-      "response": null
+      "details": "Status: 500, Token received: False",
+      "response": {
+        "status": 500,
+        "has_token": false
+      }
     },
     "Password Validation - 123456": {
       "status": "PASS",
