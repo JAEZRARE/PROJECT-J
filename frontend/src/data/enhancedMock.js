@@ -212,15 +212,13 @@ export const enhancedPlaylists = [
     genres: [MUSIC_GENRES.TRAP, MUSIC_GENRES.HIP_HOP],
     mood: PLAYLIST_MOODS.ENERGETIC,
     tracks_count: 47,
-    duration: 9240, // seconds
+    duration: 9240,
     followers: 1240,
     plays: 45670,
     likes: 890,
     saves: 456,
     created_at: '2024-01-15',
     updated_at: '2024-01-22',
-    tags: ['trap', 'nacional', '2024', 'energia', 'beats'],
-    featured_artists: ['MC Poze', 'L7NNON', 'Filipe Ret'],
     tracks: [
       {
         id: 't001',
@@ -228,9 +226,7 @@ export const enhancedPlaylists = [
         artist: 'MC Poze',
         duration: 165,
         plays: 12500,
-        likes: 890,
-        added_at: '2024-01-15',
-        added_by: 1
+        likes: 890
       },
       {
         id: 't002', 
@@ -238,11 +234,8 @@ export const enhancedPlaylists = [
         artist: 'L7NNON',
         duration: 192,
         plays: 8900,
-        likes: 567,
-        added_at: '2024-01-16',
-        added_by: 1
+        likes: 567
       }
-      // ... more tracks
     ]
   },
   
@@ -269,40 +262,7 @@ export const enhancedPlaylists = [
     likes: 445,
     saves: 234,
     created_at: '2024-01-10',
-    updated_at: '2024-01-20',
-    tags: ['mpb', 'relaxar', 'brasil', 'acústico'],
-    collaborative_users: [
-      { id: 1, name: 'Carlos Rodriguez', contributions: 3 },
-      { id: 3, name: 'João Silva', contributions: 2 }
-    ]
-  },
-
-  {
-    id: 'pl003',
-    name: 'Electronic Vibes 🎛️',
-    description: 'Curated selection of the best electronic music for work and focus',
-    cover: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop',
-    created_by: {
-      id: 3,
-      name: 'DJ Luna',
-      username: '@djluna',
-      avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop'
-    },
-    type: PLAYLIST_TYPES.PERSONAL,
-    is_public: false,
-    is_collaborative: false,
-    genres: [MUSIC_GENRES.HOUSE, MUSIC_GENRES.TECHNO, MUSIC_GENRES.ELECTRONIC],
-    mood: PLAYLIST_MOODS.FOCUS,
-    tracks_count: 28,
-    duration: 6480,
-    followers: 0, // private
-    plays: 1200,
-    likes: 0,
-    saves: 0,
-    created_at: '2024-01-18',
-    updated_at: '2024-01-21',
-    tags: ['electronic', 'house', 'focus', 'work'],
-    is_premium: true
+    updated_at: '2024-01-20'
   }
 ];
 
