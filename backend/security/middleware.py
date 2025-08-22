@@ -313,9 +313,13 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             'headers': dict(request.headers) if request else {}
         }
         
-        # Store in Redis for real-time monitoring
-        redis_client.lpush("security_incidents", json.dumps(incident))
-        redis_client.ltrim("security_incidents", 0, 999)  # Keep last 1000 incidents
+        # Store in Redis for real-time monitoring (only if available)
+        if redis_client:
+            try:
+                redis_client.lpush("security_incidents", json.dumps(incident))
+                redis_client.ltrim("security_incidents", 0, 999)  # Keep last 1000 incidents
+            except Exception:
+                pass  # Continue without Redis
         
         # Log with high priority
         logger.warning(f"SECURITY INCIDENT: {incident_type} from {client_ip}")
