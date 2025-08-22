@@ -289,9 +289,13 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             'content_length': response.headers.get('content-length', 0)
         }
         
-        # Store in Redis for monitoring
-        redis_client.lpush("request_logs", json.dumps(log_data))
-        redis_client.ltrim("request_logs", 0, 4999)  # Keep last 5000 requests
+        # Store in Redis for monitoring (only if available)
+        if redis_client:
+            try:
+                redis_client.lpush("request_logs", json.dumps(log_data))
+                redis_client.ltrim("request_logs", 0, 4999)  # Keep last 5000 requests
+            except Exception:
+                pass  # Continue without Redis
         
         # Log to file for persistence
         logger.info(f"{request.method} {request.url.path} - {response.status_code} - {duration*1000:.2f}ms")
