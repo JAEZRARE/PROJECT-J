@@ -47,7 +47,7 @@ class ConnectionRequest(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     from_user_id: str
     to_user_id: str
-    status: str = Field(default="pending", regex="^(pending|accepted|rejected|blocked)$")
+    status: str = Field(default="pending", pattern="^(pending|accepted|rejected|blocked)$")
     message: Optional[str] = Field(None, max_length=500)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
