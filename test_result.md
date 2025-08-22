@@ -270,10 +270,13 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Application Functionality"
-    - "Enhanced Feed Display"
+    - "API Endpoints Functionality"
+    - "Authentication System"
+    - "Database Operations"
+    - "Security Middleware"
+    - "VPN Services Integration"
   stuck_tasks: []
-  test_all: false
+  test_all: true
   test_priority: "high_first"
 
 agent_communication:
