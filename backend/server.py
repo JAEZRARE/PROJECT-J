@@ -620,6 +620,7 @@ async def root():
 @api_router.get("/health")
 async def health_check():
     """Comprehensive health check"""
+    global database
     try:
         # Check database
         await database.admin.command('ping')
