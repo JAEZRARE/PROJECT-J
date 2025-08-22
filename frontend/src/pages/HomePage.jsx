@@ -75,6 +75,15 @@ const HomePage = () => {
     <div className="flex gap-6">
       {/* Main Content */}
       <div className="flex-1 space-y-6">
+        {/* Stories Section */}
+        <Card className="p-4 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+            <Sparkles className="w-5 h-5 mr-2 text-purple-600" />
+            Stories Musicais
+          </h3>
+          <StoriesCarousel />
+        </Card>
+
         {/* Enhanced Welcome Banner with particle effects */}
         <AnimatedCard className="relative overflow-hidden bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-700 border-0" hoverEffect="glow">
           <CardContent className="p-8 text-white relative z-10">
