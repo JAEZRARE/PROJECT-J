@@ -86,7 +86,7 @@ class User(BaseModel):
     website: Optional[str] = None
     
     # User Type & Role
-    user_type: str = Field(..., regex="^(artist|producer|label|composer|dj|band|vocalist|instrumentalist)$")
+    user_type: str = Field(..., pattern="^(artist|producer|label|composer|dj|band|vocalist|instrumentalist)$")
     is_verified: bool = Field(default=False)
     is_premium: bool = Field(default=False)
     is_active: bool = Field(default=True)
