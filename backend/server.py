@@ -226,6 +226,7 @@ async def monitor_security_events():
 # Dependency to get current user from JWT token
 async def get_current_user(credentials = Depends(security_bearer)) -> User:
     """Get current authenticated user"""
+    global database
     try:
         payload = security_service.verify_token(credentials.credentials, 'access')
         user_id = payload.get('user_id')
