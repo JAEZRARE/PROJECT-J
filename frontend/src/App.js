@@ -14,25 +14,27 @@ import PersonalityTestPage from "./pages/PersonalityTestPage";
 
 function App() {
   return (
-    <div className="App min-h-screen bg-gray-50">
-      <BrowserRouter>
-        <Header />
-        <div className="flex">
-          <Sidebar />
-          <main className="flex-1 max-w-4xl mx-auto p-6">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/discover" element={<DiscoverPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/connections" element={<ConnectionsPage />} />
-              <Route path="/messages" element={<MessagesPage />} />
-              <Route path="/personality-test" element={<PersonalityTestPage />} />
-            </Routes>
-          </main>
-        </div>
-        <Toaster />
-      </BrowserRouter>
-    </div>
+    <ThemeProvider>
+      <div className="App min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+        <BrowserRouter>
+          <Header />
+          <div className="flex">
+            <Sidebar />
+            <main className="flex-1 max-w-4xl mx-auto p-6">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/discover" element={<DiscoverPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/connections" element={<ConnectionsPage />} />
+                <Route path="/messages" element={<MessagesPage />} />
+                <Route path="/personality-test" element={<PersonalityTestPage />} />
+              </Routes>
+            </main>
+          </div>
+          <Toaster />
+        </BrowserRouter>
+      </div>
+    </ThemeProvider>
   );
 }
 
