@@ -143,69 +143,134 @@ const PersonalityTestPage = () => {
   ];
 
   const personalityTypes = {
-    'Visionário Criativo': {
-      description: 'Você é um inovador natural, sempre buscando novas formas de expressão musical. Sua criatividade não conhece limites.',
-      traits: ['Criativo', 'Inovador', 'Visionário', 'Experimental'],
-      strengths: ['Originalidade única', 'Capacidade de inovar', 'Visão artística ampla', 'Abertura para experiências'],
-      compatibility: ['Executor Técnico', 'Colaborador Natural', 'Perfeccionista Dedicado'],
+    'Roqueiro': {
+      description: 'Você tem a essência rebelde e autêntica do rock. Sua música é sua forma de expressão mais pura, sempre com atitude e originalidade.',
+      traits: ['Rebelde', 'Autêntico', 'Energético', 'Livre'],
+      strengths: ['Expressão genuína', 'Energia contagiante', 'Atitude marcante', 'Criatividade livre'],
+      compatibility: ['Funkeiro', 'Trapeiro', 'Eletrônico'],
+      color: 'from-red-600 to-black',
+      icon: <Guitar className="w-8 h-8" />,
+      recommendations: [
+        'Explore diferentes subgêneros do rock',
+        'Forme bandas e projetos colaborativos',
+        'Mantenha a autenticidade em suas composições'
+      ]
+    },
+    'Rastafari': {
+      description: 'Sua música carrega mensagens profundas e espiritualidade. Você acredita no poder da música para transformar consciências e unir pessoas.',
+      traits: ['Espiritual', 'Consciente', 'Pacífico', 'Profundo'],
+      strengths: ['Mensagens poderosas', 'Conexão espiritual', 'Harmonia musical', 'Consciência social'],
+      compatibility: ['Sambista', 'MPBista', 'Jazzista'],
+      color: 'from-green-600 to-yellow-500',
+      icon: <Heart className="w-8 h-8" />,
+      recommendations: [
+        'Incorpore mensagens conscientes nas letras',
+        'Estude ritmos caribenhos e africanos',
+        'Conecte-se com movimentos culturais'
+      ]
+    },
+    'Funkeiro': {
+      description: 'Você tem o groove na veia! Sua energia é contagiante e você sabe como fazer todo mundo se mexer. O funk é sua linguagem universal.',
+      traits: ['Ritmado', 'Contagiante', 'Dançante', 'Urbano'],
+      strengths: ['Groove natural', 'Conexão com a rua', 'Energia explosiva', 'Criatividade urbana'],
+      compatibility: ['Trapeiro', 'Roqueiro', 'Pagodeiro'],
       color: 'from-purple-600 to-pink-600',
-      icon: <Lightbulb className="w-8 h-8" />,
+      icon: <Volume2 className="w-8 h-8" />,
       recommendations: [
-        'Experimente com novos gêneros regularmente',
-        'Colabore com artistas de estilos diferentes',
-        'Mantenha um diário de ideias musicais'
+        'Explore novos beats e batidas',
+        'Colabore com MCs e dançarinos',
+        'Mantenha conexão com a cultura de rua'
       ]
     },
-    'Executor Técnico': {
-      description: 'Você domina a técnica e a precisão. Sua habilidade em transformar ideias em realidade é excepcional.',
-      traits: ['Técnico', 'Preciso', 'Disciplinado', 'Profissional'],
-      strengths: ['Excelência técnica', 'Confiabilidade', 'Atenção aos detalhes', 'Capacidade de execução'],
-      compatibility: ['Visionário Criativo', 'Colaborador Natural', 'Líder Inspirador'],
-      color: 'from-blue-600 to-cyan-600',
-      icon: <Target className="w-8 h-8" />,
+    'Sambista': {
+      description: 'Você carrega a tradição brasileira no coração. Sua música conta histórias e celebra nossa cultura com swing único e malícia carioca.',
+      traits: ['Tradicional', 'Malicioso', 'Storyteller', 'Brasileiro'],
+      strengths: ['Riqueza cultural', 'Narrativas envolventes', 'Swing natural', 'Tradição viva'],
+      compatibility: ['Pagodeiro', 'MPBista', 'Rastafari'],
+      color: 'from-yellow-600 to-green-600',
+      icon: <Music className="w-8 h-8" />,
       recommendations: [
-        'Busque projetos que desafiem suas habilidades',
-        'Ensine outros músicos suas técnicas',
-        'Invista em equipamentos de qualidade'
+        'Estude a história do samba brasileiro',
+        'Participe de rodas e encontros musicais',
+        'Preserve e inove dentro da tradição'
       ]
     },
-    'Colaborador Natural': {
-      description: 'Você brilha trabalhando em equipe. Sua habilidade de conectar pessoas e ideias é seu maior talento.',
-      traits: ['Sociável', 'Empático', 'Adaptável', 'Comunicativo'],
-      strengths: ['Trabalho em equipe', 'Networking', 'Mediação', 'Versatilidade'],
-      compatibility: ['Visionário Criativo', 'Executor Técnico', 'Perfeccionista Dedicado'],
-      color: 'from-green-600 to-emerald-600',
+    'Trapeiro': {
+      description: 'Você representa a nova geração urbana. Sua música reflete a realidade das ruas com batidas pesadas e letras que falam verdades.',
+      traits: ['Contemporâneo', 'Urbano', 'Real', 'Inovador'],
+      strengths: ['Sonoridade atual', 'Autenticidade urbana', 'Produção moderna', 'Conexão jovem'],
+      compatibility: ['Funkeiro', 'Roqueiro', 'Eletrônico'],
+      color: 'from-gray-800 to-purple-600',
+      icon: <Headphones className="w-8 h-8" />,
+      recommendations: [
+        'Mantenha-se atualizado com novos beats',
+        'Colabore com rappers e cantores',
+        'Invista em produção de qualidade'
+      ]
+    },
+    'Pagodeiro': {
+      description: 'Você é a alma da festa! Sua música traz alegria, união e celebração. Você sabe como criar momentos inesquecíveis através do pagode.',
+      traits: ['Festeiro', 'Alegre', 'Social', 'Carismático'],
+      strengths: ['Animação natural', 'Carisma pessoal', 'Conexão social', 'Energia positiva'],
+      compatibility: ['Sambista', 'Sertanejo', 'Funkeiro'],
+      color: 'from-orange-500 to-red-500',
       icon: <Users className="w-8 h-8" />,
       recommendations: [
-        'Participe de projetos colaborativos',
-        'Organize sessões de jam',
-        'Desenvolva habilidades de comunicação'
+        'Organize rodas e encontros musicais',
+        'Desenvolva seu carisma no palco',
+        'Conecte-se com o público através da alegria'
       ]
     },
-    'Perfeccionista Dedicado': {
-      description: 'Você nunca aceita menos que a excelência. Sua dedicação à qualidade inspira outros.',
-      traits: ['Dedicado', 'Detalhista', 'Persistente', 'Qualidade'],
-      strengths: ['Padrões altos', 'Consistência', 'Foco', 'Refinamento'],
-      compatibility: ['Visionário Criativo', 'Colaborador Natural', 'Líder Inspirador'],
-      color: 'from-yellow-600 to-orange-600',
-      icon: <Award className="w-8 h-8" />,
+    'Sertanejo': {
+      description: 'Você tem o coração no campo e a alma na música. Suas canções falam de amor, vida e sonhos com uma simplicidade que toca multidões.',
+      traits: ['Emotivo', 'Simples', 'Conectivo', 'Popular'],
+      strengths: ['Conexão emocional', 'Simplicidade eficaz', 'Apelo popular', 'Narrativas tocantes'],
+      compatibility: ['Pagodeiro', 'MPBista', 'Roqueiro'],
+      color: 'from-brown-600 to-yellow-600',
+      icon: <Heart className="w-8 h-8" />,
       recommendations: [
-        'Estabeleça metas claras de qualidade',
-        'Aprenda técnicas de produção avançadas',
-        'Balance perfeição com produtividade'
+        'Desenvolva letras que tocam o coração',
+        'Forme duplas ou grupos vocais',
+        'Estude a evolução do sertanejo'
       ]
     },
-    'Líder Inspirador': {
-      description: 'Você tem o dom natural da liderança. Consegue motivar e guiar outros músicos para o sucesso.',
-      traits: ['Carismático', 'Motivador', 'Decisivo', 'Inspirador'],
-      strengths: ['Liderança', 'Visão estratégica', 'Motivação', 'Tomada de decisão'],
-      compatibility: ['Executor Técnico', 'Colaborador Natural', 'Perfeccionista Dedicado'],
-      color: 'from-red-600 to-rose-600',
-      icon: <Star className="w-8 h-8" />,
+    'MPBista': {
+      description: 'Você é um refinado da música brasileira. Combina tradição com inovação, criando obras que são verdadeiras joias da nossa cultura musical.',
+      traits: ['Refinado', 'Culto', 'Brasileiro', 'Sofisticado'],
+      strengths: ['Sofisticação musical', 'Cultura ampla', 'Versatilidade', 'Qualidade artística'],
+      compatibility: ['Jazzista', 'Sambista', 'Sertanejo'],
+      color: 'from-blue-600 to-green-600',
+      icon: <Piano className="w-8 h-8" />,
       recommendations: [
-        'Forme e lidere bandas ou coletivos',
-        'Mentore músicos iniciantes',
-        'Desenvolva projetos ambiciosos'
+        'Estude os grandes mestres da MPB',
+        'Experimente fusões com outros gêneros',
+        'Desenvolva sua identidade autoral'
+      ]
+    },
+    'Jazzista': {
+      description: 'Você é um explorador musical nato. Sua improvisação é sua marca registrada e você encontra beleza na complexidade harmônica.',
+      traits: ['Improvisador', 'Técnico', 'Explorador', 'Sofisticado'],
+      strengths: ['Improvisação magistral', 'Conhecimento harmônico', 'Flexibilidade musical', 'Criatividade espontânea'],
+      compatibility: ['MPBista', 'Eletrônico', 'Rastafari'],
+      color: 'from-indigo-600 to-purple-600',
+      icon: <Piano className="w-8 h-8" />,
+      recommendations: [
+        'Pratique improvisação regularmente',
+        'Estude teoria musical avançada',
+        'Participe de jam sessions'
+      ]
+    },
+    'Eletrônico': {
+      description: 'Você é um visionário digital. Transforma tecnologia em emoção, criando paisagens sonoras que transportam pessoas para outras dimensões.',
+      traits: ['Futurista', 'Tecnológico', 'Inovador', 'Experimental'],
+      strengths: ['Domínio tecnológico', 'Visão futurista', 'Criatividade digital', 'Inovação constante'],
+      compatibility: ['Trapeiro', 'Jazzista', 'Roqueiro'],
+      color: 'from-cyan-500 to-blue-600',
+      icon: <Headphones className="w-8 h-8" />,
+      recommendations: [
+        'Explore novas tecnologias musicais',
+        'Experimente com sínteses e samples',
+        'Mantenha-se atualizado com tendências'
       ]
     }
   };
