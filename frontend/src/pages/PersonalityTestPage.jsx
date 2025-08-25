@@ -378,19 +378,19 @@ const PersonalityTestPage = () => {
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    Seu tipo de personalidade musical única
+                    Seu estilo musical autêntico (Roqueiro, Funkeiro, Sambista, etc.)
                   </li>
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    Pontos fortes e habilidades especiais
+                    Características e pontos fortes do seu estilo
                   </li>
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    Perfis mais compatíveis para colaborações
+                    Estilos mais compatíveis para colaborações musicais
                   </li>
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    Recomendações personalizadas de desenvolvimento
+                    Recomendações específicas para seu desenvolvimento artístico
                   </li>
                 </ul>
               </div>
