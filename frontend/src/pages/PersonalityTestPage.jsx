@@ -294,19 +294,29 @@ const PersonalityTestPage = () => {
       .slice(0, 3)
       .map(([trait]) => trait);
 
-    // Simple logic to map traits to personality types
+    // Map traits to musical personality types
     if (topTraits.includes('creative') || topTraits.includes('innovative')) {
-      return 'Visionário Criativo';
+      return 'Eletrônico';
     } else if (topTraits.includes('technical') || topTraits.includes('professional')) {
-      return 'Executor Técnico';
+      return 'Jazzista';
     } else if (topTraits.includes('collaborative') || topTraits.includes('social')) {
-      return 'Colaborador Natural';
-    } else if (topTraits.includes('structured') || topTraits.includes('quality')) {
-      return 'Perfeccionista Dedicado';
-    } else if (topTraits.includes('leadership') || topTraits.includes('ambitious')) {
-      return 'Líder Inspirador';
+      return 'Pagodeiro';
+    } else if (topTraits.includes('structured') || topTraits.includes('methodical')) {
+      return 'MPBista';
+    } else if (topTraits.includes('leadership') || topTraits.includes('assertive')) {
+      return 'Roqueiro';
+    } else if (topTraits.includes('emotional') || topTraits.includes('authentic')) {
+      return 'Sertanejo';
+    } else if (topTraits.includes('experimental') || topTraits.includes('spontaneous')) {
+      return 'Funkeiro';
+    } else if (topTraits.includes('storyteller') || topTraits.includes('conceptual')) {
+      return 'Sambista';
+    } else if (topTraits.includes('intensive') || topTraits.includes('focused')) {
+      return 'Trapeiro';
+    } else if (topTraits.includes('introspective') || topTraits.includes('studious')) {
+      return 'Rastafari';
     } else {
-      return 'Colaborador Natural'; // Default
+      return 'MPBista'; // Default para o mais versátil
     }
   };
 
