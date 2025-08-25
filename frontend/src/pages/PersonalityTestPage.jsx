@@ -1,335 +1,509 @@
 import React, { useState } from 'react';
-import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
 import { Progress } from '../components/ui/progress';
-import { Textarea } from '../components/ui/textarea';
-import { Checkbox } from '../components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
 import { Label } from '../components/ui/label';
-import { 
-  ArrowLeft,
-  ArrowRight,
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '../components/ui/dialog';
+import {
   Brain,
-  Sparkles,
-  CheckCircle,
+  Music,
   Heart,
+  Lightbulb,
+  Target,
+  Headphones,
+  Mic,
+  Guitar,
+  Piano,
+  Drum,
+  Volume2,
+  Users,
+  Clock,
   Star,
-  Zap,
-  Users
+  Award,
+  CheckCircle,
+  ArrowRight,
+  ArrowLeft,
+  RotateCcw,
+  Share2,
+  Download
 } from 'lucide-react';
-import { personalityQuestions, PERSONALITY_TYPES } from '../data/mock';
 
 const PersonalityTestPage = () => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
   const [isCompleted, setIsCompleted] = useState(false);
-  const [results, setResults] = useState(null);
+  const [showResults, setShowResults] = useState(false);
+  const [testStarted, setTestStarted] = useState(false);
 
-  const progress = ((currentQuestion + 1) / personalityQuestions.length) * 100;
+  const questions = [
+    {
+      id: 1,
+      category: 'Criatividade',
+      icon: <Lightbulb className="w-5 h-5" />,
+      question: 'Como você prefere criar música?',
+      options: [
+        { value: 'A', text: 'Começo com uma melodia na cabeça', traits: { creative: 3, intuitive: 2 } },
+        { value: 'B', text: 'Experimento com loops e samples', traits: { experimental: 3, technical: 2 } },
+        { value: 'C', text: 'Sigo estruturas musicais tradicionais', traits: { structured: 3, methodical: 2 } },
+        { value: 'D', text: 'Deixo a música fluir naturalmente', traits: { spontaneous: 3, intuitive: 3 } }
+      ]
+    },
+    {
+      id: 2,
+      category: 'Colaboração',
+      icon: <Users className="w-5 h-5" />,
+      question: 'Como você trabalha melhor em colaborações?',
+      options: [
+        { value: 'A', text: 'Lidero e dirijo o processo criativo', traits: { leadership: 3, assertive: 2 } },
+        { value: 'B', text: 'Contribuo igualmente com ideias', traits: { collaborative: 3, balanced: 2 } },
+        { value: 'C', text: 'Prefiro apoiar e executar ideias', traits: { supportive: 3, adaptive: 2 } },
+        { value: 'D', text: 'Trabalho melhor sozinho', traits: { independent: 3, focused: 2 } }
+      ]
+    },
+    {
+      id: 3,
+      category: 'Inspiração',
+      icon: <Heart className="w-5 h-5" />,
+      question: 'O que mais te inspira musicalmente?',
+      options: [
+        { value: 'A', text: 'Experiências pessoais e emoções', traits: { emotional: 3, authentic: 2 } },
+        { value: 'B', text: 'Outros artistas e músicas', traits: { analytical: 2, inspired: 3 } },
+        { value: 'C', text: 'Sonoridades e texturas únicas', traits: { experimental: 3, innovative: 2 } },
+        { value: 'D', text: 'Histórias e narrativas', traits: { storyteller: 3, conceptual: 2 } }
+      ]
+    },
+    {
+      id: 4,
+      category: 'Processo',
+      icon: <Target className="w-5 h-5" />,
+      question: 'Qual seu método preferido de composição?',
+      options: [
+        { value: 'A', text: 'Sessões longas e intensivas', traits: { intensive: 3, focused: 3 } },
+        { value: 'B', text: 'Pequenas sessões regulares', traits: { consistent: 3, disciplined: 2 } },
+        { value: 'C', text: 'Quando a inspiração bater', traits: { spontaneous: 3, intuitive: 2 } },
+        { value: 'D', text: 'Horários e prazos fixos', traits: { structured: 3, professional: 2 } }
+      ]
+    },
+    {
+      id: 5,
+      category: 'Performance',
+      icon: <Mic className="w-5 h-5" />,
+      question: 'Como você se sente performando ao vivo?',
+      options: [
+        { value: 'A', text: 'Energizado e confiante', traits: { confident: 3, energetic: 3 } },
+        { value: 'B', text: 'Nervoso mas empolgado', traits: { ambitious: 2, growing: 2 } },
+        { value: 'C', text: 'Prefiro o estúdio', traits: { studious: 3, introspective: 2 } },
+        { value: 'D', text: 'Depende do público', traits: { adaptive: 3, social: 2 } }
+      ]
+    },
+    {
+      id: 6,
+      category: 'Tecnologia',
+      icon: <Headphones className="w-5 h-5" />,
+      question: 'Qual sua relação com tecnologia musical?',
+      options: [
+        { value: 'A', text: 'Adoro explorar novas ferramentas', traits: { innovative: 3, technical: 3 } },
+        { value: 'B', text: 'Uso o básico que funciona', traits: { practical: 3, efficient: 2 } },
+        { value: 'C', text: 'Prefiro instrumentos tradicionais', traits: { traditional: 3, authentic: 2 } },
+        { value: 'D', text: 'Mesclo antigo e moderno', traits: { balanced: 3, versatile: 2 } }
+      ]
+    },
+    {
+      id: 7,
+      category: 'Objetivos',
+      icon: <Star className="w-5 h-5" />,
+      question: 'Qual seu maior objetivo musical?',
+      options: [
+        { value: 'A', text: 'Sucesso comercial e reconhecimento', traits: { ambitious: 3, commercial: 2 } },
+        { value: 'B', text: 'Expressão artística pessoal', traits: { artistic: 3, authentic: 3 } },
+        { value: 'C', text: 'Conectar com outras pessoas', traits: { social: 3, empathetic: 2 } },
+        { value: 'D', text: 'Inovar e experimentar', traits: { innovative: 3, experimental: 3 } }
+      ]
+    },
+    {
+      id: 8,
+      category: 'Ambiente',
+      icon: <Volume2 className="w-5 h-5" />,
+      question: 'Onde você é mais produtivo?',
+      options: [
+        { value: 'A', text: 'Home studio silencioso', traits: { introspective: 3, focused: 2 } },
+        { value: 'B', text: 'Estúdio profissional', traits: { professional: 3, quality: 2 } },
+        { value: 'C', text: 'Qualquer lugar com inspiração', traits: { adaptable: 3, spontaneous: 2 } },
+        { value: 'D', text: 'Com outros músicos ao redor', traits: { collaborative: 3, energetic: 2 } }
+      ]
+    }
+  ];
 
-  const personalityDescriptions = {
-    [PERSONALITY_TYPES.COLERICO]: {
-      title: 'Colérico',
-      description: 'Você é um líder nato, enérgico e determinado. Na música, você tende a ser inovador e tomar iniciativas.',
-      traits: ['Liderança', 'Energia', 'Determinação', 'Inovação'],
-      color: 'red',
-      icon: Zap,
-      compatibility: [PERSONALITY_TYPES.FLEUMATICO, PERSONALITY_TYPES.SANGUINEO]
+  const personalityTypes = {
+    'Visionário Criativo': {
+      description: 'Você é um inovador natural, sempre buscando novas formas de expressão musical. Sua criatividade não conhece limites.',
+      traits: ['Criativo', 'Inovador', 'Visionário', 'Experimental'],
+      strengths: ['Originalidade única', 'Capacidade de inovar', 'Visão artística ampla', 'Abertura para experiências'],
+      compatibility: ['Executor Técnico', 'Colaborador Natural', 'Perfeccionista Dedicado'],
+      color: 'from-purple-600 to-pink-600',
+      icon: <Lightbulb className="w-8 h-8" />,
+      recommendations: [
+        'Experimente com novos gêneros regularmente',
+        'Colabore com artistas de estilos diferentes',
+        'Mantenha um diário de ideias musicais'
+      ]
     },
-    [PERSONALITY_TYPES.FLEUMATICO]: {
-      title: 'Fleumático',
-      description: 'Você é calmo, confiável e busca harmonia. Sua música reflete equilíbrio e estabilidade.',
-      traits: ['Calma', 'Confiabilidade', 'Harmonia', 'Estabilidade'],
-      color: 'blue',
-      icon: Heart,
-      compatibility: [PERSONALITY_TYPES.COLERICO, PERSONALITY_TYPES.MELANCOLICO]
+    'Executor Técnico': {
+      description: 'Você domina a técnica e a precisão. Sua habilidade em transformar ideias em realidade é excepcional.',
+      traits: ['Técnico', 'Preciso', 'Disciplinado', 'Profissional'],
+      strengths: ['Excelência técnica', 'Confiabilidade', 'Atenção aos detalhes', 'Capacidade de execução'],
+      compatibility: ['Visionário Criativo', 'Colaborador Natural', 'Líder Inspirador'],
+      color: 'from-blue-600 to-cyan-600',
+      icon: <Target className="w-8 h-8" />,
+      recommendations: [
+        'Busque projetos que desafiem suas habilidades',
+        'Ensine outros músicos suas técnicas',
+        'Invista em equipamentos de qualidade'
+      ]
     },
-    [PERSONALITY_TYPES.MELANCOLICO]: {
-      title: 'Melancólico',
-      description: 'Você é detalhista, analítico e perfeccionista. Sua música tem profundidade e complexidade.',
-      traits: ['Atenção aos detalhes', 'Análise', 'Perfeccionismo', 'Profundidade'],
-      color: 'purple',
-      icon: Star,
-      compatibility: [PERSONALITY_TYPES.SANGUINEO, PERSONALITY_TYPES.FLEUMATICO]
+    'Colaborador Natural': {
+      description: 'Você brilha trabalhando em equipe. Sua habilidade de conectar pessoas e ideias é seu maior talento.',
+      traits: ['Sociável', 'Empático', 'Adaptável', 'Comunicativo'],
+      strengths: ['Trabalho em equipe', 'Networking', 'Mediação', 'Versatilidade'],
+      compatibility: ['Visionário Criativo', 'Executor Técnico', 'Perfeccionista Dedicado'],
+      color: 'from-green-600 to-emerald-600',
+      icon: <Users className="w-8 h-8" />,
+      recommendations: [
+        'Participe de projetos colaborativos',
+        'Organize sessões de jam',
+        'Desenvolva habilidades de comunicação'
+      ]
     },
-    [PERSONALITY_TYPES.SANGUINEO]: {
-      title: 'Sanguíneo',
-      description: 'Você é alegre, social e espontâneo. Sua música é envolvente e cheia de energia positiva.',
-      traits: ['Alegria', 'Sociabilidade', 'Espontaneidade', 'Positividade'],
-      color: 'yellow',
-      icon: Users,
-      compatibility: [PERSONALITY_TYPES.MELANCOLICO, PERSONALITY_TYPES.COLERICO]
+    'Perfeccionista Dedicado': {
+      description: 'Você nunca aceita menos que a excelência. Sua dedicação à qualidade inspira outros.',
+      traits: ['Dedicado', 'Detalhista', 'Persistente', 'Qualidade'],
+      strengths: ['Padrões altos', 'Consistência', 'Foco', 'Refinamento'],
+      compatibility: ['Visionário Criativo', 'Colaborador Natural', 'Líder Inspirador'],
+      color: 'from-yellow-600 to-orange-600',
+      icon: <Award className="w-8 h-8" />,
+      recommendations: [
+        'Estabeleça metas claras de qualidade',
+        'Aprenda técnicas de produção avançadas',
+        'Balance perfeição com produtividade'
+      ]
+    },
+    'Líder Inspirador': {
+      description: 'Você tem o dom natural da liderança. Consegue motivar e guiar outros músicos para o sucesso.',
+      traits: ['Carismático', 'Motivador', 'Decisivo', 'Inspirador'],
+      strengths: ['Liderança', 'Visão estratégica', 'Motivação', 'Tomada de decisão'],
+      compatibility: ['Executor Técnico', 'Colaborador Natural', 'Perfeccionista Dedicado'],
+      color: 'from-red-600 to-rose-600',
+      icon: <Star className="w-8 h-8" />,
+      recommendations: [
+        'Forme e lidere bandas ou coletivos',
+        'Mentore músicos iniciantes',
+        'Desenvolva projetos ambiciosos'
+      ]
     }
   };
 
-  const handleAnswer = (questionId, answer) => {
+  const calculatePersonality = () => {
+    const traitScores = {};
+    
+    // Calculate trait scores based on answers
+    Object.values(answers).forEach(answer => {
+      const question = questions.find(q => q.id === parseInt(answer.questionId));
+      const option = question.options.find(o => o.value === answer.value);
+      
+      Object.entries(option.traits).forEach(([trait, score]) => {
+        traitScores[trait] = (traitScores[trait] || 0) + score;
+      });
+    });
+
+    // Determine personality type based on dominant traits
+    const topTraits = Object.entries(traitScores)
+      .sort(([,a], [,b]) => b - a)
+      .slice(0, 3)
+      .map(([trait]) => trait);
+
+    // Simple logic to map traits to personality types
+    if (topTraits.includes('creative') || topTraits.includes('innovative')) {
+      return 'Visionário Criativo';
+    } else if (topTraits.includes('technical') || topTraits.includes('professional')) {
+      return 'Executor Técnico';
+    } else if (topTraits.includes('collaborative') || topTraits.includes('social')) {
+      return 'Colaborador Natural';
+    } else if (topTraits.includes('structured') || topTraits.includes('quality')) {
+      return 'Perfeccionista Dedicado';
+    } else if (topTraits.includes('leadership') || topTraits.includes('ambitious')) {
+      return 'Líder Inspirador';
+    } else {
+      return 'Colaborador Natural'; // Default
+    }
+  };
+
+  const handleAnswer = (questionId, value) => {
     setAnswers(prev => ({
       ...prev,
-      [questionId]: answer
+      [questionId]: { questionId, value }
     }));
   };
 
   const nextQuestion = () => {
-    if (currentQuestion < personalityQuestions.length - 1) {
-      setCurrentQuestion(prev => prev + 1);
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
     } else {
-      completeTest();
+      setIsCompleted(true);
+      setShowResults(true);
     }
   };
 
   const prevQuestion = () => {
     if (currentQuestion > 0) {
-      setCurrentQuestion(prev => prev - 1);
+      setCurrentQuestion(currentQuestion - 1);
     }
   };
 
-  const completeTest = () => {
-    // Simple mock personality calculation
-    const personalityScores = {
-      [PERSONALITY_TYPES.COLERICO]: Math.random() * 100,
-      [PERSONALITY_TYPES.FLEUMATICO]: Math.random() * 100,
-      [PERSONALITY_TYPES.MELANCOLICO]: Math.random() * 100,
-      [PERSONALITY_TYPES.SANGUINEO]: Math.random() * 100
-    };
-
-    // Get top 2 personalities
-    const sorted = Object.entries(personalityScores)
-      .sort(([,a], [,b]) => b - a)
-      .slice(0, 2);
-
-    const primaryPersonality = sorted[0][0];
-    const secondaryPersonality = sorted[1][0];
-
-    setResults({
-      primary: {
-        type: primaryPersonality,
-        score: Math.round(sorted[0][1])
-      },
-      secondary: {
-        type: secondaryPersonality,
-        score: Math.round(sorted[1][1])
-      },
-      allScores: personalityScores
-    });
-    
-    setIsCompleted(true);
+  const restartTest = () => {
+    setCurrentQuestion(0);
+    setAnswers({});
+    setIsCompleted(false);
+    setShowResults(false);
+    setTestStarted(false);
   };
 
-  const currentQ = personalityQuestions[currentQuestion];
-  const hasAnswer = answers[currentQ?.id] !== undefined;
+  const progress = ((currentQuestion + 1) / questions.length) * 100;
+  const personalityResult = isCompleted ? calculatePersonality() : null;
+  const personalityData = personalityResult ? personalityTypes[personalityResult] : null;
 
-  if (isCompleted && results) {
-    const primaryInfo = personalityDescriptions[results.primary.type];
-    const secondaryInfo = personalityDescriptions[results.secondary.type];
-
+  if (!testStarted) {
     return (
       <div className="max-w-4xl mx-auto space-y-6">
-        {/* Results Header */}
-        <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
-          <CardContent className="p-8 text-center">
-            <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-              <CheckCircle className="w-8 h-8 text-white" />
+        <Card className="text-center p-8 bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+          <CardContent className="space-y-6">
+            <div className="w-20 h-20 mx-auto bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+              <Brain className="w-10 h-10 text-white" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              Parabéns! Teste Concluído
-            </h1>
-            <p className="text-gray-600">
-              Descobrimos seu perfil musical único baseado na sua personalidade
-            </p>
-          </CardContent>
-        </Card>
+            
+            <div>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
+                Teste de Personalidade Musical
+              </h1>
+              <p className="text-lg text-gray-600">
+                Descubra seu perfil como músico e encontre suas melhores colaborações
+              </p>
+            </div>
 
-        {/* Primary Result */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <primaryInfo.icon className={`w-6 h-6 mr-2 text-${primaryInfo.color}-600`} />
-              Seu Tipo Principal: {primaryInfo.title}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-2">Descrição</h3>
-                <p className="text-gray-700 mb-4">{primaryInfo.description}</p>
-                
-                <h4 className="font-semibold text-gray-900 mb-2">Características Principais</h4>
-                <div className="flex flex-wrap gap-2">
-                  {primaryInfo.traits.map((trait, index) => (
-                    <Badge key={index} className={`bg-${primaryInfo.color}-100 text-${primaryInfo.color}-700`}>
-                      {trait}
-                    </Badge>
-                  ))}
-                </div>
+            <div className="max-w-2xl mx-auto text-left space-y-4">
+              <div className="bg-white rounded-lg p-4 border border-purple-100">
+                <h3 className="font-semibold text-purple-800 mb-2">O que você vai descobrir:</h3>
+                <ul className="space-y-2 text-sm text-gray-700">
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
+                    Seu tipo de personalidade musical única
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
+                    Pontos fortes e habilidades especiais
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
+                    Perfis mais compatíveis para colaborações
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
+                    Recomendações personalizadas de desenvolvimento
+                  </li>
+                </ul>
               </div>
-              
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Pontuação</h4>
-                <div className="space-y-3">
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-sm font-medium">{primaryInfo.title}</span>
-                      <span className="text-sm text-gray-600">{results.primary.score}%</span>
-                    </div>
-                    <Progress value={results.primary.score} className="h-2" />
-                  </div>
-                  
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-sm font-medium">{secondaryInfo.title}</span>
-                      <span className="text-sm text-gray-600">{results.secondary.score}%</span>
-                    </div>
-                    <Progress value={results.secondary.score} className="h-2" />
-                  </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-600">8</div>
+                  <div className="text-sm text-gray-600">Perguntas</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-600">~5min</div>
+                  <div className="text-sm text-gray-600">Duração</div>
                 </div>
               </div>
             </div>
+
+            <Button 
+              size="lg" 
+              className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+              onClick={() => setTestStarted(true)}
+            >
+              <Brain className="w-5 h-5 mr-2" />
+              Começar Teste
+            </Button>
           </CardContent>
         </Card>
-
-        {/* Compatibility */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Users className="w-6 h-6 mr-2 text-green-600" />
-              Compatibilidade Musical
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-gray-700 mb-4">
-              Você tem maior compatibilidade com pessoas dos seguintes perfis:
-            </p>
-            <div className="grid md:grid-cols-2 gap-4">
-              {primaryInfo.compatibility.map((compType) => {
-                const compInfo = personalityDescriptions[compType];
-                return (
-                  <div key={compType} className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-                    <compInfo.icon className={`w-6 h-6 text-${compInfo.color}-600`} />
-                    <div>
-                      <h4 className="font-medium text-gray-900">{compInfo.title}</h4>
-                      <p className="text-sm text-gray-600">Grande sinergia criativa</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Actions */}
-        <div className="flex justify-center space-x-4">
-          <Button size="lg">
-            <Sparkles className="w-5 h-5 mr-2" />
-            Encontrar Conexões
-          </Button>
-          <Button variant="outline" size="lg">
-            Refazer Teste
-          </Button>
-        </div>
       </div>
     );
   }
 
-  return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      {/* Header */}
-      <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
-        <CardContent className="p-6 text-center">
-          <div className="w-12 h-12 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Brain className="w-6 h-6 text-white" />
+  if (showResults && personalityData) {
+    return (
+      <div className="max-w-4xl mx-auto space-y-6">
+        <Card className="overflow-hidden">
+          <div className={`bg-gradient-to-r ${personalityData.color} text-white p-8 text-center`}>
+            <div className="w-20 h-20 mx-auto bg-white/20 rounded-full flex items-center justify-center mb-4">
+              {personalityData.icon}
+            </div>
+            <h1 className="text-3xl font-bold mb-2">Seu Perfil Musical</h1>
+            <h2 className="text-2xl font-semibold mb-4">{personalityResult}</h2>
+            <p className="text-lg opacity-90 max-w-2xl mx-auto">
+              {personalityData.description}
+            </p>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
-            Descubra Seu Perfil Musical
-          </h1>
-          <p className="text-gray-600">
-            Responda às perguntas para descobrir sua personalidade musical e encontrar conexões compatíveis
-          </p>
-        </CardContent>
-      </Card>
+          
+          <CardContent className="p-8 space-y-8">
+            {/* Traits */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4 flex items-center">
+                <Star className="w-5 h-5 mr-2 text-yellow-500" />
+                Suas Características
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {personalityData.traits.map(trait => (
+                  <Badge key={trait} className="px-3 py-1">
+                    {trait}
+                  </Badge>
+                ))}
+              </div>
+            </div>
 
-      {/* Progress */}
+            {/* Strengths */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4 flex items-center">
+                <Award className="w-5 h-5 mr-2 text-blue-500" />
+                Seus Pontos Fortes
+              </h3>
+              <div className="grid grid-cols-2 gap-4">
+                {personalityData.strengths.map(strength => (
+                  <div key={strength} className="flex items-center p-3 bg-gray-50 rounded-lg">
+                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
+                    <span>{strength}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Compatibility */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4 flex items-center">
+                <Heart className="w-5 h-5 mr-2 text-red-500" />
+                Melhor Compatibilidade
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {personalityData.compatibility.map(compatible => (
+                  <div key={compatible} className="p-4 border rounded-lg text-center">
+                    <div className="font-semibold text-purple-600">{compatible}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Recommendations */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4 flex items-center">
+                <Target className="w-5 h-5 mr-2 text-green-500" />
+                Recomendações para Você
+              </h3>
+              <div className="space-y-3">
+                {personalityData.recommendations.map((rec, index) => (
+                  <div key={index} className="flex items-start p-3 bg-blue-50 rounded-lg">
+                    <div className="w-6 h-6 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center mr-3 mt-0.5">
+                      {index + 1}
+                    </div>
+                    <span>{rec}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-6">
+              <Button className="flex-1" onClick={restartTest}>
+                <RotateCcw className="w-4 h-4 mr-2" />
+                Refazer Teste
+              </Button>
+              <Button variant="outline" className="flex-1">
+                <Share2 className="w-4 h-4 mr-2" />
+                Compartilhar Resultado
+              </Button>
+              <Button variant="outline" className="flex-1">
+                <Download className="w-4 h-4 mr-2" />
+                Salvar PDF
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const currentQ = questions[currentQuestion];
+
+  return (
+    <div className="max-w-3xl mx-auto space-y-6">
+      {/* Progress Header */}
       <Card>
         <CardContent className="p-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-700">
-              Pergunta {currentQuestion + 1} de {personalityQuestions.length}
-            </span>
-            <span className="text-sm text-gray-600">{Math.round(progress)}%</span>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h1 className="text-2xl font-bold">Teste de Personalidade Musical</h1>
+              <p className="text-gray-600">Pergunta {currentQuestion + 1} de {questions.length}</p>
+            </div>
+            <Badge className="flex items-center">
+              {currentQ.icon}
+              <span className="ml-1">{currentQ.category}</span>
+            </Badge>
           </div>
-          <Progress value={progress} className="h-2" />
+          
+          <div className="space-y-2">
+            <div className="flex justify-between text-sm text-gray-600">
+              <span>Progresso</span>
+              <span>{Math.round(progress)}%</span>
+            </div>
+            <Progress value={progress} className="h-2" />
+          </div>
         </CardContent>
       </Card>
 
       {/* Question */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">
-            {currentQ?.question}
-          </CardTitle>
+          <CardTitle className="text-xl">{currentQ.question}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {currentQ?.type === 'text' && (
-            <Textarea
-              placeholder="Sua resposta..."
-              value={answers[currentQ.id] || ''}
-              onChange={(e) => handleAnswer(currentQ.id, e.target.value)}
-              className="min-h-[100px]"
-            />
-          )}
-
-          {currentQ?.type === 'multiple' && (
-            <div className="space-y-2">
-              {currentQ.options.map((option, index) => (
-                <div key={index} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={`option-${index}`}
-                    checked={(answers[currentQ.id] || []).includes(option)}
-                    onCheckedChange={(checked) => {
-                      const currentAnswers = answers[currentQ.id] || [];
-                      if (checked) {
-                        handleAnswer(currentQ.id, [...currentAnswers, option]);
-                      } else {
-                        handleAnswer(currentQ.id, currentAnswers.filter(a => a !== option));
-                      }
-                    }}
-                  />
-                  <Label htmlFor={`option-${index}`}>{option}</Label>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {currentQ?.type === 'scale' && (
-            <div className="space-y-4">
-              <RadioGroup
-                value={answers[currentQ.id]?.toString() || ''}
-                onValueChange={(value) => handleAnswer(currentQ.id, parseInt(value))}
-              >
-                <div className="flex justify-between items-center">
-                  {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
-                    <div key={num} className="flex flex-col items-center space-y-2">
-                      <RadioGroupItem value={num.toString()} id={`scale-${num}`} />
-                      <Label htmlFor={`scale-${num}`} className="text-sm">
-                        {num}
-                      </Label>
-                    </div>
-                  ))}
-                </div>
-              </RadioGroup>
-              <div className="flex justify-between text-xs text-gray-500">
-                <span>Muito pouco</span>
-                <span>Muito</span>
+          <RadioGroup 
+            value={answers[currentQ.id]?.value || ''} 
+            onValueChange={(value) => handleAnswer(currentQ.id, value)}
+          >
+            {currentQ.options.map(option => (
+              <div key={option.value} className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                <RadioGroupItem value={option.value} id={`${currentQ.id}-${option.value}`} />
+                <Label 
+                  htmlFor={`${currentQ.id}-${option.value}`} 
+                  className="flex-1 cursor-pointer text-sm"
+                >
+                  {option.text}
+                </Label>
               </div>
-            </div>
-          )}
+            ))}
+          </RadioGroup>
         </CardContent>
       </Card>
 
       {/* Navigation */}
       <div className="flex justify-between">
-        <Button
-          variant="outline"
+        <Button 
+          variant="outline" 
           onClick={prevQuestion}
           disabled={currentQuestion === 0}
         >
@@ -337,14 +511,43 @@ const PersonalityTestPage = () => {
           Anterior
         </Button>
         
-        <Button
-          onClick={nextQuestion}
-          disabled={!hasAnswer}
-        >
-          {currentQuestion === personalityQuestions.length - 1 ? 'Finalizar' : 'Próxima'}
-          <ArrowRight className="w-4 h-4 ml-2" />
-        </Button>
+        <div className="flex space-x-2">
+          <Button variant="outline" onClick={restartTest}>
+            <RotateCcw className="w-4 h-4 mr-2" />
+            Reiniciar
+          </Button>
+          
+          <Button 
+            onClick={nextQuestion}
+            disabled={!answers[currentQ.id]}
+          >
+            {currentQuestion === questions.length - 1 ? 'Ver Resultado' : 'Próxima'}
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Button>
+        </div>
       </div>
+
+      {/* Question Overview */}
+      <Card>
+        <CardContent className="p-4">
+          <div className="grid grid-cols-8 gap-2">
+            {questions.map((_, index) => (
+              <div
+                key={index}
+                className={`h-2 rounded-full ${
+                  index < currentQuestion ? 'bg-green-500' :
+                  index === currentQuestion ? 'bg-blue-500' :
+                  answers[questions[index].id] ? 'bg-yellow-500' : 'bg-gray-200'
+                }`}
+              />
+            ))}
+          </div>
+          <div className="flex justify-between text-xs text-gray-500 mt-2">
+            <span>Completas: {Object.keys(answers).length}</span>
+            <span>Restantes: {questions.length - currentQuestion - 1}</span>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
