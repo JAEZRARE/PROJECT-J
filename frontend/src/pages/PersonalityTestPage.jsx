@@ -365,10 +365,10 @@ const PersonalityTestPage = () => {
             
             <div>
               <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
-                Teste de Personalidade Musical
+                Teste de Estilo Musical
               </h1>
               <p className="text-lg text-gray-600">
-                Descubra seu perfil como músico e encontre suas melhores colaborações
+                Descubra seu estilo musical e encontre artistas compatíveis para colaborações
               </p>
             </div>
 
