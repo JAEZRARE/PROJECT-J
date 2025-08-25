@@ -429,7 +429,7 @@ const PersonalityTestPage = () => {
             <div className="w-20 h-20 mx-auto bg-white/20 rounded-full flex items-center justify-center mb-4">
               {personalityData.icon}
             </div>
-            <h1 className="text-3xl font-bold mb-2">Seu Perfil Musical</h1>
+            <h1 className="text-3xl font-bold mb-2">Seu Estilo Musical</h1>
             <h2 className="text-2xl font-semibold mb-4">{personalityResult}</h2>
             <p className="text-lg opacity-90 max-w-2xl mx-auto">
               {personalityData.description}
