@@ -5,7 +5,7 @@ from pymongo import IndexModel, TEXT
 import uuid
 
 class PersonalityType(BaseModel):
-    type: str = Field(..., pattern="^(COLÉRICO|FLEUMÁTICO|MELANCÓLICO|SANGUÍNEO)$")
+    type: str = Field(..., pattern="^(ROQUEIRO|RASTAFARI|FUNKEIRO|SAMBISTA|PAGODEIRO|SERTANEJO|TRAPEIRO|MPBISTA|JAZZISTA|ELETRÔNICO)$")
     score: float = Field(..., ge=0, le=100)
 
 class Achievement(BaseModel):
