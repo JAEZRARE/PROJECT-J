@@ -210,7 +210,7 @@ export const mockUsers = [
     name: 'Maria Santos',
     username: '@mariasounds',
     type: USER_TYPES.ARTIST,
-    personality: [PERSONALITY_TYPES.MELANCOLICO, PERSONALITY_TYPES.FLEUMATICO],
+    personality: [MUSICAL_STYLES.SAMBISTA, MUSICAL_STYLES.MPBISTA],
     avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b632?w=150&h=150&fit=crop&crop=face',
     coverImage: 'https://images.unsplash.com/photo-1548502632-6b93092aad0b?w=800&h=400&fit=crop',
     bio: 'Cantora e compositora de MPB contemporânea. Formada em música pela UFRJ.',
