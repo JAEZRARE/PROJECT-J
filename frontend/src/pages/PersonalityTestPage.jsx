@@ -531,7 +531,7 @@ const PersonalityTestPage = () => {
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold">Teste de Personalidade Musical</h1>
+              <h1 className="text-2xl font-bold">Teste de Estilo Musical</h1>
               <p className="text-gray-600">Pergunta {currentQuestion + 1} de {questions.length}</p>
             </div>
             <Badge className="flex items-center">
