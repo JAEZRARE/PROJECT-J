@@ -269,7 +269,7 @@ export const mockUsers = [
     name: 'João Folk',
     username: '@joaofolk',
     type: USER_TYPES.INSTRUMENTALIST,
-    personality: [PERSONALITY_TYPES.FLEUMATICO, PERSONALITY_TYPES.MELANCOLICO],
+    personality: [MUSICAL_STYLES.JAZZISTA, MUSICAL_STYLES.ELETRONICO],
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
     coverImage: 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&h=400&fit=crop',
     bio: 'Violonista fingerstyle e compositor. Música instrumental brasileira.',
