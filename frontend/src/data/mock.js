@@ -316,7 +316,7 @@ export const mockSuggestions = [
     name: 'Pedro Eletrônico',
     username: '@pedrosynth',
     type: USER_TYPES.PRODUCER,
-    personality: [PERSONALITY_TYPES.MELANCOLICO, PERSONALITY_TYPES.FLEUMATICO],
+    personality: [MUSICAL_STYLES.SAMBISTA, MUSICAL_STYLES.MPBISTA],
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
     bio: 'Produtor de música eletrônica experimental. Soundscapes únicos.',
     location: 'Porto Alegre, Brasil',
