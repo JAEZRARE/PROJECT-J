@@ -164,7 +164,7 @@ export const mockUsers = [
     name: 'Carlos Rodriguez',
     username: '@carlosbeats',
     type: USER_TYPES.PRODUCER,
-    personality: [PERSONALITY_TYPES.COLERICO, PERSONALITY_TYPES.SANGUINEO],
+    personality: [MUSICAL_STYLES.ROQUEIRO, MUSICAL_STYLES.FUNKEIRO],
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
     coverImage: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&h=400&fit=crop',
     bio: 'Produtor musical especializado em trap e hip-hop. 5+ anos transformando ideias em hits.',
