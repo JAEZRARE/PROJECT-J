@@ -1,11 +1,17 @@
 // Enhanced Mock data for TUNE LINK - Universal Music Artist & Producer Networking Platform
 
-// Personality types
-export const PERSONALITY_TYPES = {
-  COLERICO: 'COLÉRICO',
-  FLEUMATICO: 'FLEUMÁTICO', 
-  MELANCOLICO: 'MELANCÓLICO',
-  SANGUINEO: 'SANGUÍNEO'
+// Musical styles / personality types
+export const MUSICAL_STYLES = {
+  ROQUEIRO: 'ROQUEIRO',
+  RASTAFARI: 'RASTAFARI',
+  FUNKEIRO: 'FUNKEIRO',
+  SAMBISTA: 'SAMBISTA',
+  PAGODEIRO: 'PAGODEIRO',
+  SERTANEJO: 'SERTANEJO',
+  TRAPEIRO: 'TRAPEIRO',
+  MPBISTA: 'MPBISTA',
+  JAZZISTA: 'JAZZISTA',
+  ELETRONICO: 'ELETRÔNICO'
 };
 
 // User types
