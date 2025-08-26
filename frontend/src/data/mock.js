@@ -245,7 +245,7 @@ export const mockUsers = [
     name: 'DJ Luna',
     username: '@djluna',
     type: USER_TYPES.DJ,
-    personality: [PERSONALITY_TYPES.SANGUINEO, PERSONALITY_TYPES.COLERICO],
+    personality: [MUSICAL_STYLES.TRAPEIRO, MUSICAL_STYLES.ROQUEIRO],
     avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
     coverImage: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&h=400&fit=crop',
     bio: 'DJ especializada em house e techno. Residente em clubs de BH.',
