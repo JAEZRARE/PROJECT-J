@@ -297,7 +297,7 @@ export const mockSuggestions = [
     name: 'Ana Reggae',
     username: '@anareggae',
     type: USER_TYPES.VOCALIST,
-    personality: [PERSONALITY_TYPES.SANGUINEO, PERSONALITY_TYPES.COLERICO],
+    personality: [MUSICAL_STYLES.TRAPEIRO, MUSICAL_STYLES.ROQUEIRO],
     avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
     bio: 'Cantora de reggae e reggaeton. Voz marcante, letras conscientes.',
     location: 'Salvador, Brasil',
