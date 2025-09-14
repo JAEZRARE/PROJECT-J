@@ -28,10 +28,16 @@ const SmartSuggestions = () => {
   const [connectedUsers, setConnectedUsers] = useState(new Set());
 
   const personalityColors = {
-    [PERSONALITY_TYPES.COLERICO]: 'bg-red-100 text-red-700 border-red-200',
-    [PERSONALITY_TYPES.FLEUMATICO]: 'bg-blue-100 text-blue-700 border-blue-200',
-    [PERSONALITY_TYPES.MELANCOLICO]: 'bg-purple-100 text-purple-700 border-purple-200',
-    [PERSONALITY_TYPES.SANGUINEO]: 'bg-yellow-100 text-yellow-700 border-yellow-200'
+    [MUSICAL_STYLES.ROQUEIRO]: 'bg-red-100 text-red-700 border-red-200',
+    [MUSICAL_STYLES.RASTAFARI]: 'bg-green-100 text-green-700 border-green-200',
+    [MUSICAL_STYLES.FUNKEIRO]: 'bg-purple-100 text-purple-700 border-purple-200',
+    [MUSICAL_STYLES.SAMBISTA]: 'bg-yellow-100 text-yellow-700 border-yellow-200',
+    [MUSICAL_STYLES.TRAPEIRO]: 'bg-gray-100 text-gray-700 border-gray-200',
+    [MUSICAL_STYLES.PAGODEIRO]: 'bg-orange-100 text-orange-700 border-orange-200',
+    [MUSICAL_STYLES.SERTANEJO]: 'bg-brown-100 text-brown-700 border-brown-200',
+    [MUSICAL_STYLES.MPBISTA]: 'bg-blue-100 text-blue-700 border-blue-200',
+    [MUSICAL_STYLES.JAZZISTA]: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+    [MUSICAL_STYLES.ELETRONICO]: 'bg-cyan-100 text-cyan-700 border-cyan-200'
   };
 
   const handleConnect = (userId) => {
