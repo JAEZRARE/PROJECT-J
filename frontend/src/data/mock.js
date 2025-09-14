@@ -645,7 +645,7 @@ export default {
   personalityQuestions,
   trendingTopics,
   dailyChallenges,
-  PERSONALITY_TYPES,
+  MUSICAL_STYLES,
   USER_TYPES,
   MUSIC_GENRES,
   INSTRUMENTS,
