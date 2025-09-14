@@ -16,10 +16,16 @@ import { mockSuggestions, MUSICAL_STYLES } from '../data/mock';
 
 const RightSidebar = () => {
   const personalityColors = {
-    [PERSONALITY_TYPES.COLERICO]: 'bg-red-100 text-red-700',
-    [PERSONALITY_TYPES.FLEUMATICO]: 'bg-blue-100 text-blue-700',
-    [PERSONALITY_TYPES.MELANCOLICO]: 'bg-purple-100 text-purple-700',
-    [PERSONALITY_TYPES.SANGUINEO]: 'bg-yellow-100 text-yellow-700'
+    [MUSICAL_STYLES.ROQUEIRO]: 'bg-red-100 text-red-700',
+    [MUSICAL_STYLES.RASTAFARI]: 'bg-green-100 text-green-700',
+    [MUSICAL_STYLES.FUNKEIRO]: 'bg-purple-100 text-purple-700',
+    [MUSICAL_STYLES.SAMBISTA]: 'bg-yellow-100 text-yellow-700',
+    [MUSICAL_STYLES.TRAPEIRO]: 'bg-gray-100 text-gray-700',
+    [MUSICAL_STYLES.PAGODEIRO]: 'bg-orange-100 text-orange-700',
+    [MUSICAL_STYLES.SERTANEJO]: 'bg-brown-100 text-brown-700',
+    [MUSICAL_STYLES.MPBISTA]: 'bg-blue-100 text-blue-700',
+    [MUSICAL_STYLES.JAZZISTA]: 'bg-indigo-100 text-indigo-700',
+    [MUSICAL_STYLES.ELETRONICO]: 'bg-cyan-100 text-cyan-700'
   };
 
   const trendingTopics = [
