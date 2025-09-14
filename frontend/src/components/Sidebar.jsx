@@ -30,6 +30,7 @@ const Sidebar = () => {
   ];
 
   const quickActions = [
+    { icon: Brain, label: 'Teste Musical', path: '/personality-test', badge: 'Popular' },
     { icon: Heart, label: 'Curtidas', path: '/liked', count: 89 },
     { icon: Bookmark, label: 'Salvos', path: '/saved', count: 23 },
     { icon: User, label: 'Perfil', path: '/profile' },
