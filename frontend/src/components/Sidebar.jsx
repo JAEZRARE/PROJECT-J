@@ -12,7 +12,8 @@ import {
   ShoppingBag,
   Compass,
   Heart,
-  Bookmark
+  Bookmark,
+  Brain
 } from 'lucide-react';
 
 const Sidebar = () => {
