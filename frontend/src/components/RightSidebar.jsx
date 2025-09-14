@@ -12,7 +12,7 @@ import {
   UserPlus,
   Zap
 } from 'lucide-react';
-import { mockSuggestions, PERSONALITY_TYPES } from '../data/mock';
+import { mockSuggestions, MUSICAL_STYLES } from '../data/mock';
 
 const RightSidebar = () => {
   const personalityColors = {
