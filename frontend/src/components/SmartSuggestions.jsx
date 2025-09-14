@@ -21,7 +21,7 @@ import {
   Award,
   TrendingUp
 } from 'lucide-react';
-import { mockSuggestions, trendingTopics, PERSONALITY_TYPES } from '../data/mock';
+import { mockSuggestions, trendingTopics, MUSICAL_STYLES } from '../data/mock';
 
 const SmartSuggestions = () => {
   const [suggestions] = useState(mockSuggestions);
