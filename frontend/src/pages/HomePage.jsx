@@ -1,5 +1,5 @@
 import React from 'react';
-import EnhancedFeed from '../components/EnhancedFeed';
+import RevolutionaryTimeline from '../components/RevolutionaryTimeline';
 import SmartSuggestions from '../components/SmartSuggestions';
 import GamificationPanel from '../components/GamificationPanel';
 import AnimatedCard from '../components/AnimatedCard';
