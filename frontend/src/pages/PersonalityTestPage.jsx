@@ -296,27 +296,27 @@ const PersonalityTestPage = () => {
 
     // Map traits to musical personality types
     if (topTraits.includes('creative') || topTraits.includes('innovative')) {
-      return 'Eletrônico';
+      return 'DIGITAL WAVE';
     } else if (topTraits.includes('technical') || topTraits.includes('professional')) {
-      return 'Jazzista';
+      return 'JAZZ SOUL';
     } else if (topTraits.includes('collaborative') || topTraits.includes('social')) {
-      return 'Pagodeiro';
+      return 'PAGODE BOSS';
     } else if (topTraits.includes('structured') || topTraits.includes('methodical')) {
-      return 'MPBista';
+      return 'MPB LEGEND';
     } else if (topTraits.includes('leadership') || topTraits.includes('assertive')) {
-      return 'Roqueiro';
+      return 'ROCK STAR';
     } else if (topTraits.includes('emotional') || topTraits.includes('authentic')) {
-      return 'Sertanejo';
+      return 'COUNTRY STAR';
     } else if (topTraits.includes('experimental') || topTraits.includes('spontaneous')) {
-      return 'Funkeiro';
+      return 'FUNK MASTER';
     } else if (topTraits.includes('storyteller') || topTraits.includes('conceptual')) {
-      return 'Sambista';
+      return 'SAMBA KING';
     } else if (topTraits.includes('intensive') || topTraits.includes('focused')) {
-      return 'Trapeiro';
+      return 'TRAP STAR';
     } else if (topTraits.includes('introspective') || topTraits.includes('studious')) {
-      return 'Rastafari';
+      return 'RASTA VIBE';
     } else {
-      return 'MPBista'; // Default para o mais versátil
+      return 'MPB LEGEND'; // Default para o mais versátil
     }
   };
 
