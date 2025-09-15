@@ -201,9 +201,9 @@ const DiscoverPage = () => {
   const filteredArtists = trendingArtists.filter(artist => {
     const matchesSearch = artist.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          artist.username.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesGenre = selectedGenre === '' || artist.genre === selectedGenre;
-    const matchesLocation = selectedLocation === '' || artist.location === selectedLocation;
-    const matchesType = selectedUserType === '' || artist.type === selectedUserType;
+    const matchesGenre = selectedGenre === '' || selectedGenre === 'all' || artist.genre === selectedGenre;
+    const matchesLocation = selectedLocation === '' || selectedLocation === 'all' || artist.location === selectedLocation;
+    const matchesType = selectedUserType === '' || selectedUserType === 'all' || artist.type === selectedUserType;
     
     return matchesSearch && matchesGenre && matchesLocation && matchesType;
   });
