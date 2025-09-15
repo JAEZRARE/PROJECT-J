@@ -1,6 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Card, CardContent } from '../components/ui/card';
-import { Badge } from '../components/ui/badge';
+import React, { useState, useRef } from 'react';
 import { Button } from '../components/ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from '../components/ui/avatar';
 import { 
@@ -15,7 +13,6 @@ import {
   Star,
   Eye,
   Headphones,
-  Radio,
   ChevronLeft,
   ChevronRight,
   Sparkles,
@@ -27,47 +24,60 @@ const ModernHomePage = () => {
   const [currentStory, setCurrentStory] = useState(0);
   const storiesRef = useRef(null);
 
-  // Stories inspirado no Instagram - URLs de placeholder seguras
+  // Inline styles para garantir que funcionem
+  const heroStyle = {
+    background: 'linear-gradient(135deg, #7c3aed 0%, #2563eb 50%, #4f46e5 100%)',
+    borderRadius: '24px',
+    padding: '48px',
+    color: 'white',
+    marginBottom: '48px',
+    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+    position: 'relative',
+    overflow: 'hidden'
+  };
+
+  const containerStyle = {
+    maxWidth: '1200px',
+    margin: '0 auto',
+    padding: '0 24px',
+    paddingTop: '80px'
+  };
+
+  const cardStyle = {
+    backgroundColor: 'white',
+    borderRadius: '16px',
+    padding: '24px',
+    boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
+    marginBottom: '24px',
+    border: '1px solid #e5e7eb',
+    transition: 'all 0.3s ease'
+  };
+
+  const gradientTextStyle = {
+    background: 'linear-gradient(135deg, #7c3aed, #2563eb)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+    fontSize: '48px',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: '24px'
+  };
+
   const stories = [
-    {
-      id: 1,
-      user: 'Carlos Rodriguez',
-      avatar: 'https://i.pravatar.cc/80?img=1',
-      gradient: 'from-purple-500 to-pink-500',
-      hasNew: true
-    },
-    {
-      id: 2,
-      user: 'Maria Santos',
-      avatar: 'https://i.pravatar.cc/80?img=2',
-      gradient: 'from-blue-500 to-cyan-500',
-      hasNew: true
-    },
-    {
-      id: 3,
-      user: 'DJ Lucas',
-      avatar: 'https://i.pravatar.cc/80?img=3',
-      gradient: 'from-green-500 to-teal-500',
-      hasNew: false
-    },
-    {
-      id: 4,
-      user: 'Ana Vocal',
-      avatar: 'https://i.pravatar.cc/80?img=4',
-      gradient: 'from-orange-500 to-red-500',
-      hasNew: true
-    }
+    { id: 1, user: 'Carlos Rodriguez', avatar: 'https://i.pravatar.cc/80?img=1', hasNew: true },
+    { id: 2, user: 'Maria Santos', avatar: 'https://i.pravatar.cc/80?img=2', hasNew: true },
+    { id: 3, user: 'DJ Lucas', avatar: 'https://i.pravatar.cc/80?img=3', hasNew: false },
+    { id: 4, user: 'Ana Vocal', avatar: 'https://i.pravatar.cc/80?img=4', hasNew: true }
   ];
 
-  // Estatísticas globais inspiradas no YouTube
   const globalStats = [
-    { label: 'Artistas Ativos', value: '2.3M', icon: Users, color: 'text-blue-500', bg: 'bg-blue-50' },
-    { label: 'Gêneros Musicais', value: '50+', icon: Music, color: 'text-purple-500', bg: 'bg-purple-50' },
-    { label: 'Colaborações/Mês', value: '15k', icon: Award, color: 'text-green-500', bg: 'bg-green-50' },
-    { label: 'Países', value: '120+', icon: Globe, color: 'text-orange-500', bg: 'bg-orange-50' }
+    { label: 'Artistas Ativos', value: '2.3M', icon: Users, color: '#3b82f6' },
+    { label: 'Gêneros Musicais', value: '50+', icon: Music, color: '#8b5cf6' },
+    { label: 'Colaborações/Mês', value: '15k', icon: Award, color: '#10b981' },
+    { label: 'Países', value: '120+', icon: Globe, color: '#f59e0b' }
   ];
 
-  // Faixas em alta inspirado no Spotify - URLs de placeholder
   const trendingTracks = [
     {
       id: 1,
@@ -75,8 +85,7 @@ const ModernHomePage = () => {
       artist: 'Carlos Rodriguez',
       cover: 'https://picsum.photos/300/300?random=1',
       duration: '2:34',
-      plays: '125k',
-      isPlaying: false
+      plays: '125k'
     },
     {
       id: 2,
@@ -84,8 +93,7 @@ const ModernHomePage = () => {
       artist: 'Maria Santos',
       cover: 'https://picsum.photos/300/300?random=2',
       duration: '3:45',
-      plays: '89k',
-      isPlaying: false
+      plays: '89k'
     },
     {
       id: 3,
@@ -93,315 +101,372 @@ const ModernHomePage = () => {
       artist: 'DJ Lucas',
       cover: 'https://picsum.photos/300/300?random=3',
       duration: '4:12',
-      plays: '201k',
-      isPlaying: false
+      plays: '201k'
     }
   ];
-
-  // Posts do feed inspirado no TikTok + Instagram
-  const feedPosts = [
-    {
-      id: 1,
-      user: {
-        name: 'Carlos Rodriguez',
-        username: '@carlosbeats',
-        avatar: 'https://i.pravatar.cc/60?img=1',
-        verified: true
-      },
-      content: 'Acabei de finalizar um beat insano! 🔥 Quem quer colaborar?',
-      media: {
-        type: 'audio',
-        thumbnail: 'https://picsum.photos/400/400?random=4',
-        duration: '2:45'
-      },
-      engagement: { likes: 1250, comments: 89, shares: 45 },
-      timestamp: '2h'
-    },
-    {
-      id: 2,
-      user: {
-        name: 'Maria Santos',
-        username: '@mariavocals',
-        avatar: 'https://i.pravatar.cc/60?img=2',
-        verified: true
-      },
-      content: 'Live session hoje às 20h! Vai ser especial ✨',
-      media: {
-        type: 'video',
-        thumbnail: 'https://picsum.photos/400/400?random=5',
-        duration: '0:30'
-      },
-      engagement: { likes: 890, comments: 156, shares: 78 },
-      timestamp: '4h'
-    }
-  ];
-
-  // Scroll horizontal para stories (inspirado no Instagram)
-  const scrollStories = (direction) => {
-    if (storiesRef.current) {
-      const scrollAmount = 200;
-      storiesRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   return (
-    <div className="min-h-screen">
-      {/* Container Centralizado */}
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Espaçamento para header fixo */}
-        <div className="pt-20">
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #f9fafb 0%, #ffffff 50%, #f3f4f6 100%)'
+    }}>
+      <div style={containerStyle}>
+        
+        {/* Hero Section com design visual forte */}
+        <section style={heroStyle}>
+          {/* Pattern de fundo */}
+          <div style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%)',
+            opacity: 0.5
+          }} />
           
-          {/* Hero Section - Estilo Apple com gradientes Spotify */}
-          <section className="mb-12">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 p-12 text-white shadow-2xl">
-              {/* Background Pattern */}
-              <div className="absolute inset-0 opacity-10">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent transform -skew-y-6" />
-              </div>
-              
-              <div className="relative z-10 text-center">
-                <div className="inline-flex items-center space-x-2 mb-6">
-                  <Sparkles className="w-8 h-8 animate-pulse" />
-                  <h1 className="text-5xl font-bold tracking-tight">
-                    Bem-vindo ao TUNE LINK
-                  </h1>
-                  <Sparkles className="w-8 h-8 animate-pulse" />
-                </div>
-                
-                <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto leading-relaxed">
-                  A plataforma que conecta artistas, produtores e músicos de todo o mundo. 
-                  Descubra talentos, colabore em projetos e faça sua música ser ouvida.
-                </p>
-
-                {/* Estatísticas Globais */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-                  {globalStats.map((stat, index) => (
-                    <div key={index} className="text-center transform hover:scale-105 transition-transform duration-200">
-                      <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
-                        <stat.icon className="w-8 h-8" />
-                      </div>
-                      <div className="text-3xl font-bold mb-1">{stat.value}</div>
-                      <div className="text-sm text-purple-100">{stat.label}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button className="bg-white text-purple-600 hover:bg-gray-100 text-lg px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-200">
-                    <Plus className="w-5 h-5 mr-2" />
-                    Criar Projeto
-                  </Button>
-                  <Button variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-purple-600 text-lg px-8 py-3 rounded-full font-semibold transition-all duration-200">
-                    <Users className="w-5 h-5 mr-2" />
-                    Descobrir Artistas
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Stories Section - Inspirado no Instagram */}
-          <section className="mb-12">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
-                <Music className="w-6 h-6 mr-2 text-purple-600" />
-                Stories Musicais
-              </h2>
-              <div className="flex space-x-2">
-                <Button variant="outline" size="sm" onClick={() => scrollStories('left')} className="rounded-full">
-                  <ChevronLeft className="w-4 h-4" />
-                </Button>
-                <Button variant="outline" size="sm" onClick={() => scrollStories('right')} className="rounded-full">
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              </div>
+          <div style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
+              <Sparkles style={{ width: '32px', height: '32px', marginRight: '16px', animation: 'pulse 2s infinite' }} />
+              <h1 style={{ fontSize: '56px', fontWeight: 'bold', margin: 0 }}>
+                Bem-vindo ao TUNE LINK
+              </h1>
+              <Sparkles style={{ width: '32px', height: '32px', marginLeft: '16px', animation: 'pulse 2s infinite' }} />
             </div>
             
-            <div 
-              ref={storiesRef}
-              className="flex space-x-4 overflow-x-auto scrollbar-hide pb-4"
-            >
-              {stories.map((story) => (
-                <div key={story.id} className="flex-shrink-0 text-center cursor-pointer group">
-                  <div className={`w-20 h-20 rounded-full p-1 bg-gradient-to-r ${story.gradient} ${story.hasNew ? 'shadow-lg animate-pulse' : 'opacity-60'} group-hover:scale-105 transition-transform duration-200`}>
-                    <div className="w-full h-full rounded-full border-4 border-white overflow-hidden">
-                      <Avatar className="w-full h-full">
-                        <AvatarImage src={story.avatar} alt={story.user} />
-                        <AvatarFallback className="bg-gray-200">{story.user[0]}</AvatarFallback>
-                      </Avatar>
-                    </div>
+            <p style={{ 
+              fontSize: '20px', 
+              opacity: 0.9, 
+              marginBottom: '32px', 
+              maxWidth: '600px', 
+              margin: '0 auto 32px auto',
+              lineHeight: '1.6'
+            }}>
+              A plataforma que conecta artistas, produtores e músicos de todo o mundo. 
+              Descubra talentos, colabore em projetos e faça sua música ser ouvida.
+            </p>
+
+            {/* Estatísticas Globais com visual impactante */}
+            <div style={{ 
+              display: 'grid', 
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
+              gap: '24px', 
+              marginBottom: '32px' 
+            }}>
+              {globalStats.map((stat, index) => (
+                <div key={index} style={{ textAlign: 'center' }}>
+                  <div style={{
+                    width: '64px',
+                    height: '64px',
+                    backgroundColor: 'rgba(255,255,255,0.2)',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 12px auto',
+                    backdropFilter: 'blur(10px)'
+                  }}>
+                    <stat.icon style={{ width: '32px', height: '32px' }} />
                   </div>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-2 max-w-[80px] truncate font-medium">
-                    {story.user}
-                  </p>
-                  {story.hasNew && (
-                    <div className="w-2 h-2 bg-green-500 rounded-full mx-auto mt-1 shadow-lg" />
-                  )}
+                  <div style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '4px' }}>
+                    {stat.value}
+                  </div>
+                  <div style={{ fontSize: '14px', opacity: 0.8 }}>
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </div>
-          </section>
 
-          {/* Trending Tracks - Inspirado no Spotify */}
-          <section className="mb-12">
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg">
-                  <TrendingUp className="w-5 h-5 text-white" />
+            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button style={{
+                background: 'white',
+                color: '#7c3aed',
+                padding: '12px 32px',
+                borderRadius: '50px',
+                border: 'none',
+                fontSize: '18px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                transition: 'all 0.3s ease'
+              }}
+              onMouseOver={(e) => e.target.style.transform = 'translateY(-2px)'}
+              onMouseOut={(e) => e.target.style.transform = 'translateY(0px)'}
+              >
+                <Plus style={{ width: '20px', height: '20px', marginRight: '8px' }} />
+                Criar Projeto
+              </button>
+              <button style={{
+                background: 'transparent',
+                color: 'white',
+                padding: '12px 32px',
+                borderRadius: '50px',
+                border: '2px solid white',
+                fontSize: '18px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                transition: 'all 0.3s ease'
+              }}
+              onMouseOver={(e) => {
+                e.target.style.background = 'white';
+                e.target.style.color = '#7c3aed';
+              }}
+              onMouseOut={(e) => {
+                e.target.style.background = 'transparent';
+                e.target.style.color = 'white';
+              }}
+              >
+                <Users style={{ width: '20px', height: '20px', marginRight: '8px' }} />
+                Descobrir Artistas
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Stories Section com visual Instagram */}
+        <section style={{ marginBottom: '48px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
+            <h2 style={{ 
+              fontSize: '28px', 
+              fontWeight: 'bold', 
+              color: '#111827',
+              display: 'flex',
+              alignItems: 'center',
+              margin: 0
+            }}>
+              <Music style={{ width: '24px', height: '24px', marginRight: '8px', color: '#8b5cf6' }} />
+              Stories Musicais
+            </h2>
+          </div>
+          
+          <div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '16px' }}>
+            {stories.map((story) => (
+              <div key={story.id} style={{ 
+                flexShrink: 0, 
+                textAlign: 'center', 
+                cursor: 'pointer',
+                transition: 'transform 0.3s ease'
+              }}
+              onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+              onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
+              >
+                <div style={{
+                  width: '80px',
+                  height: '80px',
+                  borderRadius: '50%',
+                  padding: '3px',
+                  background: story.hasNew 
+                    ? 'linear-gradient(135deg, #8b5cf6, #ec4899, #f97316)' 
+                    : '#e5e7eb',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '8px'
+                }}>
+                  <div style={{
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: '50%',
+                    border: '3px solid white',
+                    overflow: 'hidden'
+                  }}>
+                    <img 
+                      src={story.avatar} 
+                      alt={story.user}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                    Faixas em Alta
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Os maiores sucessos da comunidade
-                  </p>
+                <p style={{ 
+                  fontSize: '12px', 
+                  color: '#6b7280',
+                  margin: 0,
+                  maxWidth: '80px',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap'
+                }}>
+                  {story.user}
+                </p>
+                {story.hasNew && (
+                  <div style={{
+                    width: '8px',
+                    height: '8px',
+                    backgroundColor: '#10b981',
+                    borderRadius: '50%',
+                    margin: '4px auto 0'
+                  }} />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Faixas em Alta com visual Spotify */}
+        <section style={{ marginBottom: '48px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{
+                width: '40px',
+                height: '40px',
+                background: 'linear-gradient(135deg, #10b981, #059669)',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                <TrendingUp style={{ width: '20px', height: '20px', color: 'white' }} />
+              </div>
+              <div>
+                <h2 style={{ fontSize: '28px', fontWeight: 'bold', color: '#111827', margin: 0 }}>
+                  Faixas em Alta
+                </h2>
+                <p style={{ color: '#6b7280', margin: 0, fontSize: '14px' }}>
+                  Os maiores sucessos da comunidade
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
+            gap: '24px' 
+          }}>
+            {trendingTracks.map((track, index) => (
+              <div key={track.id} style={{
+                ...cardStyle,
+                cursor: 'pointer',
+                transition: 'all 0.3s ease'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'translateY(-8px)';
+                e.currentTarget.style.boxShadow = '0 20px 40px -10px rgba(0, 0, 0, 0.2)';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'translateY(0px)';
+                e.currentTarget.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.1)';
+              }}
+              >
+                <div style={{ position: 'relative', marginBottom: '16px' }}>
+                  <img 
+                    src={track.cover} 
+                    alt={track.title}
+                    style={{ 
+                      width: '100%', 
+                      aspectRatio: '1/1', 
+                      objectFit: 'cover', 
+                      borderRadius: '12px' 
+                    }}
+                  />
+                  <div style={{
+                    position: 'absolute',
+                    top: '12px',
+                    left: '12px',
+                    background: 'linear-gradient(135deg, #8b5cf6, #3b82f6)',
+                    color: 'white',
+                    padding: '4px 12px',
+                    borderRadius: '20px',
+                    fontSize: '12px',
+                    fontWeight: '600'
+                  }}>
+                    #{index + 1}
+                  </div>
+                </div>
+                
+                <h3 style={{ 
+                  fontSize: '20px', 
+                  fontWeight: 'bold', 
+                  color: '#111827',
+                  margin: '0 0 8px 0'
+                }}>
+                  {track.title}
+                </h3>
+                <p style={{ color: '#6b7280', margin: '0 0 16px 0', fontWeight: '500' }}>
+                  {track.artist}
+                </p>
+                
+                <div style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'space-between' 
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                    <span style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      backgroundColor: '#f3f4f6',
+                      padding: '4px 8px',
+                      borderRadius: '20px',
+                      fontSize: '12px',
+                      color: '#6b7280'
+                    }}>
+                      <Eye style={{ width: '14px', height: '14px' }} />
+                      {track.plays}
+                    </span>
+                    <span style={{
+                      backgroundColor: '#ede9fe',
+                      color: '#7c3aed',
+                      padding: '4px 8px',
+                      borderRadius: '20px',
+                      fontSize: '12px',
+                      fontWeight: '500'
+                    }}>
+                      {track.duration}
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <button style={{
+                      background: 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '8px',
+                      borderRadius: '50%',
+                      transition: 'all 0.3s ease'
+                    }}
+                    onMouseOver={(e) => {
+                      e.target.style.backgroundColor = '#fef2f2';
+                      e.target.style.color = '#ef4444';
+                    }}
+                    onMouseOut={(e) => {
+                      e.target.style.backgroundColor = 'transparent';
+                      e.target.style.color = '#6b7280';
+                    }}
+                    >
+                      <Heart style={{ width: '16px', height: '16px' }} />
+                    </button>
+                    <button style={{
+                      background: 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '8px',
+                      borderRadius: '50%',
+                      transition: 'all 0.3s ease'
+                    }}
+                    onMouseOver={(e) => {
+                      e.target.style.backgroundColor = '#eff6ff';
+                      e.target.style.color = '#3b82f6';
+                    }}
+                    onMouseOut={(e) => {
+                      e.target.style.backgroundColor = 'transparent';
+                      e.target.style.color = '#6b7280';
+                    }}
+                    >
+                      <Share2 style={{ width: '16px', height: '16px' }} />
+                    </button>
+                  </div>
                 </div>
               </div>
-              <Button variant="outline" className="rounded-full">Ver Todas</Button>
-            </div>
+            ))}
+          </div>
+        </section>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {trendingTracks.map((track, index) => (
-                <Card key={track.id} className="group hover:shadow-2xl transition-all duration-300 cursor-pointer hover:-translate-y-2 bg-white dark:bg-gray-800 border-0 shadow-lg">
-                  <CardContent className="p-6">
-                    <div className="relative mb-4">
-                      <img 
-                        src={track.cover} 
-                        alt={track.title}
-                        className="w-full aspect-square object-cover rounded-xl shadow-md"
-                      />
-                      <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 rounded-xl flex items-center justify-center transition-all duration-300">
-                        <Button className="opacity-0 group-hover:opacity-100 rounded-full w-16 h-16 bg-green-500 hover:bg-green-600 shadow-2xl transform scale-0 group-hover:scale-100 transition-all duration-300">
-                          <Play className="w-6 h-6 text-white ml-1" />
-                        </Button>
-                      </div>
-                      <Badge className="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg">
-                        #{index + 1}
-                      </Badge>
-                    </div>
-                    
-                    <h3 className="font-bold text-lg mb-2 group-hover:text-green-600 transition-colors duration-200">
-                      {track.title}
-                    </h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-4 font-medium">{track.artist}</p>
-                    
-                    <div className="flex items-center justify-between text-sm text-gray-500">
-                      <div className="flex items-center space-x-4">
-                        <span className="flex items-center bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-full">
-                          <Eye className="w-4 h-4 mr-1" />
-                          {track.plays}
-                        </span>
-                        <span className="bg-purple-100 dark:bg-purple-800 text-purple-700 dark:text-purple-300 px-2 py-1 rounded-full">
-                          {track.duration}
-                        </span>
-                      </div>
-                      <div className="flex space-x-2">
-                        <Button variant="ghost" size="sm" className="rounded-full hover:bg-red-50 hover:text-red-500">
-                          <Heart className="w-4 h-4" />
-                        </Button>
-                        <Button variant="ghost" size="sm" className="rounded-full hover:bg-blue-50 hover:text-blue-500">
-                          <Share2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-
-          {/* Feed Principal - Inspirado no TikTok + Instagram */}
-          <section className="mb-12">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
-                <Radio className="w-6 h-6 mr-2 text-blue-600" />
-                Feed Global
-              </h2>
-              <div className="flex space-x-2">
-                <Badge variant="default" className="cursor-pointer bg-purple-600 hover:bg-purple-700 text-white">Recentes</Badge>
-                <Badge variant="outline" className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800">Seguindo</Badge>
-                <Badge variant="outline" className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800">Populares</Badge>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              {feedPosts.map((post) => (
-                <Card key={post.id} className="hover:shadow-xl transition-all duration-300 bg-white dark:bg-gray-800 border-0 shadow-lg">
-                  <CardContent className="p-6">
-                    {/* Header do Post */}
-                    <div className="flex items-center space-x-3 mb-4">
-                      <Avatar className="w-12 h-12 border-2 border-purple-200">
-                        <AvatarImage src={post.user.avatar} alt={post.user.name} />
-                        <AvatarFallback className="bg-purple-100">{post.user.name[0]}</AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-2">
-                          <h4 className="font-semibold text-gray-900 dark:text-gray-100">{post.user.name}</h4>
-                          {post.user.verified && (
-                            <Badge className="bg-blue-100 text-blue-700 text-xs px-2 py-1">✓ Verificado</Badge>
-                          )}
-                          <span className="text-gray-500">•</span>
-                          <span className="text-gray-500 text-sm">{post.timestamp}</span>
-                        </div>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm">{post.user.username}</p>
-                      </div>
-                    </div>
-
-                    {/* Conteúdo */}
-                    <p className="mb-4 text-gray-800 dark:text-gray-200 leading-relaxed">{post.content}</p>
-
-                    {/* Media */}
-                    <div className="relative mb-4 rounded-xl overflow-hidden shadow-lg">
-                      <img 
-                        src={post.media.thumbnail} 
-                        alt="Post media"
-                        className="w-full h-64 object-cover"
-                      />
-                      <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center group hover:bg-opacity-50 transition-all duration-200">
-                        <Button className="rounded-full w-16 h-16 bg-white/90 hover:bg-white shadow-2xl transform group-hover:scale-110 transition-all duration-200">
-                          <Play className="w-6 h-6 text-gray-900 ml-1" />
-                        </Button>
-                      </div>
-                      <Badge className="absolute bottom-3 right-3 bg-black/70 text-white px-3 py-1">
-                        {post.media.duration}
-                      </Badge>
-                    </div>
-
-                    {/* Engagement */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-6">
-                        <Button variant="ghost" size="sm" className="text-gray-600 hover:text-red-500 hover:bg-red-50 rounded-full">
-                          <Heart className="w-5 h-5 mr-1" />
-                          {post.engagement.likes}
-                        </Button>
-                        <Button variant="ghost" size="sm" className="text-gray-600 hover:text-blue-500 hover:bg-blue-50 rounded-full">
-                          <MessageCircle className="w-5 h-5 mr-1" />
-                          {post.engagement.comments}
-                        </Button>
-                        <Button variant="ghost" size="sm" className="text-gray-600 hover:text-green-500 hover:bg-green-50 rounded-full">
-                          <Share2 className="w-5 h-5 mr-1" />
-                          {post.engagement.shares}
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Load More - Inspirado no TikTok */}
-            <div className="text-center mt-8">
-              <Button className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200">
-                <TrendingUp className="w-5 h-5 mr-2" />
-                Carregar Mais Posts
-              </Button>
-            </div>
-          </section>
-        </div>
       </div>
     </div>
   );
