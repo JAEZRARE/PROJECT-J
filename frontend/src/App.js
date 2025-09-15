@@ -24,14 +24,22 @@ function App() {
           <div className="flex">
             <Sidebar />
             <main className="flex-1 max-w-4xl mx-auto p-6">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/discover" element={<DiscoverPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/connections" element={<ConnectionsPage />} />
-                <Route path="/messages" element={<MessagesPage />} />
-                <Route path="/personality-test" element={<PersonalityTestPage />} />
-              </Routes>
+              <Suspense fallback={
+                <div className="flex items-center justify-center h-64">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+                  <span className="ml-2 text-gray-600">Carregando...</span>
+                </div>
+              }>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/discover" element={<DiscoverPage />} />
+                  <Route path="/profile" element={<ProfilePage />} />
+                  <Route path="/connections" element={<ConnectionsPage />} />
+                  <Route path="/messages" element={<MessagesPage />} />
+                  <Route path="/live-stream" element={<LiveStreamPage />} />
+                  <Route path="/personality-test" element={<PersonalityTestPage />} />
+                </Routes>
+              </Suspense>
             </main>
           </div>
           <Toaster />
