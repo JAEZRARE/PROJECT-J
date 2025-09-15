@@ -14,6 +14,7 @@ const ConnectionsPage = lazy(() => import("./pages/ConnectionsPage"));
 const MessagesPage = lazy(() => import("./pages/MessagesPage"));
 const LiveStreamPage = lazy(() => import("./pages/LiveStreamPage"));
 const PersonalityTestPage = lazy(() => import("./pages/PersonalityTestPage"));
+const FanClubPage = lazy(() => import("./pages/FanClubPage"));
 
 function App() {
   return (
