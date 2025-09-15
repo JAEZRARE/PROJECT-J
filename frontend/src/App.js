@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "./components/ui/toaster";
@@ -6,11 +6,14 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import HomePage from "./pages/HomePage";
-import DiscoverPage from "./pages/DiscoverPage";
-import ProfilePage from "./pages/ProfilePage";
-import ConnectionsPage from "./pages/ConnectionsPage";
-import MessagesPage from "./pages/MessagesPage";
-import LiveStreamPage from "./pages/LiveStreamPage";
+
+// Lazy load páginas menos críticas para otimizar performance
+const DiscoverPage = lazy(() => import("./pages/DiscoverPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const ConnectionsPage = lazy(() => import("./pages/ConnectionsPage"));
+const MessagesPage = lazy(() => import("./pages/MessagesPage"));
+const LiveStreamPage = lazy(() => import("./pages/LiveStreamPage"));
+const PersonalityTestPage = lazy(() => import("./pages/PersonalityTestPage"));
 
 function App() {
   return (
