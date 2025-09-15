@@ -39,8 +39,8 @@ import {
   Globe,
   Instagram,
   Youtube,
-  Spotify,
-  SoundCloud,
+  Radio,
+  Cloud,
   Verified,
   Settings,
   Upload
