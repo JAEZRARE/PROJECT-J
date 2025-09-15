@@ -277,7 +277,7 @@ const HomePage = () => {
               </Badge>
             </div>
           </div>
-          <EnhancedFeed />
+          <RevolutionaryTimeline />
         </div>
       </div>
 
