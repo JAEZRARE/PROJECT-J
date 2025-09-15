@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import EnhancedFeed from '../components/EnhancedFeed';
 import SmartSuggestions from '../components/SmartSuggestions';
 import GamificationPanel from '../components/GamificationPanel';
@@ -9,6 +9,7 @@ import StoriesCarousel from '../components/StoriesCarousel';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
+import { useLazyImage } from '../hooks/useLazyImage';
 import { 
   Plus, 
   Music, 
@@ -26,16 +27,18 @@ import {
 } from 'lucide-react';
 import { MUSIC_GENRES } from '../data/mock';
 
-const HomePage = () => {
-  const quickStats = [
+const HomePage = React.memo(() => {
+  // Memoizar dados para evitar recriação desnecessária
+  const quickStats = useMemo(() => [
     { icon: Users, label: 'Conexões', value: '234', color: 'text-blue-600', bg: 'bg-blue-50', growth: '+12' },
     { icon: Music, label: 'Projetos', value: '12', color: 'text-purple-600', bg: 'bg-purple-50', growth: '+3' },
     { icon: Heart, label: 'Curtidas', value: '1.2k', color: 'text-red-600', bg: 'bg-red-50', growth: '+89' },
     { icon: Star, label: 'Rating', value: '4.9', color: 'text-yellow-600', bg: 'bg-yellow-50', growth: '+0.2' }
-  ];
+  ], []);
 
-  const featuredTracks = [
+  const featuredTracks = useMemo(() => [
     {
+      id: 1,
       title: 'Beat Trap Pesado',
       artist: 'Carlos Rodriguez',
       image: 'https://images.unsplash.com/photo-1535406208535-1429839cfd13?w=60&h=60&fit=crop',
@@ -45,6 +48,7 @@ const HomePage = () => {
       mood: 'energetic'
     },
     {
+      id: 2,
       title: 'Caminhos Sonoros',
       artist: 'Maria Santos',
       image: 'https://images.unsplash.com/photo-1601856254555-a9c0ebef8af3?w=60&h=60&fit=crop',
@@ -54,6 +58,7 @@ const HomePage = () => {
       mood: 'mellow'
     },
     {
+      id: 3,
       title: 'Neon Dreams',
       artist: 'João Silva',
       image: 'https://images.unsplash.com/photo-1548502632-6b93092aad0b?w=60&h=60&fit=crop',
@@ -62,14 +67,25 @@ const HomePage = () => {
       genres: [MUSIC_GENRES.SYNTHWAVE, MUSIC_GENRES.ELECTRONIC],
       mood: 'euphoric'
     }
-  ];
+  ], []);
 
-  const globalStats = [
+  const globalStats = useMemo(() => [
     { label: 'Artistas Ativos', value: '2.3M', icon: Users, color: 'text-blue-500' },
     { label: 'Gêneros Musicais', value: '50+', icon: Music, color: 'text-purple-500' },
     { label: 'Colaborações/Mês', value: '15k', icon: Target, color: 'text-green-500' },
     { label: 'Países', value: '120+', icon: Globe, color: 'text-orange-500' }
-  ];
+  ], []);
+
+  // Reduzir partículas para melhor performance (de 20 para 8)
+  const particles = useMemo(() => 
+    Array.from({ length: 8 }).map((_, i) => ({
+      id: i,
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      delay: `${Math.random() * 2}s`,
+      duration: `${2 + Math.random() * 2}s`
+    })), []
+  );
 
   return (
     <div className="flex gap-6">
@@ -84,20 +100,20 @@ const HomePage = () => {
           <StoriesCarousel />
         </Card>
 
-        {/* Enhanced Welcome Banner with particle effects */}
+        {/* Enhanced Welcome Banner with optimized particle effects */}
         <AnimatedCard className="relative overflow-hidden bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-700 border-0" hoverEffect="glow">
           <CardContent className="p-8 text-white relative z-10">
-            {/* Animated background particles */}
+            {/* Optimized animated background particles */}
             <div className="absolute inset-0 overflow-hidden">
-              {Array.from({ length: 20 }).map((_, i) => (
+              {particles.map((particle) => (
                 <div
-                  key={i}
+                  key={particle.id}
                   className="absolute w-2 h-2 bg-white rounded-full opacity-20 animate-bounce"
                   style={{
-                    left: `${Math.random() * 100}%`,
-                    top: `${Math.random() * 100}%`,
-                    animationDelay: `${Math.random() * 2}s`,
-                    animationDuration: `${2 + Math.random() * 2}s`
+                    left: particle.left,
+                    top: particle.top,
+                    animationDelay: particle.delay,
+                    animationDuration: particle.duration
                   }}
                 />
               ))}
