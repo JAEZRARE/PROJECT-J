@@ -798,6 +798,8 @@ async def health_check():
         "database": db_status,
         "redis": redis_status,
         "security": "active",
+        "timeline_service": "active",
+        "version": "2.0.0",
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
