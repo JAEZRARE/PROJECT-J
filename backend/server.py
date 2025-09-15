@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import asyncio
 import redis
 from typing import List, Dict, Any, Optional
+from pydantic import BaseModel
 import json
 
 # Import our security modules
