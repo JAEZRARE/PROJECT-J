@@ -20,13 +20,15 @@ const FanClubPage = lazy(() => import("./pages/FanClubPage"));
 function App() {
   return (
     <ThemeProvider>
-      <div className="App min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900 transition-colors duration-300">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900 transition-all duration-500">
         <BrowserRouter>
           <ModernHeader />
           <Suspense fallback={
-            <div className="flex items-center justify-center h-64 pt-20">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
-              <span className="ml-2 text-gray-600">Carregando...</span>
+            <div className="flex items-center justify-center min-h-screen">
+              <div className="flex flex-col items-center space-y-4">
+                <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
+                <span className="text-lg font-medium text-gray-600 dark:text-gray-400">Carregando...</span>
+              </div>
             </div>
           }>
             <Routes>
