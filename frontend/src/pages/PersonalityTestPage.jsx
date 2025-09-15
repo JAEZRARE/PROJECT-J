@@ -143,11 +143,11 @@ const PersonalityTestPage = () => {
   ];
 
   const personalityTypes = {
-    'Roqueiro': {
+    'ROCK STAR': {
       description: 'Você tem a essência rebelde e autêntica do rock. Sua música é sua forma de expressão mais pura, sempre com atitude e originalidade.',
       traits: ['Rebelde', 'Autêntico', 'Energético', 'Livre'],
       strengths: ['Expressão genuína', 'Energia contagiante', 'Atitude marcante', 'Criatividade livre'],
-      compatibility: ['Funkeiro', 'Trapeiro', 'Eletrônico'],
+      compatibility: ['FUNK MASTER', 'TRAP STAR', 'DIGITAL WAVE'],
       color: 'from-red-600 to-black',
       icon: <Guitar className="w-8 h-8" />,
       recommendations: [
@@ -156,11 +156,11 @@ const PersonalityTestPage = () => {
         'Mantenha a autenticidade em suas composições'
       ]
     },
-    'Rastafari': {
+    'RASTA VIBE': {
       description: 'Sua música carrega mensagens profundas e espiritualidade. Você acredita no poder da música para transformar consciências e unir pessoas.',
       traits: ['Espiritual', 'Consciente', 'Pacífico', 'Profundo'],
       strengths: ['Mensagens poderosas', 'Conexão espiritual', 'Harmonia musical', 'Consciência social'],
-      compatibility: ['Sambista', 'MPBista', 'Jazzista'],
+      compatibility: ['SAMBA KING', 'MPB LEGEND', 'JAZZ SOUL'],
       color: 'from-green-600 to-yellow-500',
       icon: <Heart className="w-8 h-8" />,
       recommendations: [
@@ -169,11 +169,11 @@ const PersonalityTestPage = () => {
         'Conecte-se com movimentos culturais'
       ]
     },
-    'Funkeiro': {
+    'FUNK MASTER': {
       description: 'Você tem o groove na veia! Sua energia é contagiante e você sabe como fazer todo mundo se mexer. O funk é sua linguagem universal.',
       traits: ['Ritmado', 'Contagiante', 'Dançante', 'Urbano'],
       strengths: ['Groove natural', 'Conexão com a rua', 'Energia explosiva', 'Criatividade urbana'],
-      compatibility: ['Trapeiro', 'Roqueiro', 'Pagodeiro'],
+      compatibility: ['TRAP STAR', 'ROCK STAR', 'PAGODE BOSS'],
       color: 'from-purple-600 to-pink-600',
       icon: <Volume2 className="w-8 h-8" />,
       recommendations: [
@@ -182,11 +182,11 @@ const PersonalityTestPage = () => {
         'Mantenha conexão com a cultura de rua'
       ]
     },
-    'Sambista': {
+    'SAMBA KING': {
       description: 'Você carrega a tradição brasileira no coração. Sua música conta histórias e celebra nossa cultura com swing único e malícia carioca.',
       traits: ['Tradicional', 'Malicioso', 'Storyteller', 'Brasileiro'],
       strengths: ['Riqueza cultural', 'Narrativas envolventes', 'Swing natural', 'Tradição viva'],
-      compatibility: ['Pagodeiro', 'MPBista', 'Rastafari'],
+      compatibility: ['PAGODE BOSS', 'MPB LEGEND', 'RASTA VIBE'],
       color: 'from-yellow-600 to-green-600',
       icon: <Music className="w-8 h-8" />,
       recommendations: [
@@ -195,11 +195,11 @@ const PersonalityTestPage = () => {
         'Preserve e inove dentro da tradição'
       ]
     },
-    'Trapeiro': {
+    'TRAP STAR': {
       description: 'Você representa a nova geração urbana. Sua música reflete a realidade das ruas com batidas pesadas e letras que falam verdades.',
       traits: ['Contemporâneo', 'Urbano', 'Real', 'Inovador'],
       strengths: ['Sonoridade atual', 'Autenticidade urbana', 'Produção moderna', 'Conexão jovem'],
-      compatibility: ['Funkeiro', 'Roqueiro', 'Eletrônico'],
+      compatibility: ['FUNK MASTER', 'ROCK STAR', 'DIGITAL WAVE'],
       color: 'from-gray-800 to-purple-600',
       icon: <Headphones className="w-8 h-8" />,
       recommendations: [
@@ -208,11 +208,11 @@ const PersonalityTestPage = () => {
         'Invista em produção de qualidade'
       ]
     },
-    'Pagodeiro': {
+    'PAGODE BOSS': {
       description: 'Você é a alma da festa! Sua música traz alegria, união e celebração. Você sabe como criar momentos inesquecíveis através do pagode.',
       traits: ['Festeiro', 'Alegre', 'Social', 'Carismático'],
       strengths: ['Animação natural', 'Carisma pessoal', 'Conexão social', 'Energia positiva'],
-      compatibility: ['Sambista', 'Sertanejo', 'Funkeiro'],
+      compatibility: ['SAMBA KING', 'COUNTRY STAR', 'FUNK MASTER'],
       color: 'from-orange-500 to-red-500',
       icon: <Users className="w-8 h-8" />,
       recommendations: [
@@ -221,11 +221,11 @@ const PersonalityTestPage = () => {
         'Conecte-se com o público através da alegria'
       ]
     },
-    'Sertanejo': {
+    'COUNTRY STAR': {
       description: 'Você tem o coração no campo e a alma na música. Suas canções falam de amor, vida e sonhos com uma simplicidade que toca multidões.',
       traits: ['Emotivo', 'Simples', 'Conectivo', 'Popular'],
       strengths: ['Conexão emocional', 'Simplicidade eficaz', 'Apelo popular', 'Narrativas tocantes'],
-      compatibility: ['Pagodeiro', 'MPBista', 'Roqueiro'],
+      compatibility: ['PAGODE BOSS', 'MPB LEGEND', 'ROCK STAR'],
       color: 'from-brown-600 to-yellow-600',
       icon: <Heart className="w-8 h-8" />,
       recommendations: [
@@ -234,11 +234,11 @@ const PersonalityTestPage = () => {
         'Estude a evolução do sertanejo'
       ]
     },
-    'MPBista': {
+    'MPB LEGEND': {
       description: 'Você é um refinado da música brasileira. Combina tradição com inovação, criando obras que são verdadeiras joias da nossa cultura musical.',
       traits: ['Refinado', 'Culto', 'Brasileiro', 'Sofisticado'],
       strengths: ['Sofisticação musical', 'Cultura ampla', 'Versatilidade', 'Qualidade artística'],
-      compatibility: ['Jazzista', 'Sambista', 'Sertanejo'],
+      compatibility: ['JAZZ SOUL', 'SAMBA KING', 'COUNTRY STAR'],
       color: 'from-blue-600 to-green-600',
       icon: <Piano className="w-8 h-8" />,
       recommendations: [
@@ -247,11 +247,11 @@ const PersonalityTestPage = () => {
         'Desenvolva sua identidade autoral'
       ]
     },
-    'Jazzista': {
+    'JAZZ SOUL': {
       description: 'Você é um explorador musical nato. Sua improvisação é sua marca registrada e você encontra beleza na complexidade harmônica.',
       traits: ['Improvisador', 'Técnico', 'Explorador', 'Sofisticado'],
       strengths: ['Improvisação magistral', 'Conhecimento harmônico', 'Flexibilidade musical', 'Criatividade espontânea'],
-      compatibility: ['MPBista', 'Eletrônico', 'Rastafari'],
+      compatibility: ['MPB LEGEND', 'DIGITAL WAVE', 'RASTA VIBE'],
       color: 'from-indigo-600 to-purple-600',
       icon: <Piano className="w-8 h-8" />,
       recommendations: [
@@ -260,11 +260,11 @@ const PersonalityTestPage = () => {
         'Participe de jam sessions'
       ]
     },
-    'Eletrônico': {
+    'DIGITAL WAVE': {
       description: 'Você é um visionário digital. Transforma tecnologia em emoção, criando paisagens sonoras que transportam pessoas para outras dimensões.',
       traits: ['Futurista', 'Tecnológico', 'Inovador', 'Experimental'],
       strengths: ['Domínio tecnológico', 'Visão futurista', 'Criatividade digital', 'Inovação constante'],
-      compatibility: ['Trapeiro', 'Jazzista', 'Roqueiro'],
+      compatibility: ['TRAP STAR', 'JAZZ SOUL', 'ROCK STAR'],
       color: 'from-cyan-500 to-blue-600',
       icon: <Headphones className="w-8 h-8" />,
       recommendations: [
