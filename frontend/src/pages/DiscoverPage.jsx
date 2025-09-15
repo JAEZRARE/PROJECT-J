@@ -391,6 +391,18 @@ const DiscoverPage = () => {
                           <Users className="w-3 h-3 mr-1" />
                           Conectar
                         </Button>
+                        {/* Fan Club Button - só mostra se artista tem fan club */}
+                        {FAN_CLUB_ARTISTS.find(fanArtist => fanArtist.name === artist.name) && (
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            className="border-purple-200 text-purple-600 hover:bg-purple-50"
+                            onClick={() => navigate(`/fan-club/${FAN_CLUB_ARTISTS.find(fanArtist => fanArtist.name === artist.name).id}`)}
+                          >
+                            <Heart className="w-3 h-3 mr-1" />
+                            Fan Club
+                          </Button>
+                        )}
                         <Button size="sm" variant="outline">
                           <MessageCircle className="w-3 h-3" />
                         </Button>
