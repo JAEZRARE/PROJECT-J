@@ -163,8 +163,8 @@ const ProfilePage = () => {
     switch(platform) {
       case 'instagram': return <Instagram className="w-4 h-4" />;
       case 'youtube': return <Youtube className="w-4 h-4" />;
-      case 'spotify': return <Spotify className="w-4 h-4" />;
-      case 'soundcloud': return <SoundCloud className="w-4 h-4" />;
+      case 'spotify': return <Radio className="w-4 h-4" />;
+      case 'soundcloud': return <Cloud className="w-4 h-4" />;
       default: return <Globe className="w-4 h-4" />;
     }
   };
