@@ -302,11 +302,157 @@ const HomePage = React.memo(() => {
         {/* Gamification Panel */}
         <GamificationPanel />
         
+        {/* Enhanced Quick Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {quickStats.map((stat, index) => (
+            <AnimatedCard key={index} hoverEffect="lift" className="cursor-pointer">
+              <CardContent className="p-6 text-center relative overflow-hidden">
+                {/* Background glow effect */}
+                <div className={`absolute inset-0 ${stat.bg} opacity-50 blur-3xl`} />
+                
+                <div className="relative z-10">
+                  <div className={`w-14 h-14 ${stat.bg} rounded-full flex items-center justify-center mx-auto mb-3 transform transition-transform group-hover:scale-110`}>
+                    <stat.icon className={`w-7 h-7 ${stat.color}`} />
+                  </div>
+                  <p className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</p>
+                  <p className="text-sm text-gray-600">{stat.label}</p>
+                  
+                  {stat.growth && (
+                    <Badge className="mt-2 bg-green-100 text-green-700 text-xs">
+                      <TrendingUp className="w-3 h-3 mr-1" />
+                      {stat.growth}
+                    </Badge>
+                  )}
+                </div>
+              </CardContent>
+            </AnimatedCard>
+          ))}
+        </div>
+
+        {/* Enhanced Featured Tracks with Lazy Loading */}
+        <AnimatedCard hoverEffect="glow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900">Faixas em Alta Global</h3>
+                  <p className="text-sm text-gray-600">Os maiores sucessos da comunidade</p>
+                </div>
+              </div>
+              <InteractiveButton variant="outline" size="sm" effect="ripple">
+                Ver Todas
+              </InteractiveButton>
+            </div>
+            
+            <div className="space-y-4">
+              {featuredTracks.map((track) => (
+                <FeaturedTrackCard key={track.id} track={track} />
+              ))}
+            </div>
+          </CardContent>
+        </AnimatedCard>
+
+        {/* Main Feed with Filter Tabs */}
+        <div>
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="text-xl font-bold text-gray-900">Feed Global</h3>
+              <p className="text-sm text-gray-600">Descubra o que está acontecendo na comunidade</p>
+            </div>
+            <div className="flex space-x-2">
+              <Badge variant="default" className="cursor-pointer hover:bg-purple-700 transition-colors">
+                <Zap className="w-3 h-3 mr-1" />
+                Recentes
+              </Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-gray-50 transition-colors">
+                Seguindo
+              </Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-gray-50 transition-colors">
+                Populares
+              </Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-gray-50 transition-colors">
+                Minha Região
+              </Badge>
+            </div>
+          </div>
+          <EnhancedFeed />
+        </div>
+      </div>
+
+      {/* Enhanced Right Sidebar */}
+      <div className="w-80 space-y-6">
+        {/* Gamification Panel */}
+        <GamificationPanel />
+        
         {/* Smart Suggestions */}
         <SmartSuggestions />
       </div>
     </div>
   );
-};
+});
+
+// Componente otimizado para tracks com lazy loading
+const FeaturedTrackCard = React.memo(({ track }) => {
+  const { imageSrc, isLoaded, imageRef } = useLazyImage(
+    track.image, 
+    'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0zMCAyNUM3LjkwODYgMjUgNy45MDg2IDM1IDMwIDM1QzUyLjA5MTQgMzUgNTIuMDkxNCAyNSAzMCAyNVoiIGZpbGw9IiNEMUQ1REIiLz4KPC9zdmc+'
+  );
+
+  return (
+    <AnimatedCard className="p-4 group cursor-pointer" hoverEffect="lift">
+      <div className="flex items-center space-x-4">
+        <div className="relative" ref={imageRef}>
+          <img 
+            src={imageSrc} 
+            alt={track.title}
+            className={`w-16 h-16 rounded-xl object-cover shadow-lg transition-opacity duration-300 ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          {!isLoaded && (
+            <div className="absolute inset-0 bg-gray-200 rounded-xl animate-pulse" />
+          )}
+          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 rounded-xl flex items-center justify-center transition-all">
+            <Play className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+          </div>
+          
+          {/* Mood indicator */}
+          <div className={`absolute -top-1 -right-1 w-4 h-4 rounded-full ${
+            track.mood === 'energetic' ? 'bg-red-500 animate-pulse' :
+            track.mood === 'mellow' ? 'bg-blue-500' : 'bg-purple-500 animate-spin'
+          }`} />
+        </div>
+        
+        <div className="flex-1">
+          <h4 className="font-semibold text-gray-900 group-hover:text-purple-600 transition-colors">
+            {track.title}
+          </h4>
+          <p className="text-sm text-gray-600 mb-2">{track.artist}</p>
+          
+          {/* Genre visualization */}
+          <GenreVisualization 
+            genres={track.genres} 
+            mood={track.mood}
+            animated={true}
+          />
+        </div>
+        
+        <div className="text-right">
+          <p className="text-lg font-bold text-gray-900">{track.duration}</p>
+          <p className="text-sm text-gray-500 flex items-center justify-end">
+            <Headphones className="w-4 h-4 mr-1" />
+            {track.plays}
+          </p>
+        </div>
+      </div>
+    </AnimatedCard>
+  );
+});
+
+FeaturedTrackCard.displayName = 'FeaturedTrackCard';
+HomePage.displayName = 'HomePage';
 
 export default HomePage;
