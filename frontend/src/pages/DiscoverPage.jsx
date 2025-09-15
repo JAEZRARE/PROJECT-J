@@ -284,7 +284,7 @@ const DiscoverPage = () => {
                 <SelectValue placeholder="Tipo" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todos os tipos</SelectItem>
+                <SelectItem value="all">Todos os tipos</SelectItem>
                 {userTypes.map(type => (
                   <SelectItem key={type} value={type}>{type}</SelectItem>
                 ))}
