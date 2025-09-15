@@ -26,7 +26,7 @@ import {
   Sparkles,
   Crown,
   Disc,
-  Waveform
+  BarChart3
 } from 'lucide-react';
 
 const RevolutionaryTimeline = () => {
