@@ -172,9 +172,11 @@ const ProfilePage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Profile Header */}
-      <Card className="overflow-hidden">
+    <div className="flex gap-6">
+      {/* Main Content */}
+      <div className="flex-1 space-y-6">
+        {/* Profile Header */}
+        <Card className="overflow-hidden">
         <div className="relative h-48 bg-gradient-to-r from-purple-600 to-blue-600">
           <img 
             src={userProfile.cover} 
