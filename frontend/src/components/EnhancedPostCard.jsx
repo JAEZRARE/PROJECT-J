@@ -122,7 +122,17 @@ const EnhancedPostCard = ({ post, onLike, onSave, onShare }) => {
                   <h3 className="font-semibold text-gray-900 dark:text-gray-100">{post.user?.name}</h3>
                   <span className="text-gray-500 dark:text-gray-400">{post.user?.username}</span>
                   <span className="text-gray-400">•</span>
-                  <span className="text-gray-500 dark:text-gray-400 text-sm">{post.timestamp}</span>
+                  <span className="text-gray-500 dark:text-gray-400 text-sm">
+                    {post.timestamp instanceof Date 
+                      ? post.timestamp.toLocaleString('pt-BR', { 
+                          hour: '2-digit', 
+                          minute: '2-digit',
+                          day: '2-digit',
+                          month: 'short' 
+                        })
+                      : post.timestamp
+                    }
+                  </span>
                 </div>
                 
                 <div className="flex items-center space-x-2">
