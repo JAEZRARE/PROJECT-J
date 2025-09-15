@@ -89,6 +89,10 @@ async def lifespan(app: FastAPI):
         # Initialize security monitoring
         await initialize_security_monitoring()
         
+        # Initialize timeline service
+        global timeline_service
+        timeline_service = TimelineService()
+        
         # Start background tasks
         asyncio.create_task(cleanup_expired_tokens())
         asyncio.create_task(monitor_security_events())
