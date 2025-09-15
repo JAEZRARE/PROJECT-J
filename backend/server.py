@@ -521,6 +521,139 @@ async def update_user_profile(
         raise HTTPException(status_code=500, detail="Failed to update profile")
 
 # ================================
+# REVOLUTIONARY TIMELINE ENDPOINTS
+# ================================
+
+@api_router.get("/timeline/posts")
+async def get_timeline_posts(
+    page: int = Query(1, ge=1, le=100),
+    limit: int = Query(10, ge=1, le=50),
+    genre_filter: Optional[str] = Query(None),
+    location_filter: Optional[str] = Query(None),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Revolutionary Timeline - Feed personalizado com algoritmo de relevância
+    """
+    global timeline_service
+    try:
+        user_profile = {
+            'user_id': current_user.id,
+            'preferred_genres': getattr(current_user, 'preferred_genres', []),
+            'location': getattr(current_user, 'location', ''),
+            'interactions': getattr(current_user, 'interaction_history', {}),
+            'engagement_patterns': getattr(current_user, 'engagement_patterns', {})
+        }
+        
+        result = await timeline_service.get_timeline_posts(
+            user_id=current_user.id,
+            page=page,
+            limit=limit,
+            user_profile=user_profile
+        )
+        
+        return {
+            "success": True,
+            "data": result,
+            "user_id": current_user.id,
+            "algorithm_info": {
+                "version": "1.0",
+                "factors": [
+                    "Engagement (40%)",
+                    "Recency (25%)", 
+                    "Genre Compatibility (15%)",
+                    "Location Relevance (10%)",
+                    "Interaction History (10%)"
+                ]
+            }
+        }
+        
+    except Exception as e:
+        logger.error(f"Timeline error: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error fetching timeline: {str(e)}"
+        )
+
+@api_router.post("/timeline/interaction")
+async def update_interaction(
+    interaction: InteractionRequest,
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Atualiza histórico de interação para melhorar algoritmo
+    """
+    global timeline_service
+    try:
+        result = await timeline_service.update_interaction(
+            user_id=current_user.id,
+            target_user_id=interaction.target_user_id,
+            interaction_type=interaction.interaction_type,
+            weight=interaction.weight
+        )
+        
+        return {
+            "success": True,
+            "data": result,
+            "message": f"Interaction '{interaction.interaction_type}' recorded successfully"
+        }
+        
+    except Exception as e:
+        logger.error(f"Interaction update error: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error updating interaction: {str(e)}"
+        )
+
+@api_router.get("/timeline/trending")
+async def get_trending_topics(
+    limit: int = Query(10, ge=1, le=20),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Retorna tópicos em alta baseado em engajamento recente
+    """
+    global timeline_service
+    try:
+        trending = await timeline_service.get_trending_topics(limit=limit)
+        
+        return {
+            "success": True,
+            "data": trending,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "cache_info": "Updated every 15 minutes"
+        }
+        
+    except Exception as e:
+        logger.error(f"Trending topics error: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error fetching trending topics: {str(e)}"
+        )
+
+@api_router.delete("/timeline/cache")
+async def clear_timeline_cache(current_user: User = Depends(get_current_user)):
+    """
+    Limpa cache do timeline do usuário (útil para debugging)
+    """
+    global timeline_service
+    try:
+        cleared_keys = timeline_service.clear_user_cache(current_user.id)
+        
+        return {
+            "success": True,
+            "message": f"Cleared {cleared_keys} cache entries",
+            "user_id": current_user.id
+        }
+        
+    except Exception as e:
+        logger.error(f"Cache clear error: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error clearing cache: {str(e)}"
+        )
+
+# ================================
 # VPN & SECURITY ENDPOINTS  
 # ================================
 
