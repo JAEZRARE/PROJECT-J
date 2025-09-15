@@ -365,7 +365,7 @@ test_plan:
   current_focus: []
   stuck_tasks: []
   test_all: false
-  test_priority: "completed"
+  test_priority: "post_optimization_complete"
 
 agent_communication:
   - agent: "main"
