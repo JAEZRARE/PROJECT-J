@@ -577,6 +577,71 @@ const ProfilePage = () => {
         </TabsContent>
       </Tabs>
       </div>
+
+      {/* Right Sidebar */}
+      <div className="w-80 space-y-6">
+        {/* Fan Club Preview - só mostra se for artista */}
+        {FAN_CLUB_ARTISTS.find(artist => artist.name === userProfile.name) && (
+          <FanClubPreview 
+            artist={FAN_CLUB_ARTISTS.find(artist => artist.name === userProfile.name)}
+          />
+        )}
+
+        {/* Level Progress Card */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Star className="w-5 h-5 mr-2 text-yellow-500" />
+              Progresso de Nível
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-center mb-4">
+              <div className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+                Nível {userProfile.level}
+              </div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">
+                {userProfile.xp} / {userProfile.nextLevelXp} XP
+              </div>
+            </div>
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 mb-4">
+              <div 
+                className="bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full transition-all duration-300"
+                style={{ width: `${(userProfile.xp / userProfile.nextLevelXp) * 100}%` }}
+              />
+            </div>
+            <p className="text-xs text-gray-600 dark:text-gray-400 text-center">
+              {userProfile.nextLevelXp - userProfile.xp} XP para o próximo nível
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Recent Achievements */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Award className="w-5 h-5 mr-2 text-yellow-500" />
+              Conquistas Recentes
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {achievements.filter(ach => ach.unlocked).slice(0, 3).map(achievement => (
+                <div key={achievement.id} className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <span className="text-2xl">{achievement.icon}</span>
+                  <div>
+                    <p className="font-medium text-sm text-gray-900 dark:text-gray-100">{achievement.name}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">{achievement.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Button variant="outline" className="w-full mt-4" size="sm">
+              Ver Todas as Conquistas
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };
