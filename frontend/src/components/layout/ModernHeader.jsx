@@ -3,14 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Avatar, AvatarImage, AvatarFallback } from '../ui/avatar';
-import { Badge } from '../ui/badge';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '../ui/dropdown-menu';
 import { 
   Search, 
   Music, 
@@ -110,31 +102,12 @@ const ModernHeader = () => {
           <div className="flex items-center space-x-4">
             
             {/* Notificações */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="relative rounded-full w-10 h-10 p-0">
-                  <Bell className="w-5 h-5" />
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-                    3
-                  </span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-80">
-                <div className="p-3 border-b">
-                  <h3 className="font-semibold">Notificações</h3>
-                </div>
-                <div className="p-2 space-y-2 max-h-80 overflow-y-auto">
-                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg cursor-pointer">
-                    <p className="text-sm font-medium">Carlos Rodriguez curtiu seu beat</p>
-                    <p className="text-xs text-gray-500">há 2 horas</p>
-                  </div>
-                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg cursor-pointer">
-                    <p className="text-sm font-medium">Nova colaboração disponível</p>
-                    <p className="text-xs text-gray-500">há 5 horas</p>
-                  </div>
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button variant="ghost" size="sm" className="relative rounded-full w-10 h-10 p-0">
+              <Bell className="w-5 h-5" />
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
+                3
+              </span>
+            </Button>
 
             {/* Mensagens */}
             <Link to="/messages">
@@ -154,50 +127,17 @@ const ModernHeader = () => {
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </Button>
 
-            {/* Profile Menu */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-10 w-10 rounded-full p-0">
-                  <Avatar className="h-10 w-10 border-2 border-transparent hover:border-purple-300 transition-colors">
-                    <AvatarImage src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop" />
-                    <AvatarFallback>CR</AvatarFallback>
-                  </Avatar>
-                  {/* Status Online */}
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <div className="p-2">
-                  <div className="flex items-center space-x-2 p-2">
-                    <Avatar className="h-8 w-8">
-                      <AvatarImage src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop" />
-                      <AvatarFallback>CR</AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <p className="text-sm font-medium">Carlos Rodriguez</p>
-                      <p className="text-xs text-gray-500">@carlosbeats</p>
-                    </div>
-                  </div>
-                </div>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link to="/profile" className="flex items-center">
-                    <User className="w-4 h-4 mr-2" />
-                    Meu Perfil
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/settings" className="flex items-center">
-                    <Settings className="w-4 h-4 mr-2" />
-                    Configurações
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  Sair
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            {/* Profile Menu Simples */}
+            <Link to="/profile">
+              <Button variant="ghost" className="relative h-10 w-10 rounded-full p-0">
+                <Avatar className="h-10 w-10 border-2 border-transparent hover:border-purple-300 transition-colors">
+                  <AvatarImage src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop" />
+                  <AvatarFallback>CR</AvatarFallback>
+                </Avatar>
+                {/* Status Online */}
+                <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
