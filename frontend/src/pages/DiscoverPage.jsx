@@ -42,6 +42,7 @@ import {
 } from 'lucide-react';
 
 const DiscoverPage = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('');
