@@ -260,7 +260,7 @@ const DiscoverPage = () => {
                 <SelectValue placeholder="Gênero" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todos os gêneros</SelectItem>
+                <SelectItem value="all">Todos os gêneros</SelectItem>
                 {genres.map(genre => (
                   <SelectItem key={genre} value={genre}>{genre}</SelectItem>
                 ))}
