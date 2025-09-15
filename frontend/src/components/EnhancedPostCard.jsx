@@ -401,9 +401,9 @@ const PlaylistContent = ({ post }) => (
       </div>
 
       {/* Preview Tracks */}
-      {post.media.preview_tracks && (
+      {post.playlist?.preview_tracks && (
         <div className="space-y-2">
-          {post.media.preview_tracks.map((track, index) => (
+          {post.playlist.preview_tracks.map((track, index) => (
             <div key={index} className="flex items-center space-x-3 text-sm">
               <span className="text-gray-500 w-4">{index + 1}</span>
               <div className="flex-1">
