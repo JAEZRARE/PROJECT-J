@@ -4,6 +4,8 @@ import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
+import FanClubPreview from '../components/FanClubPreview';
+import { FAN_CLUB_ARTISTS } from '../data/fanClubData';
 import {
   Tabs,
   TabsContent,
