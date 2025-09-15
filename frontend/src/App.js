@@ -10,7 +10,7 @@ import DiscoverPage from "./pages/DiscoverPage";
 import ProfilePage from "./pages/ProfilePage";
 import ConnectionsPage from "./pages/ConnectionsPage";
 import MessagesPage from "./pages/MessagesPage";
-import PersonalityTestPage from "./pages/PersonalityTestPage";
+import LiveStreamPage from "./pages/LiveStreamPage";
 
 function App() {
   return (
