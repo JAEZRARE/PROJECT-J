@@ -756,10 +756,16 @@ async def get_security_status(current_user: User = Depends(get_current_user)):
 async def root():
     """API root endpoint with security info"""
     return {
-        "message": "TUNE LINK Secure API",
-        "version": "1.0.0",
+        "message": "TUNE LINK API v2.0 - Revolutionary Timeline Ready!",
+        "version": "2.0.0",
         "security": "enterprise-grade",
         "features": [
+            "Revolutionary Timeline with AI Algorithm",
+            "Real-time Chat & Video Calls",
+            "Content Upload System", 
+            "Musical Integrations",
+            "Fan Club System",
+            "Gamified Profiles",
             "JWT Authentication",
             "Rate Limiting", 
             "DDoS Protection",
