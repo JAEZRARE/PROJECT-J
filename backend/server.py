@@ -56,6 +56,7 @@ except Exception as e:
 # Global variables for database connection
 db_client: AsyncIOMotorClient = None
 database = None
+timeline_service = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
