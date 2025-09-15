@@ -389,10 +389,10 @@ const PlaylistContent = ({ post }) => (
         <img src={post.playlist.cover} alt={post.playlist.name} className="w-16 h-16 rounded-lg shadow-lg" />
         <div className="flex-1">
           <h3 className="font-bold text-gray-900 dark:text-gray-100">{post.playlist.name}</h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">{post.playlist.tracks_count} faixas • {post.playlist.duration}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">{post.playlist.track_count} faixas • {post.playlist.duration}</p>
           <div className="flex items-center space-x-2 mt-1">
             <Users className="w-4 h-4 text-gray-500" />
-            <span className="text-sm text-gray-500">{post.playlist.followers} seguidores</span>
+            <span className="text-sm text-gray-500">{post.playlist.followers || '0'} seguidores</span>
           </div>
         </div>
         <InteractiveButton className="bg-green-600 hover:bg-green-700 rounded-full p-3" effect="pulse">
