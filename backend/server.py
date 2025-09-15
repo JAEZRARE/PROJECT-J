@@ -138,6 +138,18 @@ app.add_middleware(
 api_router = APIRouter(prefix="/api")
 security_bearer = HTTPBearer()
 
+# Timeline request models
+class TimelineRequest(BaseModel):
+    page: int = 1
+    limit: int = 10
+    genre_filter: Optional[str] = None
+    location_filter: Optional[str] = None
+
+class InteractionRequest(BaseModel):
+    target_user_id: str
+    interaction_type: str  # like, comment, share, follow, etc.
+    weight: float = 1.0
+
 async def create_database_indexes():
     """Create optimized database indexes for performance"""
     try:
