@@ -18,6 +18,7 @@ import json
 from security.auth import security_service, LoginRequest, RegisterRequest, TokenResponse
 from security.middleware import SecurityMiddleware, CompressionMiddleware, CORSSecurityMiddleware
 from security.vpn import vpn_service
+from services.TimelineService import TimelineService
 from models.User import User, UserCreate, UserUpdate, UserResponse
 
 # Configure logging with JSON format for security monitoring
