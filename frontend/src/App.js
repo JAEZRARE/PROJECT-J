@@ -39,6 +39,7 @@ function App() {
                   <Route path="/messages" element={<MessagesPage />} />
                   <Route path="/live-stream" element={<LiveStreamPage />} />
                   <Route path="/personality-test" element={<PersonalityTestPage />} />
+                  <Route path="/fan-club/:artistId" element={<FanClubPage />} />
                 </Routes>
               </Suspense>
             </main>
